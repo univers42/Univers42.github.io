@@ -795,7 +795,7 @@ html.px #board{cursor:var(--cur)}
       <a class="go" href="https://github.com/Univers42/hydrawn/issues/new/choose" target="_blank" rel="noopener">Tell us what you think <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
       <p>Draw something in <a href="https://hydrawn-app.pages.dev" target="_blank" rel="noopener">Hydrawn</a>, then report a problem or an idea. No code needed. <span id="way-told"></span></p></li>
     <li style="--n:1"><svg class="w-i" viewBox="0 0 60 60" aria-hidden="true"><path d="M5 31 30 5l13 25z" fill="#fbf3e4"/><path d="M5 31 43 30 30 5z" fill="#d2f24b"/><path d="m34 30 7 9"/><path d="m37 42 8-6 11 14q2 4-2 6t-7-1z" fill="#713fce"/></svg>
-      <a class="go" href="https://github.com/search?q=org%3AUnivers42+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22&amp;type=issues" target="_blank" rel="noopener">Take a small task <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+      <a class="go" href="https://github.com/search?q=org%3AUnivers42+is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22&amp;type=issues" target="_blank" rel="noopener">Take a small task <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
       <p><span id="way-tasks">Some tasks are marked as good for a first time.</span> Write under the one you want before you start.</p></li>
     <li style="--n:2"><svg class="w-i" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 52l4-15L42 7q3-3 7 1l3 3q4 4 1 7L23 48z" fill="#c9b6f2"/><path d="M12 37l11 11M36 13l11 11"/><path d="M8 52l2-8 6 6z" fill="#1c0a26"/><path d="M34 54h20"/></svg>
       <a class="go" href="/write/">Write about your project <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a>
@@ -930,7 +930,7 @@ const layer = { quiet: false, going: false,               // quiet: this change 
   open(d, url) { if (d.open) history.replaceState({ layer: 1 }, '', url || location.href); else { this.from = document.activeElement; if (this.going) history.replaceState(null, '', url || location.href); else { history.pushState({ layer: 1 }, '', url || location.href); d.pushed = true; } d.showModal(); } },
   swap(d, fn) { d.pushed = false; d.kept = true; d.addEventListener('close', fn, { once: true }); d.close(); },      // the window makes way for what it led to
   closed(d) { const kept = d.kept || d.gone; d.kept = d.gone = false; if (!d.pushed) return kept; d.pushed = false; this.quiet = true; history.back(); return true; } };
-addEventListener('popstate', () => { const d = document.querySelector('dialog[open]'), back = d || layer.quiet ? layer.from : null; if (d) { d.pushed = false; d.gone = true; layer.quiet = !/[?&]p=/.test(location.hash); d.close(); } else if (layer.quiet && /[?&]p=/.test(location.hash)) history.replaceState(null, '', location.hash.replace(/([?&])p=[^&]*&?/, '$1').replace(/[?&]$/, '')); setTimeout(() => { layer.quiet = false; if (back && back.isConnected && !document.querySelector('dialog[open]')) back.focus({ preventScroll: true }); }, 0); });   // the browser may move the focus to the section named in the address: give it back
+addEventListener('popstate', () => { const d = document.querySelector('dialog[open]'); let back = d || layer.quiet ? layer.from : null; if (d) { d.pushed = false; d.gone = true; layer.quiet = !/[?&]p=/.test(location.hash); d.close(); } else if (layer.quiet && /[?&]p=/.test(location.hash)) history.replaceState(null, '', location.hash.replace(/([?&])p=[^&]*&?/, '$1').replace(/[?&]$/, '')); setTimeout(() => { layer.quiet = false; if (back && !back.isConnected && back.dataset.who != null) back = $$('#pic-folk button').find(x => x.dataset.who === back.dataset.who); if (back && back.isConnected && !document.querySelector('dialog[open]')) back.focus({ preventScroll: true }); }, 0); });   // the browser may move the focus to the section named in the address: give it back
 
 /* ================= art ================= */
 // Each drawing is an SVG in assets/ with an "ink" path and a "cream" path, traced from the original illustrations.
@@ -2356,7 +2356,7 @@ function drawPicture(time) {
       ctx.fillStyle = 'rgba(201,182,242,.1)'; ctx.fillRect(0, 0, w, h);      // the further back, the paler
     } else { ctx.fillStyle = INK; ctx.fillRect(0, ground, w, 4); ctx.fillStyle = PAPER; ctx.fillRect(0, ground + 4, w, h); }
   }
-  const f = shot.flash >= 0 ? (time - shot.flash) / .55 : 1; if (f >= 0 && f < 1) { ctx.globalAlpha = .9 * (1 - f) * (1 - f); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1; }
+  const f = shot.flash >= 0 && !reduce ? (time - shot.flash) / .55 : 1; if (f >= 0 && f < 1) { ctx.globalAlpha = .9 * (1 - f) * (1 - f); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1; }
   $('#cam').classList.toggle('flash', f >= 0 && f < .7); ctx = old;
 }
 const mine = $('#pic-me');
@@ -2401,10 +2401,9 @@ function build(data) {
   const n = crew.all.length, told = crew.all.filter(m => m.kinds.includes('t')).length, last = crew.all[n - 1], isNew = Date.now() - Date.parse(last.since) < 30 * 864e5;
   $('#crew-n').innerHTML = `${n} people so far. ` + (isNew ? `Welcome, <button type="button">${e42(last.login)}</button>.` : 'The next one is you.'); if (isNew) $('#crew-n button').addEventListener('click', () => openWho(last));
   $('#st-crew').dataset.n = $('#st-crew').textContent = n; $('#bar-crew').hidden = false; $('#way-told').textContent = `${told} of the ${n} people here reported something.`;
-  if (data.tasks > 1) $('#way-tasks').textContent = `${data.tasks} tasks are marked as good for a first time.`;
+  if (data.tasks != null) $('#way-tasks').textContent = !data.tasks ? 'Every small task is taken right now, so look again soon.' : data.tasks === 1 ? '1 task is marked as good for a first time.' : `${data.tasks} tasks are marked as good for a first time.`;
   if (data.machines && data.machines.length) { $('#crew-bots').hidden = false; $('#crew-bots').innerHTML = `Not in the picture: ${data.machines.length} machines that also work here (${data.machines.map(b => e42(b.login)).join(', ')}).`; }
-  if (crew.me && crew.me.guest && hub.people.has(crew.me.login.toLowerCase())) crew.me = null;     // they contributed since they stepped in: see below
-  const guest = !crew.me && remembered(); if (guest && guest.guest && hub.people.has(guest.name.toLowerCase())) { become(hub.people.get(guest.name.toLowerCase()), true); greet(true); shot.flash = reduce ? -1 : now() + .6; nameEl.value = guest.name; } else arrange();     // and here they are
+  const guest = crew.me ? { name: crew.me.login, guest: crew.me.guest } : remembered(); if (guest && guest.guest && hub.people.has(guest.name.toLowerCase())) { become(hub.people.get(guest.name.toLowerCase()), true); greet(true); shot.flash = reduce ? -1 : now() + .6; nameEl.value = guest.name; } else arrange();     // a guest who contributed since they stepped in is one of us now
   for (const m of fresh) if (m.spot && shot.born >= 0 && !reduce) m.pop = now() + .2;
   $('#pic-all').textContent = crew.more ? `See all ${n} people` : 'See who does what'; if (io) io.observe(pic); else { shot.on = true; takePicture(); }
 }
@@ -2426,11 +2425,14 @@ function become(m, quiet) {
 function whoIs(name, quiet) {                             // someone of the picture, or a guest whose photo GitHub knows
   const old = hub.people.get(name.toLowerCase()); if (old) return become(old, quiet);
   const turn = ++crew.turn, i = new Image(); i.onload = () => { if (turn === crew.turn) become(hub.people.get(name.toLowerCase()) || dress({ login: name, repos: {}, since: '', guest: true, asked: true, img: i }), quiet); };     // a slow answer never replaces a newer one
-  i.onerror = () => { if (quiet || turn !== crew.turn) return; if (navigator.onLine === false) { stepSay.textContent = 'You seem to be offline. Try again in a moment.'; return; } crew.me = null; keepMe(null); arrange(); greet(); nameEl.setAttribute('aria-invalid', 'true'); stepSay.innerHTML = '<b>GitHub shows nobody by that name.</b> No account yet? <a href="https://github.com/signup" target="_blank" rel="noopener">Create one</a>, it is free.'; nameEl.focus({ preventScroll: true }); };
+  i.onerror = async () => { if (quiet || turn !== crew.turn) return; if (navigator.onLine === false) { stepSay.textContent = 'You seem to be offline. Try again in a moment.'; return; }
+    const gone = await fetch('https://api.github.com/users/' + encodeURIComponent(name)).then(r => r.status === 404, () => false); if (turn !== crew.turn) return;     // no photo does not have to mean no account
+    if (!gone) { stepSay.innerHTML = '<b>GitHub did not send a photo.</b> Check the spelling, or try again in a moment.'; return; }
+    crew.me = null; keepMe(null); arrange(); greet(); nameEl.setAttribute('aria-invalid', 'true'); stepSay.innerHTML = '<b>GitHub shows nobody by that name.</b> No account yet? <a href="https://github.com/signup" target="_blank" rel="noopener">Create one</a>, it is free.'; nameEl.focus({ preventScroll: true }); };
   i.src = `https://github.com/${encodeURIComponent(name)}.png?size=160`;
 }
 stepIn.addEventListener('submit', e => {
-  e.preventDefault(); const name = nameEl.value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '').replace(/^@/, '').replace(/\/.*$/, '');
+  e.preventDefault(); crew.turn++; const name = nameEl.value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
   if (!/^[a-z\d][a-z\d-]{0,38}$/i.test(name)) { nameEl.setAttribute('aria-invalid', 'true'); stepSay.innerHTML = name ? 'A GitHub username has only letters, digits and dashes.' : 'Type your GitHub username first.'; nameEl.focus(); return; }
   nameEl.value = name; stepSay.textContent = 'One moment…'; const r = pic.getBoundingClientRect(); if (r.bottom < 120 || r.top > innerHeight - 160 || r.top < 0 && innerWidth < 900) pic.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); whoIs(name);
 });
