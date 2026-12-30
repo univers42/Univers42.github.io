@@ -3,12 +3,12 @@ title: Project pages
 description: How a README becomes a page, without anybody writing it twice.
 ---
 
-Every public repository of Univers42 has a page here, such as [polish](/projects/polish/). Nobody makes them by hand. Once a day the site reads GitHub again and builds them.
+Every public repository of Univers42 has a page here, such as [polish](/projects/polish/). Nobody makes them by hand. The site reads GitHub again by itself and builds them: the projects every hour, the READMEs once a day.
 
 | On the page | Where it comes from |
 | --- | --- |
 | The sentence at the top | The description of the repository |
-| The category and the colour | Its topic that starts with `u42-`, such as `u42-graphics`, or `categories` in `data/pages-settings.json` |
+| The category and the colour | `data/skills.json`. A project that is not there yet is sorted by its topic, such as `u42-web`, or else by its language |
 | The logo | `static/assets/logos/`, a file with the name of the repository in small letters. Without one, two letters stand in |
 | When you would use it | The `situation` of its story |
 | Who worked on it | Its commits, reviews and issues |
@@ -17,7 +17,7 @@ Every public repository of Univers42 has a page here, such as [polish](/projects
 
 ## A new project
 
-Create the repository, write a description and a README, and add one topic such as `u42-web`. Its page appears within a day.
+Create the repository, write a description and a README, and add one topic such as `u42-web`. Its page appears within about an hour, and its README within a day. Then add a line to `data/skills.json` to give it more than one category.
 
 ## What happens to the README
 

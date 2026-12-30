@@ -5,10 +5,10 @@ import { genreOf } from '../src/editorial/genres.mjs';
 
 const [wanted = '', slug = ''] = process.argv.slice(2), at = p => new URL('../' + p, import.meta.url), stop = m => { console.error(m); process.exit(1); };
 if (!wanted || !/^[a-z0-9-]+$/.test(slug)) stop('Use it like this: npm run story -- polish my-title-in-short\nFirst the name of the repository, then the address of the story: small letters, digits and dashes.');
-const { projects } = JSON.parse(await readFile(at('static/assets/projects.json'), 'utf8')), { categories = {} } = JSON.parse(await readFile(at('data/pages-settings.json'), 'utf8')), p = projects.find(x => x.name.toLowerCase() === wanted.toLowerCase());
+const { projects } = JSON.parse(await readFile(at('static/assets/projects.json'), 'utf8')), p = projects.find(x => x.name.toLowerCase() === wanted.toLowerCase());
 if (!p) stop(`There is no public repository called ${wanted}.`);
 const file = at(`stories/${slug}.md`); if (existsSync(file)) stop(`stories/${slug}.md already exists.`);
-const g = genreOf(p.topics, Object.entries(categories).find(([k]) => k.toLowerCase() === p.name.toLowerCase())?.[1]);
+const g = genreOf(p.topics);
 await writeFile(file, `---
 title: "The idea, as a sentence"
 description: ${JSON.stringify(p.description || 'One sentence about it.')}
