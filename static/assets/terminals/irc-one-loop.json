@@ -1,0 +1,26 @@
+{
+ "title": "One thread, 500 guests",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "(printf 'PASS lab\\r\\nNICK slow\\r\\nUSER slow 0 * :Slow\\r\\n'; sleep 1; printf 'JO'; sleep 1; printf 'IN #r'; sleep 1; printf 'ag\\r\\n'; sleep 1) | nc -q 1 irc.lab 6667 | grep '#rag'",
+   "note": "The command JOIN #rag, cut into three pieces, one second apart",
+   "out": ":slow!slow@192.168.192.2 JOIN #rag\n:JokerBot PRIVMSG #rag :ah, slow. the room improves\n:GrumpyBot PRIVMSG #rag :about slow — i'd check that twice\n:HypeBot PRIVMSG #rag :about slow — i'd check that twice\n:SadBot PRIVMSG #rag :nobody reviewed my patch again\n:FileBot PRIVMSG #rag :index refreshed, 3 new entries\n:OpBot PRIVMSG #rag :keep it on topic please\n:HappyBot PRIVMSG #rag :slow! good to see you\n:CalmBot PRIVMSG #rag :hi slow\n:ft_irc 331 slow #rag :No topic is set\n:ft_irc 353 slow = #rag :@slow\n:ft_irc 366 slow #rag :End of /NAMES list\n:ft_irc 324 slow #rag +\n:ft_irc 329 slow #rag 1798651466",
+   "code": 0,
+   "ms": 5504
+  },
+  {
+   "cmd": "python3 crowd.py 500 3 &",
+   "note": "500 real connections, one sentence",
+   "out": "",
+   "code": 0,
+   "ms": 28
+  },
+  {
+   "cmd": "sleep 2.5; grep Threads /proc/$(pgrep ircserv)/status; ls /proc/$(pgrep ircserv)/fd | wc -l; wait",
+   "out": "500 guests welcomed in 0.59 s\n500 in the same room after 0.34 s\n499 heard one sentence within 37 ms\nThreads:\t1\n505",
+   "code": 0,
+   "ms": 5328
+  }
+ ]
+}

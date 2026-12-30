@@ -1,0 +1,44 @@
+{
+ "title": "One graph, four runs, one answer",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "graph-cli snapshot --seed 7 --nodes 400 --layout forceatlas2 --out-bin a.bin 2>&1 | head -1",
+   "note": "One made-up graph of 400 nodes, drawn twice with ForceAtlas2.",
+   "out": "snapshot: seed 7, layout.forceatlas2, 400 nodes, 619 edges, Point/Line, format 0.3",
+   "code": 0,
+   "ms": 416
+  },
+  {
+   "cmd": "graph-cli snapshot --seed 7 --nodes 400 --layout forceatlas2 --out-bin b.bin 2>&1 | head -1",
+   "out": "snapshot: seed 7, layout.forceatlas2, 400 nodes, 619 edges, Point/Line, format 0.3",
+   "code": 0,
+   "ms": 188
+  },
+  {
+   "cmd": "sha256sum a.bin b.bin",
+   "out": "fb03c9f81912edeebd6a055e84a8b9ec3f1575ce2c0312cd5305bd295645a249  a.bin\nfb03c9f81912edeebd6a055e84a8b9ec3f1575ce2c0312cd5305bd295645a249  b.bin",
+   "code": 0,
+   "ms": 7
+  },
+  {
+   "cmd": "graph-cli hashgate --seeds 1 > gate.log",
+   "note": "Now every layout: twice as a normal program, twice as WebAssembly. All four must agree.",
+   "out": "",
+   "code": 0,
+   "ms": 8354
+  },
+  {
+   "cmd": "grep -c 'layout.*equal on 1/1' gate.log",
+   "out": "51",
+   "code": 0,
+   "ms": 11
+  },
+  {
+   "cmd": "tail -2 gate.log",
+   "out": "  4-way equal on 1/1 seeds\nPASS",
+   "code": 0,
+   "ms": 22
+  }
+ ]
+}

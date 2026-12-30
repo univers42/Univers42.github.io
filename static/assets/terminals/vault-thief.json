@@ -1,0 +1,51 @@
+{
+ "title": "Alice, Bob and a thief",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "echo 'the blue door opens at nine' | alice set prod/door",
+   "note": "\"alice\" and \"bob\" are the vault42 program, each with a home folder of its own.",
+   "out": "pushed prod/door version 1",
+   "code": 0,
+   "ms": 246
+  },
+  {
+   "cmd": "alice ls",
+   "out": "prod/door\tv1\t1798651798",
+   "code": 0,
+   "ms": 139
+  },
+  {
+   "cmd": "alice share prod/door --to $(cat /srv/bob.address) | fold -s -w 88",
+   "note": "Alice locks a copy for Bob's address, and only for him.",
+   "out": "shared prod/door to v42:36pijqn60YP7v4vx — they read it with `vault42 get \nshared/fddf3a9a573f1488ae87ce2137959794/c3627d1e-318a-590f-aa44-feddc208c118`",
+   "code": 0,
+   "ms": 167
+  },
+  {
+   "cmd": "bob ls",
+   "out": "shared/fddf3a9a573f1488ae87ce2137959794/c3627d1e-318a-590f-aa44-feddc208c118\tv1\t1798651798",
+   "code": 0,
+   "ms": 113
+  },
+  {
+   "cmd": "bob get $(bob ls | cut -f1)",
+   "out": "the blue door opens at nine",
+   "code": 0,
+   "ms": 291
+  },
+  {
+   "cmd": "sqlite3 /srv/vault/vault42.db 'select path, version, length(envelope) from secrets'",
+   "note": "Now be the thief, and read the server's own database.",
+   "out": "__42ctl/s/2545e8bb-9cb5-5b51-9156-8530d9627deb|1|451\n__42ctl/s/index|1|524\nshared/fddf3a9a573f1488ae87ce2137959794/c3627d1e-318a-590f-aa44-feddc208c118|1|583",
+   "code": 0,
+   "ms": 6
+  },
+  {
+   "cmd": "strings /srv/vault/vault42.db* | grep -ciE 'blue|door|prod|nine'",
+   "out": "0",
+   "code": 1,
+   "ms": 4
+  }
+ ]
+}

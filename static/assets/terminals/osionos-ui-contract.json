@@ -1,0 +1,33 @@
+{
+ "title": "Remove a name, and the check says who reads it",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "grep -v -e '--osio-accent:' tokens.css > t && cp tokens.css keep && mv t tokens.css",
+   "note": "the accent colour disappears from the list of names",
+   "out": "",
+   "code": 0,
+   "ms": 371
+  },
+  {
+   "cmd": "node scripts/check-token-contract.mjs 2>&1 | head -15",
+   "note": "who was counting on it?",
+   "out": "\n✗ tokens read by the kit but absent from tokens.css:\n\n  --osio-accent\n      src/atoms/Card.tsx\n      src/atoms/ErrorBoundary/ErrorBoundary.tsx\n      src/atoms/LoadingPane.tsx\n      src/atoms/buttonTones.ts\n      src/molecules/IconPicker/ColorSwatches.tsx\n      src/molecules/IconPicker/CustomTab.tsx\n      src/molecules/MermaidDiagram/MermaidDiagram.tsx\n      src/primitives/Checkbox.tsx\n      src/primitives/Dropdown.tsx\n      src/primitives/ToastViewport.tsx\n      src/primitives/Toggle.tsx",
+   "code": 0,
+   "ms": 196
+  },
+  {
+   "cmd": "mv keep tokens.css",
+   "note": "put it back, and look at the list as it is published today",
+   "out": "",
+   "code": 0,
+   "ms": 50
+  },
+  {
+   "cmd": "node scripts/check-token-contract.mjs 2>&1 | grep -A20 absent",
+   "out": "✗ tokens read by the kit but absent from tokens.css:\n\n  --osio-float-inset-\n      src/hooks/viewportPosition.ts\n  --osio-float-inset-top\n      src/hooks/viewportPosition.ts\n  --osio-overlay-from-transform\n      src/primitives/Popover.tsx\n  --osio-popover-max-h\n      src/primitives/Popover.tsx\n  --osio-toggle-track\n      src/primitives/Toggle.tsx\n\nAdd them to tokens.css (with the reference light value) —\nan undeclared token is a dependency no host can see.",
+   "code": 0,
+   "ms": 143
+  }
+ ]
+}

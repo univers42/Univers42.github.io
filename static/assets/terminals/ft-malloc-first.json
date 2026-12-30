@@ -1,0 +1,27 @@
+{
+ "title": "A first program with ft_malloc",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "sed -n '4,17p' party.c",
+   "note": "A program that asks for memory three times.",
+   "out": "int\tmain(void)\n{\n\tchar\t*name = ft_malloc(24);\n\tchar\t*page = ft_malloc(900);\n\n\tstrcpy(name, \"univers42\");\n\tpage = ft_realloc(page, 3000);\n\tshow_alloc_mem();\n\tft_free(name);\n\tft_free(page);\n\tshow_alloc_mem();\n\treturn (0);\n}",
+   "code": 0,
+   "ms": 228
+  },
+  {
+   "cmd": "gcc party.c -I../ft_malloc/include -L../ft_malloc/bin -lft_malloc -Wl,-rpath,../ft_malloc/bin -o party",
+   "note": "Build it against the library.",
+   "out": "",
+   "code": 0,
+   "ms": 315
+  },
+  {
+   "cmd": "./party",
+   "note": "900 bytes were small. After realloc, 3000 are large.",
+   "out": "TINY :\n0xffff82e003d0 - 0xffff82e003e8 : 24 bytes\nLARGE :\n0xffff82def010 - 0xffff82defbc8 : 3000 bytes\nTotal : 3024 bytes\nTotal : 0 bytes",
+   "code": 0,
+   "ms": 27
+  }
+ ]
+}

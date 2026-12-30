@@ -1,0 +1,43 @@
+{
+ "title": "An installer that already knows the answers",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "make gen_iso SIZE_B2B=10 PROFILE=minimal > build.log 2>&1",
+   "out": "",
+   "code": 0,
+   "ms": 48549
+  },
+  {
+   "cmd": "grep -aE \"SHA-256|login visitor|LUKS|recipe|initrd.gz|Automated\" build.log | cut -c1-88",
+   "out": "  ✓ login visitor, host visitor42, en_US.UTF-8, keymap es, Europe/Madrid\n  ✓ preseed.cfg (LUKS=ON — encrypted LVM)\nSizing the partition recipe...\n  ✓ partition recipe sized for SIZE_B2B=10 GB (VM_RAM_MB=2048)\n  ✓ preseed.cfg injected into install.amd/initrd.gz\n  ✓ preseed.cfg injected into install.amd/gtk/initrd.gz\n  ✓ txt.cfg       → Automated Install (default)",
+   "code": 0,
+   "ms": 13
+  },
+  {
+   "cmd": "answers() { gzip -dc initrd.gz 2>/dev/null | grep -a \"^d-i \"; }",
+   "note": "How many of the installer's questions are answered in advance?",
+   "out": "",
+   "code": 0,
+   "ms": 1
+  },
+  {
+   "cmd": "xorriso -osirrox on -indev disk_images/iso/*preseed.iso -extract /install.amd/initrd.gz initrd.gz 2> /dev/null",
+   "out": "",
+   "code": 0,
+   "ms": 114
+  },
+  {
+   "cmd": "answers | wc -l",
+   "out": "71",
+   "code": 0,
+   "ms": 592
+  },
+  {
+   "cmd": "answers | grep -E \"locale |zone|method|choose_partition|recommends\" | cut -c1-88",
+   "out": "d-i debian-installer/locale string en_US.UTF-8\nd-i time/zone string Europe/Madrid\nd-i partman-auto/method string crypto\nd-i partman/choose_partition select finish\nd-i base-installer/install-recommends boolean false",
+   "code": 0,
+   "ms": 809
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "title": "An icon out of a text file",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "cd hydrawn-site",
+   "out": "",
+   "code": 0,
+   "ms": 45
+  },
+  {
+   "cmd": "node --no-warnings -e \"import('./src/lib/mark.ts').then(m => console.log(m.faviconSvg()))\" > /tmp/icon.svg",
+   "out": "",
+   "code": 0,
+   "ms": 99
+  },
+  {
+   "cmd": "wc -c < /tmp/icon.svg",
+   "out": "2012",
+   "code": 0,
+   "ms": 2
+  },
+  {
+   "cmd": "grep -o '<style>.*</style>' /tmp/icon.svg | tr '}' '\\n'",
+   "out": "<style>.sv{fill:none;stroke:#6965db;stroke-linecap:round\n.fv{fill:#6965db\n.fi{fill:#1e1c3a\n.fe{fill:#fff\n.fp{fill:#1e1c3a\n</style>",
+   "code": 0,
+   "ms": 2
+  },
+  {
+   "cmd": "grep -o 'class=\"[a-z]*\"' /tmp/icon.svg | sort | uniq -c",
+   "out": "      3 class=\"df\"\n      3 class=\"fd\"\n      3 class=\"fe\"\n      3 class=\"fi\"\n      3 class=\"fp\"\n      4 class=\"fv\"",
+   "code": 0,
+   "ms": 2
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+# The programme of the magazine. One issue a week, from Monday to Sunday. The site is built every morning, so the
+# issue changes by itself. When the list below ends, issues are put together from the newest stories.
+#
+#   title       what holds the four stories together (the words between * are in italics)
+#   why         one or two sentences: why these stories, and why this week
+#   important   the story that opens the issue
+#   with        three more
+#
+# News cannot wait for a Monday? Write "important: The reason, in a few words" and "until: 2027-01-20" in the
+# settings of a story: it opens the magazine from its date to that day.
+
+first: 2026-12-28
+
+issues:
+  - title: Work *together*
+    why: The magazine opens with the hardest thing in any project, which is the other people in it. A workspace, a whiteboard, a database, and a room that shared one drawing.
+    important: asap-workspace-is-a-folder
+    with: [hydrawn-one-link, one-list-ten-views, urjc-one-board]
+  - title: Start from *nothing*
+    why: The first Monday of the year is a good day to begin at the beginning. Four projects that refuse the tools everybody else starts with, and make their own.
+    important: polish-4248-tests
+    with: [libft-forge-your-tools, push-swap-two-stacks, minitalk-73-signals]
+  - title: Things you can *play*
+    why: Four projects that are more fun with somebody else in the room.
+    important: red-tetris-skyline
+    with: [playground-caught, camagru-photo-booth-in-a-tab, draw-engine-shaky-line]
+  - title: Drawn by *hand*
+    why: No game engine and no ready-made icons. Four ways to put a picture on a screen when you want to know how it got there.
+    important: fdf-black-hole
+    with: [graph-same-picture, meniscus-glass-that-joins, hydrawn-mark-on-a-diet]
+  - title: Can you keep a *secret?*
+    why: Thursday 28 January is Data Protection Day. Four projects that protect something, and that say what they cannot protect.
+    important: vault42-honest-thief
+    with: [42ctl-keys-stay-home, cloak-offline-not-exposed, harness42-refused]
+  - title: Who is on the *line?*
+    why: Every message crosses a network that nobody sees. These four let you watch it.
+    important: ft-irc-one-waiter
+    with: [ft-nmap-silence, packet-gateway-next-door, realtime-agnostic-tap-shoulder]
+  - title: The machine *room*
+    why: What runs behind the page, who looks after it, and how small it can be.
+    important: inception-machine-room
+    with: [born2root-one-number, laboratory-the-stranger, grobase-seven-megabytes]
+  - title: Machines that *explain themselves*
+    why: A program that decides something for you should also tell you why. Four attempts.
+    important: jobradar42-says-why
+    with: [car-price-428-corrections, qa-refuse-29-times-smaller, deos-separate-red-pen]
+  - title: The parts of a *page*
+    why: Buttons, charts, words and sums. Four boxes of parts, taken apart on the table.
+    important: libcss-chart-does-the-sums
+    with: [osionos-ui-no-colours, markdown-engine-this-page, formula-engine-million-steps]
+  - title: Small tools, long *days*
+    why: Not everything has to be large to be useful. Four helpers that do one job each.
+    important: ft-malloc-hundred-bytes
+    with: [torturette-the-refusal, commit-history-seven-names, pomodoro-break-you-cannot-ignore]
+
+# What happened in real life. Releases, new projects and new people come from GitHub by themselves.
+events:
+  - date: 2026-12-10
+    title: A talk about GitHub at URJC
+    text: A full computer room drew on one shared board.
+    link: /stories/urjc-one-board/

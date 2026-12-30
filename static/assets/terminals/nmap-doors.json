@@ -1,0 +1,27 @@
+{
+ "title": "Six doors",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "./ft_nmap --ip target.lab --ports 22,25,53,80,443,8080 --scan SYN",
+   "note": "The house we look at is our own container. Six doors",
+   "out": "Scan Configurations\nTarget Ip-Address : target.lab\nNo of Ports to scan : 6\nScans to be performed : SYN\nNo of threads : 0\n\nScanning..\nScan took 1.89 seconds\nIP address: 192.168.192.6 (target.lab)\nOpen ports:\nPort   Service Name      Results                                       Conclusion\n22     ssh               SYN(Open)                                     Open\n80     http              SYN(Open)                                     Open\nClosed/Filtered/Unfiltered ports:\nPort   Service Name      Results                                       Conclusion\n25     smtp              SYN(Filtered)                                 Filtered\n53     domain            SYN(Closed)                                   Closed\n443    https             SYN(Filtered)                                 Filtered\n8080   http-alt          SYN(Closed)                                   Closed",
+   "code": 0,
+   "ms": 2217
+  },
+  {
+   "cmd": "./ft_nmap --ip target.lab --ports 25,80,443,8080 --scan ACK | tail -6",
+   "note": "Another question to the same doors: is there a filter in front of you?",
+   "out": "Closed/Filtered/Unfiltered ports:\nPort   Service Name      Results                                       Conclusion\n25     smtp              ACK(Filtered)                                 Filtered\n80     http              ACK(Unfiltered)                               Unfiltered\n443    https             ACK(Filtered)                                 Filtered\n8080   http-alt          ACK(Unfiltered)                               Unfiltered",
+   "code": 0,
+   "ms": 1930
+  },
+  {
+   "cmd": "nmap -Pn -n -sS -p 22,25,53,80,443,8080 target.lab | grep -E 'PORT|tcp'",
+   "note": "The original nmap, asked the first question again",
+   "out": "PORT     STATE    SERVICE\n22/tcp   open     ssh\n25/tcp   filtered smtp\n53/tcp   closed   domain\n80/tcp   open     http\n443/tcp  filtered https\n8080/tcp closed   http-proxy",
+   "code": 0,
+   "ms": 1608
+  }
+ ]
+}

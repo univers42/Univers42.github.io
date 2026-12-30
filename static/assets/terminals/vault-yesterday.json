@@ -1,0 +1,45 @@
+{
+ "title": "A server that answers with yesterday",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "server stop; cp -r /srv/vault /srv/yesterday; server start",
+   "note": "Version 1 is on the server. We stop it and keep a copy of its folder.",
+   "out": "server stopped\nserver started",
+   "code": 0,
+   "ms": 3195
+  },
+  {
+   "cmd": "echo 'the blue door opens at ten' | alice set prod/door",
+   "out": "pushed prod/door version 2",
+   "code": 0,
+   "ms": 229
+  },
+  {
+   "cmd": "alice get prod/door",
+   "out": "the blue door opens at ten",
+   "code": 0,
+   "ms": 249
+  },
+  {
+   "cmd": "server stop; rm -r /srv/vault; cp -r /srv/yesterday /srv/vault; server start",
+   "note": "Now the server goes back to yesterday's copy, and says nothing about it.",
+   "out": "server stopped\nserver started",
+   "code": 0,
+   "ms": 3219
+  },
+  {
+   "cmd": "alice get prod/door 2>&1 | fold -s -w 88",
+   "out": "vault42: the server answered revision 1 for \n__42ctl/s/a01c4aa2-545a-530a-b045-98310172f7c3, but this machine has already read \nrevision 2 — refusing what looks like a rollback. Two things produce this without an \nattack: a restore of the server's state, and a delete performed on ANOTHER machine \n(that delete restarts this secret at revision 1). If it is one of those, re-run with \nVAULT42_ACCEPT_ROLLBACK=1.",
+   "code": 0,
+   "ms": 261
+  },
+  {
+   "cmd": "VAULT42_ACCEPT_ROLLBACK=1 alice get prod/door 2>/dev/null",
+   "note": "If you restored a backup yourself, you can say so.",
+   "out": "the blue door opens at nine",
+   "code": 0,
+   "ms": 192
+  }
+ ]
+}

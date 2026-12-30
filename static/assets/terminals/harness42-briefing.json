@@ -1,0 +1,26 @@
+{
+ "title": "What the assistant is told first",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "devil digest | sed -n '5,33p'",
+   "note": "A tiny made-up shop: one Python file, one test, one shell script.",
+   "out": "## Facts\n- langs: python(2) shell(1) \n- (no build manifest found — ask the user how to build/test)\n- tests: pytest\n\n## Preflight\n\n- ⚪ no .env.example — declare required config there so it can be verified\n- ✅ build toolchain present\n\n✅ ready to build\n\n## Codemap (summary)\n\n| lang | files | loc | untested |\n|---|---:|---:|---:|\n| python | 1 | 18 | 0 |\n| shell | 1 | 4 | 1 |\n\nHeaviest files:\n- `src/cart.py` — 18 loc (python)\n- `clean.sh` — 4 loc (shell)\n\n_Drill in: `devil codemap` (full table) or `rg <symbol> $(devil codemap | …)`._\n\n## Untested\n- 1 of 2 source files have no test naming their stem\n- 1 untested under `clean.sh/`\n- full list: `devil untested`",
+   "code": 0,
+   "ms": 1319
+  },
+  {
+   "cmd": "devil untested | tail -1",
+   "out": "- `clean.sh`",
+   "code": 0,
+   "ms": 153
+  },
+  {
+   "cmd": "devil dupes",
+   "note": "We pasted the same six lines twice.",
+   "out": "# Duplication candidates (window=6 lines)\n\nEach row repeats — extract into the project library, then replace call sites:\n\n| count | first seen | starts with |\n|---:|---|---|\n| 2 | `/work/shop/src/cart.py:2` | result = 0 |",
+   "code": 0,
+   "ms": 36
+  }
+ ]
+}

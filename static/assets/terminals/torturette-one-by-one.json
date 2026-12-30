@@ -1,0 +1,27 @@
+{
+ "title": "The same program, asked twice",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "sed -n 11,21p words.c",
+   "note": "The copy loop of our example: when one word cannot be copied, it gives up.",
+   "out": "\tcopy = malloc(sizeof(char *) * (count + 1));\n\tif (!copy)\n\t\treturn (NULL);\n\ti = -1;\n\twhile (++i < count)\n\t{\n\t\tcopy[i] = strdup(words[i]);\n\t\tif (!copy[i])\n\t\t\treturn (NULL);\n\t}\n\tcopy[i] = NULL;",
+   "code": 0,
+   "ms": 334
+  },
+  {
+   "cmd": "gcc -g words.c -o words && valgrind ./words one shell many tests 2>&1 | grep -E 'heap usage|no leaks|ERROR'",
+   "note": "Valgrind watches one normal run, and finds nothing wrong.",
+   "out": "==27498==   total heap usage: 6 allocs, 6 frees, 4,157 bytes allocated\n==27498== All heap blocks were freed -- no leaks are possible\n==27498== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)",
+   "code": 0,
+   "ms": 6412
+  },
+  {
+   "cmd": "make torture one shell many tests | grep -E '│|┌|├|└|OVERALL'",
+   "note": "Torturette repeats the run and refuses one allocation each time.",
+   "out": "\u001b[0m┌──────┬────────────────┬─────────┬───────┬──────────┬───────────────────────────────┐\n│ TEST │ SCENARIO       │ MALLOCS │ FREES │ MEMORY   │ STATUS                        │\n├──────┼────────────────┼─────────┼───────┼──────────┼───────────────────────────────┤\n│ #01  │ Malloc 1 fails │ \u001b[1;37m1\u001b[0m       │ \u001b[1;37m0\u001b[0m     │ 0 bytes  │ \u001b[1;32mOK\u001b[0m                            │\n│ #02  │ Malloc 2 fails │ \u001b[1;37m2\u001b[0m       │ \u001b[1;37m0\u001b[0m     │ 40 bytes │ \u001b[1;33mKO  LEAK (+40 bytes dangling)\u001b[0m │\n│ #03  │ Malloc 3 fails │ \u001b[1;37m3\u001b[0m       │ \u001b[1;37m0\u001b[0m     │ 44 bytes │ \u001b[1;33mKO  LEAK (+44 bytes dangling)\u001b[0m │\n│ #04  │ Malloc 4 fails │ \u001b[1;37m4\u001b[0m       │ \u001b[1;37m0\u001b[0m     │ 50 bytes │ \u001b[1;33mKO  LEAK (+50 bytes dangling)\u001b[0m │\n│ #05  │ Malloc 5 fails │ \u001b[1;37m5\u001b[0m       │ \u001b[1;37m0\u001b[0m     │ 55 bytes │ \u001b[1;33mKO  LEAK (+55 bytes dangling)\u001b[0m │\n└──────┴────────────────┴─────────┴───────┴──────────┴───────────────────────────────┘\n \u001b[1;31mOVERALL RESULT:\u001b[0m [\u001b[1;31mKO\u001b[0m] Found \u001b[1;31m4\u001b[0m critical memory points.",
+   "code": 0,
+   "ms": 1300
+  }
+ ]
+}

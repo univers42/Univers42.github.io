@@ -1,0 +1,51 @@
+{
+ "title": "Four formulas, four answers",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "cat try.mjs",
+   "note": "A short script loads the engine that is already compiled in pkg/",
+   "out": "import { readFileSync } from 'node:fs';\nimport { initSync, eval_formula, validate } from './pkg/formula_engine.js';\n\ninitSync({ module: readFileSync('pkg/formula_engine_bg.wasm') });\n\nconst formula = process.argv[2];\nconst row = {\n  Seats: { type: 'number', value: 40 },\n  Ticket: { type: 'number', value: 8 },\n};\nconst { value, error } = JSON.parse(eval_formula(formula, JSON.stringify(row)));\nconst { dependencies } = JSON.parse(validate(formula));\nconsole.log(error ?? value.value, '| reads', dependencies);",
+   "code": 0,
+   "ms": 130
+  },
+  {
+   "cmd": "node try.mjs 'Seats * Ticket'",
+   "out": "320 | reads [ 'Seats', 'Ticket' ]",
+   "code": 0,
+   "ms": 233
+  },
+  {
+   "cmd": "node try.mjs 'if(Seats > 30, \"Bring more chairs\", \"Fine\")'",
+   "out": "Bring more chairs | reads [ 'Seats' ]",
+   "code": 0,
+   "ms": 194
+  },
+  {
+   "cmd": "node try.mjs 'round(Seats / 3, 2'",
+   "out": "[18..18] Expected RParen, got 'Eof' | reads []",
+   "code": 0,
+   "ms": 189
+  },
+  {
+   "cmd": "node -p 'f = 1; for (v of \"abcdef\") f = `sum(map([1,2,3,4,5,6,7,8,9,10], ${v} => ${f}))`' > loops.txt",
+   "note": "Six loops inside each other: a million turns",
+   "out": "",
+   "code": 0,
+   "ms": 123
+  },
+  {
+   "cmd": "node try.mjs \"$(cat loops.txt)\"",
+   "out": "Formula budget exceeded: more than 1000000 instructions | reads []",
+   "code": 0,
+   "ms": 592
+  },
+  {
+   "cmd": "cargo test 2>&1 | grep -E '^test |result: ok. 11'",
+   "note": "The project's own tests",
+   "out": "test tests::budget_exceeded_with_small_budget ... ok\ntest tests::batch_answers_ok_with_an_empty_row_when_one_row_fails ... ok\ntest tests::budget_is_per_evaluation ... ok\ntest tests::boundary_is_exact ... ok\ntest tests::explicit_budget_large_enough_to_succeed ... ok\ntest tests::nested_map_exceeds_small_budget ... ok\ntest tests::nested_map_succeeds_large_budget ... ok\ntest tests::one_plus_one_under_default_budget ... ok\ntest tests::one_vm_shares_its_budget_across_executions ... ok\ntest tests::stack_overflow_distinct_from_budget ... ok\ntest tests::default_budget_has_100x_headroom ... ok\ntest result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+   "code": 0,
+   "ms": 316
+  }
+ ]
+}

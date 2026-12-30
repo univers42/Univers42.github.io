@@ -1,0 +1,13 @@
+{
+ "title": "Twelve sorts, one list",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "../libft/showcase/bin/sorts",
+   "note": "Twelve sorts, the same 30,000 numbers.",
+   "out": "+------------------------------------------------------------------------------+\n+                                  sort race                                   +\n+                       30 000 shuffled ints, same input                       +\n+------------------------------------------------------------------------------+\n  intro_sort       \u001b[32m✓\u001b[0m      2.70 ms\n  tim_sort         \u001b[32m✓\u001b[0m      1.65 ms\n  heap_sort        \u001b[32m✓\u001b[0m      3.31 ms\n  merge_sort       \u001b[32m✓\u001b[0m      2.85 ms\n  shell_sort       \u001b[32m✓\u001b[0m      3.94 ms\n  comb_sort        \u001b[32m✓\u001b[0m      2.29 ms\n  counting_sort    \u001b[32m✓\u001b[0m      0.78 ms\n  pigeonhole_sort  \u001b[32m✓\u001b[0m      0.22 ms\n  cocktail_shaker  \u001b[32m✓\u001b[0m   1871.30 ms\n  selection_sort   \u001b[32m✓\u001b[0m    213.07 ms\n  gnome_sort       \u001b[32m✓\u001b[0m   2047.26 ms\n  odd_even_sort    \u001b[32m✓\u001b[0m    709.18 ms\n\n\u001b[1m  time, log scale (each 10 cells = 10x slower)\u001b[0m\n  intro_sort       \u001b[36m███████████\u001b[0m\n  tim_sort         \u001b[36m█████████\u001b[0m\n  heap_sort        \u001b[36m████████████\u001b[0m\n  merge_sort       \u001b[36m████████████\u001b[0m\n  shell_sort       \u001b[36m█████████████\u001b[0m\n  comb_sort        \u001b[36m███████████\u001b[0m\n  counting_sort    \u001b[36m██████\u001b[0m\n  pigeonhole_sort  \u001b[36m█\u001b[0m\n  cocktail_shaker  \u001b[36m████████████████████████████████████████\u001b[0m\n  selection_sort   \u001b[36m██████████████████████████████\u001b[0m\n  gnome_sort       \u001b[36m████████████████████████████████████████\u001b[0m\n  odd_even_sort    \u001b[36m████████████████████████████████████\u001b[0m",
+   "code": 0,
+   "ms": 6183
+  }
+ ]
+}

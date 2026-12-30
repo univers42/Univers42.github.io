@@ -1,0 +1,13 @@
+{
+ "title": "Fourteen formats, compared",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "../libft/showcase/bin/printf",
+   "note": "The C library that every system has, against ours.",
+   "out": "\u001b[1mformat     ft_printf                  printf (libc)              \u001b[0m\n%d         [-2147483648]              [-2147483648]              \u001b[32m✓ same\u001b[0m\n%+08d      [+0000042]                 [+0000042]                 \u001b[32m✓ same\u001b[0m\n%-8s|      [left    |]                [left    |]                \u001b[32m✓ same\u001b[0m\n%.3s       [tru]                      [tru]                      \u001b[32m✓ same\u001b[0m\n%x         [beef]                     [beef]                     \u001b[32m✓ same\u001b[0m\n%#X        [0XBEE]                    [0XBEE]                    \u001b[32m✓ same\u001b[0m\n% i        [ 7]                       [ 7]                       \u001b[32m✓ same\u001b[0m\n%u         [4294967295]               [4294967295]               \u001b[32m✓ same\u001b[0m\n%ld        [-9223372036854775808]     [-9223372036854775808]     \u001b[32m✓ same\u001b[0m\n%llu       [18446744073709551615]     [18446744073709551615]     \u001b[32m✓ same\u001b[0m\n%hhd       [44]                       [44]                       \u001b[32m✓ same\u001b[0m\n%zu        [123456789]                [123456789]                \u001b[32m✓ same\u001b[0m\n%c%c%c     [ft!]                      [ft!]                      \u001b[32m✓ same\u001b[0m\n%5d%%      [   99%]                   [   99%]                   \u001b[32m✓ same\u001b[0m\n\n\u001b[1m14/14 conversions byte-identical to libc\u001b[0m",
+   "code": 0,
+   "ms": 2027
+  }
+ ]
+}

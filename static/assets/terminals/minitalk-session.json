@@ -1,0 +1,44 @@
+{
+ "title": "One message, 73 signals",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "setsid ./server > server.log & sleep 1; cat server.log",
+   "note": "The server runs in its own session here, and writes to a file so that we can look at it.",
+   "out": "Server PID: 309723",
+   "code": 0,
+   "ms": 1231
+  },
+  {
+   "cmd": "P=$(grep -o \"[0-9]*\" server.log)",
+   "out": "",
+   "code": 0,
+   "ms": 26
+  },
+  {
+   "cmd": "./client $P \"Hello\"",
+   "out": "Server ready, waiting for transmission slot...\nSending message (5 characters)\nStarting transmission (5 characters)...\nMessage was received by the server.",
+   "code": 0,
+   "ms": 20
+  },
+  {
+   "cmd": "cat server.log",
+   "out": "Server PID: 309723\nSIZE_MSG: [5]\nMessage received: Hello",
+   "code": 0,
+   "ms": 2
+  },
+  {
+   "cmd": "strace -e trace=kill ./client $P \"Hello\" 2>&1 | grep '^kill.*SIGUSR' | sed -n '1p;34,41p'",
+   "note": "strace shows what really went from the client to the server.",
+   "out": "kill(309723, SIGUSR1)                   = 0\nkill(309723, SIGUSR1)                   = 0\nkill(309723, SIGUSR2)                   = 0\nkill(309723, SIGUSR1)                   = 0\nkill(309723, SIGUSR1)                   = 0\nkill(309723, SIGUSR2)                   = 0\nkill(309723, SIGUSR1)                   = 0\nkill(309723, SIGUSR1)                   = 0\nkill(309723, SIGUSR1)                   = 0",
+   "code": 0,
+   "ms": 76
+  },
+  {
+   "cmd": "strace -e trace=kill ./client $P \"Hello\" 2>&1 | grep -c '^kill.*SIGUSR'",
+   "out": "73",
+   "code": 0,
+   "ms": 67
+  }
+ ]
+}

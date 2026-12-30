@@ -1,0 +1,27 @@
+{
+ "title": "Nothing broken, and still 31.5 out of 100",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "deos verify verre --pages / | cut -c1-88",
+   "note": "the page is being served in another window; open it at five sizes and measure",
+   "out": "capturing 5 viewports of http://localhost:3001 …\ninteracting (links, focus, mobile nav, forms, reduced motion) …\nINFO run 20261230-172230Z-verify · contact sheet sites/verre/design/runs/20261230-17223\n  MAJOR   upscaled-images              tablet  1 image(s) rendered larger than their pix\n  advice  tell:repetitive-grid         desktop,laptop,tablet,mobile,mobile-sm  6 identic\n\nPASS all deterministic floors met\n\nreceipt: sites/verre/design/reports/verify-20261230-172230Z-verify.json — next: /desig",
+   "code": 0,
+   "ms": 61839
+  },
+  {
+   "cmd": "deos score verre | head -5 | cut -c1-88",
+   "note": "no critic has looked at it, so what is it worth?",
+   "out": "# Scorecard — verre · run 20261230-172230Z-verify\n\n**31.5 / 100** · Incomplete — 33% of criteria scored · projected 95.5 if the rest sc\n\nΔ vs 20261230-172113Z-verify: **+0**",
+   "code": 0,
+   "ms": 1187
+  },
+  {
+   "cmd": "deos score verre | grep '^| [a-z_]* | [a-z0-9]* | [cd][a-z]* ' | cut -d'|' -f2,4-6",
+   "note": "line by line: what was measured, and what nobody has judged",
+   "out": " art_direction | critic | 8 | SKIP \n originality | critic | 7 | SKIP \n typography | critic | 6 | SKIP \n composition | critic | 7 | SKIP \n color_light | critic | 4 | SKIP \n imagery | critic | 3 | SKIP \n message_ia | critic | 7 | SKIP \n readability | deterministic | 4 | 2.5 \n interaction | critic | 6 | SKIP \n responsive | deterministic | 5 | 5 \n conversion | critic | 3 | SKIP \n semantics | deterministic | 4 | 4 \n token_adherence | deterministic | 5 | 5 \n runtime_health | deterministic | 5 | 5 \n build_quality | deterministic | 6 | SKIP \n accessibility | deterministic | 10 | 10 \n performance | deterministic | 10 | SKIP ",
+   "code": 0,
+   "ms": 935
+  }
+ ]
+}

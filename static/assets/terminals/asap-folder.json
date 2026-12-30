@@ -1,0 +1,45 @@
+{
+ "title": "The workspace, seen from outside",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "ls",
+   "out": "Compost.omd\nGarden plan.omd\nPeople\nPlants\nSeed swap.omd\nTool shed.omd\nWatering.omd",
+   "code": 0,
+   "ms": 289
+  },
+  {
+   "cmd": "cat Watering.omd",
+   "note": "A page is a text file with a short header",
+   "out": "---\nicon: \"💧\"\nid: \"d90d8bb5-fc14-4b0b-ab1d-f9f7c21e3524\"\ntitle: \"Watering\"\n---\n\nOne can per bed, before nine.\n\nThe beds are listed in [[page:b6d6775f-ecf7-4d02-a3c9-12847fe3d609]].\n\n> [!💡] The tap on the north wall freezes at night.\n\n## This week\n\n- [ ] Monday: Nora\n\n- [ ] Wednesday: Tariq\n\n- [ ] Friday: Mei",
+   "code": 0,
+   "ms": 7
+  },
+  {
+   "cmd": "grep -rl \"Mei\" .",
+   "note": "Search it with the tools you already have",
+   "out": "./People/Mei.omd\n./Watering.omd",
+   "code": 0,
+   "ms": 13
+  },
+  {
+   "cmd": "git init -q && git add . && git commit -qm \"Before spring\"",
+   "note": "Give the folder a history, then change your mind",
+   "out": "",
+   "code": 0,
+   "ms": 46
+  },
+  {
+   "cmd": "sed -i 's/at night/after ten/' Watering.omd",
+   "out": "",
+   "code": 0,
+   "ms": 10
+  },
+  {
+   "cmd": "git diff -U0 Watering.omd",
+   "out": "diff --git a/Watering.omd b/Watering.omd\nindex 4d70f9e..b1b5130 100644\n--- a/Watering.omd\n+++ b/Watering.omd\n@@ -11 +11 @@ The beds are listed in [[page:b6d6775f-ecf7-4d02-a3c9-12847fe3d609]].\n-> [!💡] The tap on the north wall freezes at night.\n+> [!💡] The tap on the north wall freezes after ten.",
+   "code": 0,
+   "ms": 30
+  }
+ ]
+}

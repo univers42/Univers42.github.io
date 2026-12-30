@@ -1,0 +1,47 @@
+{
+ "title": "Six commands in Polish",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "words=(one shell many tests); w=${words[3]}; echo \"${#words[@]} words, the last is ${w^^}\"",
+   "note": "An array, capital letters on the way out, and a pattern with a capture.",
+   "out": "4 words, the last is TESTS",
+   "code": 0,
+   "ms": 99
+  },
+  {
+   "cmd": "[[ \"42ctl v3\" =~ ^([0-9]+) ]] && echo \"starts with ${BASH_REMATCH[1]}\"",
+   "out": "starts with 42",
+   "code": 0,
+   "ms": 2
+  },
+  {
+   "cmd": "diff <(printf '%s\\n' ls cd pwd) <(printf '%s\\n' ls cd exit)",
+   "note": "Compare the output of two commands without a temporary file.",
+   "out": "3c3\n< pwd\n---\n> exit",
+   "code": 1,
+   "ms": 3
+  },
+  {
+   "cmd": "declare -A price=([tea]=3 [cake]=5); echo \"both: $(( price[tea] + price[cake] ))\"",
+   "note": "A dictionary, and arithmetic on the numbers inside.",
+   "out": "both: 8",
+   "code": 0,
+   "ms": 2
+  },
+  {
+   "cmd": "help -s cd",
+   "note": "The built-in help.",
+   "out": "cd [-L|-P] [dir] | cd - | cd old new",
+   "code": 0,
+   "ms": 1
+  },
+  {
+   "cmd": "cd /nowhere || echo \"status $?\"",
+   "note": "And an honest error when we get it wrong.",
+   "out": "polish: line 11: cd: /nowhere: No such file or directory\nstatus 1",
+   "code": 0,
+   "ms": 2
+  }
+ ]
+}

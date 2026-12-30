@@ -1,0 +1,45 @@
+{
+ "title": "Three mistakes, caught before the download",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "sed -i 's/^disk_gb = 15/disk_bg = 15/' born2root.toml",
+   "note": "One wrong letter in the settings file: disk_bg instead of disk_gb.",
+   "out": "",
+   "code": 0,
+   "ms": 30
+  },
+  {
+   "cmd": "make -s config 2>&1 | grep -o \"vm.disk_bg.*gb?)\"",
+   "out": "vm.disk_bg: unknown key (did you mean disk_gb?)",
+   "code": 0,
+   "ms": 338
+  },
+  {
+   "cmd": "sed -i 's/^disk_bg = 15/disk_gb = 15/' born2root.toml",
+   "out": "",
+   "code": 0,
+   "ms": 1
+  },
+  {
+   "cmd": "make -s config | tail -1",
+   "out": "✓ /work/b2b/born2root.toml is valid",
+   "code": 0,
+   "ms": 368
+  },
+  {
+   "cmd": "make -s partitions SIZE_B2B=6",
+   "note": "Too small a disk.",
+   "out": "partition_recipe: 6144 MB is too small for this layout.\n  floors 6528 MB + swap 1024 MB + boot/overhead 521 MB = 8073 MB minimum\n  SIZE_B2B must be at least 8   (make all SIZE_B2B=8)\nmake: *** [Makefile:1016: partitions] Error 1",
+   "code": 2,
+   "ms": 311
+  },
+  {
+   "cmd": "make -s features SIZE_B2B=10 PROFILE=full 2>&1 | tail -10",
+   "note": "A disk that is big enough, for too long a list of programs.",
+   "out": "  ✗ does not fit:\n      /      needs 3892 MB, has 2307 MB\n      /opt   needs 395 MB, has 232 MB\n      /var   needs 3418 MB, has 1916 MB\n      /home  needs 1153 MB, has 533 MB\n\n    This set fits from SIZE_B2B=19   (make all SIZE_B2B=19)\n    Or drop a feature: FEATURES=\"-docker\"   Or a smaller profile: PROFILE=minimal\n\nmake: *** [Makefile:1022: features] Error 1",
+   "code": 0,
+   "ms": 1589
+  }
+ ]
+}

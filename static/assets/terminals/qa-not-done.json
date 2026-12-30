@@ -1,0 +1,33 @@
+{
+ "title": "The agent wants to finish",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "cat edit.jsonl",
+   "note": "The record of a working session: the agent has edited a page, and nothing else.",
+   "out": "{\"name\":\"Edit\",\"input\":{\"file_path\":\"/site/shop.html\",\"new_string\":\"...\"}}",
+   "code": 0,
+   "ms": 77
+  },
+  {
+   "cmd": "echo '{\"transcript_path\":\"edit.jsonl\"}' | node a11y/.claude/hooks/a11y-stop.mjs | fold -s -w 88",
+   "note": "It wants to say \"done\". The hook reads the record first.",
+   "out": "{\"decision\":\"block\",\"reason\":\"UI files changed but no measurement was run for: \ntools/audit.mjs, tools/keyboard.mjs, tools/contrast.mjs. Run them on the changed pages \n(desktop and 390 px) and report the numbers, or say plainly why they could not run. \nNever report a fix as done without a re-measure.\"}",
+   "code": 0,
+   "ms": 82
+  },
+  {
+   "cmd": "echo 'node tools/audit.mjs; node tools/keyboard.mjs; node tools/contrast.mjs' >> edit.jsonl",
+   "note": "We add three measurements to the record and ask again. No answer means: you may go.",
+   "out": "",
+   "code": 0,
+   "ms": 1
+  },
+  {
+   "cmd": "echo '{\"transcript_path\":\"edit.jsonl\"}' | node a11y/.claude/hooks/a11y-stop.mjs; echo \"exit $?\"",
+   "out": "exit 0",
+   "code": 0,
+   "ms": 82
+  }
+ ]
+}

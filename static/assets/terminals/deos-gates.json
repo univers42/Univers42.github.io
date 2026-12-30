@@ -1,0 +1,39 @@
+{
+ "title": "Change an approved page, and the door closes",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "deos new my-site",
+   "note": "a new site starts with every door closed",
+   "out": "PASS created sites/my-site/design — next: deos discovery start my-site --depth standard",
+   "code": 0,
+   "ms": 3010
+  },
+  {
+   "cmd": "deos gate my-site discovery | cut -c1-88",
+   "out": "gate discovery — BLOCKED\n  FAIL core questions answered — missing: #1, #5, #6, #7, #9, #13, #15, #16, #26, #30,\n  PASS vague answers followed up — none pending\n  PASS assumptions approved by human — no core assumptions\n  FAIL stages 1,2,3 confirmed — unconfirmed: 1, 2, 3",
+   "code": 0,
+   "ms": 2651
+  },
+  {
+   "cmd": "deos gate riser system | head -1",
+   "note": "the coffee maker's site has an approved art direction, so the next door is open",
+   "out": "gate system — OPEN",
+   "code": 0,
+   "ms": 2212
+  },
+  {
+   "cmd": "echo \"Maybe purple after all.\" >> sites/riser/design/ART_DIRECTION.md",
+   "note": "change one line of that approved document, and ask again",
+   "out": "",
+   "code": 0,
+   "ms": 6
+  },
+  {
+   "cmd": "deos gate riser system | grep -v PASS",
+   "out": "gate system — BLOCKED\n  FAIL ART_DIRECTION.md approved — stale (edited after approval — re-approve)",
+   "code": 0,
+   "ms": 2677
+  }
+ ]
+}
