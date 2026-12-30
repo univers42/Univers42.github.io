@@ -3,7 +3,7 @@ title: Run the magazine
 description: Issues, important stories, dates and the logbook.
 ---
 
-The first page of the magazine changes by itself. The site is built again every morning, and it looks at the date.
+The first page of the magazine changes by itself. The site is built again every hour, and it looks at the date.
 
 ## A new issue every Monday
 
@@ -43,7 +43,7 @@ Use it rarely. If everything is important, nothing is.
 
 ## The logbook
 
-Releases, new projects and new people come from GitHub every morning. Only what happens in real life is written by hand, at the end of `data/magazine.yml`:
+New projects and new people come from GitHub every hour, releases once a day. Only what happens in real life is written by hand, at the end of `data/magazine.yml`:
 
 ```sh
 events:

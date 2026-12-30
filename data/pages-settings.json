@@ -1,13 +1,10 @@
 {
-  "_": "hideReadme: projects whose README should not be shown here. categories: projects that belong somewhere else than their GitHub topic says.",
+  "_": "hideReadme: projects whose README should not be shown here. sentences: the words used for a project when its text on GitHub is too long. The kinds of projects are in data/skills.json.",
   "hideReadme": [],
-  "categories": {
-    "red-tetris": "gaming",
-    "swingy": "gaming",
-    "playground": "gaming",
-    "born2root": "tools",
-    "harness42": "tools",
-    "jobRadar42": "tools",
-    "inception-of-things": "tools"
+  "sentences": {
+    "hydrawn": "A whiteboard in your browser. Send one link and draw together.",
+    "polish": "A shell for Linux, written from scratch in C.",
+    "fdf": "A tiny 3D engine for Linux, with a black hole inside.",
+    "42ctl": "One command for the whole 42 stack. Your secrets stay on your machine."
   }
 }

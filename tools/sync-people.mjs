@@ -79,4 +79,9 @@ async function main() {
   console.log(`${list.length} people and ${bots.length} machines written to assets/people.json (it had ${old.people.length}), ${calls} calls.`);
   for (const p of list) for (const [r, v] of Object.entries(p.repos)) if (v[1] && v[1] < born.get(r) && Object.keys(p.repos).length === 1) console.log(`  check: ${p.login} appears only in ${r}, with work older than the repository. If that code was imported, add them to "upstream".`);
 }
-main().catch(e => { console.error(`${e.message}. The old list is kept.`); process.exit(1); });
+// Whoever asked not to be listed leaves the old list too, even on a day GitHub does not answer.
+async function hideInOld() {
+  const { hide } = JSON.parse(await readFile(at('people-settings.json'), 'utf8')), old = JSON.parse(await readFile(out, 'utf8')), gone = new Set(hide.map(n => n.toLowerCase())), left = old.people.filter(p => !gone.has(p.login.toLowerCase()));
+  if (left.length < old.people.length) await writeFile(out, `{"org":${JSON.stringify(old.org)},"synced":${JSON.stringify(old.synced)},"people":[\n${left.map(p => JSON.stringify(p)).join(',\n')}\n],"machines":${JSON.stringify(old.machines)}}\n`);
+}
+main().catch(async e => { await hideInOld(); console.error(`${e.message}. The old list is kept.`); process.exit(1); });

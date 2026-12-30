@@ -32,4 +32,4 @@ As long as you have not written anything, your page asks search engines not to l
 
 ## You would rather not have a page
 
-Ask in a [discussion](https://github.com/orgs/Univers42/discussions/3), or add your username to `hide` in `tools/people-settings.json`. You disappear from the crew and from the people at the next daily run.
+Ask in a [discussion](https://github.com/orgs/Univers42/discussions/3), or add your username to `hide` in `tools/people-settings.json`. You disappear from the crew and from the people within about an hour.

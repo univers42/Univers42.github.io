@@ -1,6 +1,7 @@
 // The editorial: stories/, guides/ and one page per project. The cinematic front page is front/index.html.
 import storyBody from './plugins/story-body.mjs';
 import { GENRES } from './src/editorial/genres.mjs';
+import { OLD, SKILLS } from './src/editorial/skills.mjs';
 
 const home = hash => `pathname:///#${hash}`;                    // the front page is outside Docusaurus, so these are full page loads
 const repo = 'https://github.com/Univers42/Univers42.github.io';
@@ -46,7 +47,7 @@ export default {
     colorMode: { defaultMode: 'light', disableSwitch: true, respectPrefersColorScheme: false },
     navbar: {
       items: [
-        { href: home('launchpad'), label: 'Apps', target: '_self', position: 'right' },
+        { href: home('wheel'), label: 'Wheel', target: '_self', position: 'right' },
         { to: '/stories/', label: 'Magazine', position: 'right', activeBaseRegex: '^/(stories|issues|logbook)/' },
         { to: '/people/', label: 'People', position: 'right' },
         { to: '/projects/', label: 'Projects', position: 'right' },
@@ -63,5 +64,5 @@ export default {
     },
     prism: { theme: { plain: { color: '#fbf3e4', backgroundColor: '#1c0a26' }, styles: [{ types: ['comment'], style: { color: '#c9b6f2' } }, { types: ['string', 'attr-value'], style: { color: '#d2f24b' } }, { types: ['keyword', 'tag', 'title'], style: { color: '#ff9a84' } }] }, additionalLanguages: ['bash'] },
   },
-  customFields: { repo, genres: GENRES },
+  customFields: { repo, genres: GENRES, skills: SKILLS, old: OLD },
 };

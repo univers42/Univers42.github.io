@@ -35,7 +35,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 12px)}
 a,button,summary,select,label{touch-action:manipulation}
 h2,h3{text-wrap:balance}
 p,dd,li{text-wrap:pretty}
-#wall,#crew,#live,#launchpad,#stories,#join{scroll-margin-top:calc(-12px)}
+#wall,#crew,#live,#wheel,#stories,#join{scroll-margin-top:calc(-12px)}
 body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.5 var(--display);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 /* two rings, one dark and one light, so the focus shows on every colour of the page */
@@ -149,47 +149,89 @@ a.stat:hover b{color:var(--lime)}
 .rise{transition:opacity 1s,transform 1s cubic-bezier(.16,.8,.2,1)}
 .js .rise.on{opacity:1;transform:none}
 
-/* ---------- launchpad ---------- */
-.pad{background:var(--paper);color:var(--ink);padding:clamp(64px,7vw,112px) var(--pad) clamp(40px,4vw,64px);position:relative;z-index:2;--dot:var(--violet)}
-.pad h2,.join h2,.wall h2,.crew h2{font:800 clamp(44px,8vw,132px)/.9 var(--display);font-variation-settings:"wdth" 78;letter-spacing:-.022em;margin-top:22px;max-width:12ch}
-.pad .intro-p,.wall .intro-p,.crew .intro-p{max-width:38ch;margin-top:26px;font-size:clamp(17px,1.4vw,21px)}
-.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(36px,4vw,64px);border-top:1px solid var(--rule)}
-.app{padding:clamp(26px,3.4vw,56px) clamp(20px,3vw,56px) clamp(30px,4vw,64px);border-bottom:1px solid var(--rule)}
-.app:nth-child(odd){padding-left:0;border-right:1px solid var(--rule)}
-.app:nth-child(even){padding-right:0}
-.app .win{position:relative;aspect-ratio:10/7;border-radius:clamp(14px,1.6vw,26px);border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;transition:transform .18s steps(3),box-shadow .18s steps(3)}
-.app .win canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.win.on .maker{visibility:hidden}
-.app:hover .win{transform:translate(9px,-9px);box-shadow:-3px 3px 0 var(--coral),-6px 6px 0 var(--violet),-9px 9px 0 var(--ink)}
-.win{container-type:inline-size}
-.maker{position:absolute;right:3%;bottom:3%;width:50%;height:58%;object-fit:contain;object-position:right bottom}
-/* the app itself, on a screen; its maker stands in front of it */
-.scr{position:absolute;left:4.5%;top:6.5%;width:82%;aspect-ratio:16/10.4;border:2px solid var(--ink);border-radius:clamp(8px,1vw,14px);overflow:hidden;background:var(--paper)}
-.scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.term{background:var(--ink);color:var(--paper);padding:3.6cqw 3.6cqw}
-.term code{display:block;font:400 clamp(5.6px,2.12cqw,16px)/1.62 var(--mono);white-space:pre}
-.term i{font-style:normal;color:var(--coral)}.term b{font-weight:500;color:var(--lime)}
-.w-violet{background:var(--violet);color:var(--paper)} .w-lime{background:var(--lime)} .w-coral{background:var(--coral)} .w-paper{background:var(--paper)} .w-lilac{background:var(--lilac)}
-.app h3{display:flex;align-items:center;gap:14px;font:800 clamp(34px,4.4vw,72px)/.95 var(--display);font-variation-settings:"wdth" 78;letter-spacing:-.02em}
-.app-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin-top:24px}
-.plat{font-weight:600;font-size:15px}
-.app h3 img{width:.72em;height:.72em;border-radius:22%;flex:none}
-.app>p{margin-top:12px;max-width:34ch;font-size:clamp(17px,1.4vw,21px);line-height:1.4}
-.app-go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:20px}
-.app-go>a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
-.app-go>a:not(.btn):hover{color:var(--violet)}
-.app-go .btn{min-height:50px}
-.inst[open]{flex-basis:100%;order:9}
-.app-go summary.btn{display:inline-flex;font-weight:700}
-.app-go .inst:not(:has(.btn)){order:8}
-.inst .cmd{margin-top:6px}
-.inst p{margin-top:10px;font-size:15px}
+/* ---------- the wheel ---------- */
+.wheel{--ray:#c4e539;position:relative;z-index:2;overflow:hidden;color:var(--ink);background:var(--lime);padding:clamp(48px,5vw,84px) var(--pad) clamp(48px,5vw,84px)}
+.wheel::before{content:"";position:absolute;left:33%;top:50%;width:240vmax;height:240vmax;margin:-120vmax;background:repeating-conic-gradient(var(--ray) 0 7.5deg,transparent 0 15deg)}
+.wh-in{position:relative;display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);grid-template-areas:"stage side" "stage out";grid-template-rows:auto 1fr;gap:20px clamp(24px,3vw,56px);align-items:start;max-width:1680px;margin:0 auto}
+.wh-stage{grid-area:stage;align-self:center;margin-left:calc(var(--pad)*-.4)}
+.wh-side{grid-area:side}.wh-out{grid-area:out}
+.wheel h2{font:800 clamp(44px,5.4vw,92px)/.9 var(--display);font-variation-settings:"wdth" 78;letter-spacing:-.022em}
+.wheel .intro-p{margin-top:12px;font-size:clamp(17px,1.3vw,20px)}
+.wh-picks{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.wh-picks button{min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:20px;background:var(--paper);color:var(--ink);font:700 15px/1.1 var(--display);cursor:pointer;transition:transform .12s steps(2),box-shadow .12s steps(2)}
+.wh-picks button:hover{transform:translate(2px,-2px);box-shadow:-3px 3px 0 var(--ink)}
+.wh-picks button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.wh-stage svg{display:block;width:100%;height:auto;overflow:visible}
+.wh-stage .k{stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.wh-stage .c{fill:var(--paper)}
+.wh-stage .l{fill:none;stroke-width:4}
+.wh-stage .gl>g{fill:var(--paper)}
+.wh-stage .gl>g{display:none}.gl[data-g="open"] .g-open,.gl[data-g="grip"] .g-grip,.gl[data-g="point"] .g-point{display:inline!important}
+.wh-stage .hose{stroke-width:15}.wh-stage .leg{stroke-width:17}
+.wh-stage .ic{stroke-width:4.4}
+.wh-stage .sl{cursor:pointer}
+.wh-stage .sl text{font:800 21px/1 var(--display);font-variation-settings:"wdth" 80;letter-spacing:-.01em;stroke:none}
+.wh-stage .sl .long{font-size:18.5px}
+.wh-stage .sl:hover>path{fill:var(--paper)}.wh-stage .sl:hover text{fill:var(--ink)}
+.wh-stage.fast .sl{pointer-events:none}
+.wh-stage #wh-hub,.wh-stage #wh-man{cursor:pointer}
+.wh-stage .bu{fill:var(--paper)}.wh-stage .bu.b{fill:var(--coral)}
+.wh-stage.blink .bu{fill:var(--coral)}.wh-stage.blink .bu.b{fill:var(--paper)}
+/* moods: one face part is shown at a time */
+#wh-face .dizzy,#wh-face .oh,.fast #wh-face .see,.fast #wh-face .grin{display:none}
+.fast #wh-face .dizzy,.fast #wh-face .oh{display:inline}
+#wh-man :is(.dizzy,.shut,.oh,.teeth,.grin){display:none}
+#wh-man:is([data-mood="grin"],[data-mood="shut"]) .grin,#wh-man[data-mood="oh"] .oh,#wh-man[data-mood="dizzy"] :is(.dizzy,.oh),#wh-man[data-mood="teeth"] .teeth,#wh-man[data-mood="shut"] .shut{display:inline}
+#wh-man:is([data-mood="dizzy"],[data-mood="shut"]) :is(.e1,.e2){display:none}
+/* what the wheel stopped at */
+.wh-out{border:2.5px solid var(--ink);border-radius:22px;background:var(--paper);padding:18px 22px 20px;min-height:352px;box-shadow:-7px 7px 0 var(--ink)}
+.wh-out.wait>*{opacity:.22}
+.wh-k{font:500 13px/1.2 var(--mono)}
+.wh-out h3{margin-top:5px;font:800 clamp(28px,2.5vw,42px)/1 var(--display);font-variation-settings:"wdth" 80;letter-spacing:-.02em}
+.wh-b{margin-top:7px;font-size:16px;line-height:1.35}
+.wh-out ul{list-style:none;margin:12px 0 0;padding:0}
+.wh-out li{border-top:1.5px solid var(--rule)}
+.wh-out li button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:13px;width:100%;min-height:62px;padding:7px 6px;cursor:pointer}
+.wh-out li button:hover{background:var(--lime)}
+.wh-out li img,.wh-out li i{flex:none;width:44px;height:44px;border-radius:11px}
+.wh-out li i{display:grid;place-items:center;border:2px solid var(--ink);background:var(--lilac);font:800 17px/1 var(--display);text-transform:capitalize}
+.wh-out li span{min-width:0}
+.wh-out li b{display:block;font:800 18px/1.15 var(--display);overflow-wrap:anywhere}
+.wh-out li small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font-size:15px;line-height:1.35}
+.wh-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wh-go .btn{min-height:46px}
+.wh-out.in li{animation:deal .36s steps(5) backwards;animation-delay:calc(var(--n)*90ms)}
+.wh-out.in h3{animation:pop .36s steps(5)}
+@keyframes deal{from{opacity:0;transform:translateX(-46px) rotate(-3deg)}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.07)}}
+@media (min-width:981px) and (max-height:820px){   /* small laptops: the buttons, the wheel and the answer on one screen */
+  .wheel{padding-top:26px;padding-bottom:30px}
+  .wh-in{gap:14px 32px}
+  .wheel h2{font-size:48px}.wheel .intro-p{margin-top:6px;font-size:16px}
+  .wh-picks{margin-top:11px;gap:6px}.wh-picks button{min-height:34px;padding:0 11px;font-size:14px}
+  .wh-out{min-height:300px;padding:13px 18px 14px}.wh-out h3{font-size:27px}.wh-b{margin-top:4px}
+  .wh-out ul{margin-top:8px}.wh-out li button{min-height:52px;padding:4px 6px}.wh-go{margin-top:8px}.wh-go .btn{min-height:42px}
+}
+@media (max-width:980px){
+  .wh-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "stage" "out";grid-template-rows:none}
+  .wheel::before{left:50%;top:56%}
+  .wh-stage{margin:0 -6px;max-width:760px}
+  .wh-picks button{min-height:44px}
+}
+@media (max-width:600px){
+  .wh-stage .sl text{display:none}
+  .wh-stage .ic{transform:translate(744px,308px) scale(1.5)}
+  .wh-out{padding:16px 16px 18px}
+  .wh-out li small{-webkit-line-clamp:2}
+}
+.join h2,.wall h2,.crew h2{font:800 clamp(44px,8vw,132px)/.9 var(--display);font-variation-settings:"wdth" 78;letter-spacing:-.022em;margin-top:22px;max-width:12ch}
+.wall .intro-p,.crew .intro-p{max-width:38ch;margin-top:26px;font-size:clamp(17px,1.4vw,21px)}
 summary{cursor:pointer}
-.inst summary,.how summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;list-style:none}
-.inst summary::-webkit-details-marker,.how summary::-webkit-details-marker{display:none}
-.inst summary::after,.how summary::after{content:"+" / "";font:500 20px/1 var(--mono)}
-.inst[open] summary::after,.how[open] summary::after{content:"\2212" / ""}
-.inst summary:hover,.how summary:hover{text-decoration:underline;text-underline-offset:4px}
+.how summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+" / "";font:500 20px/1 var(--mono)}
+.how[open] summary::after{content:"\2212" / ""}
+.how summary:hover{text-decoration:underline;text-underline-offset:4px}
 .how{margin-top:clamp(28px,3vw,44px)}
 .how p{max-width:68ch;margin-top:12px;font-size:15px}
 .cmd{display:flex;align-items:stretch;margin-top:18px;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff8ec}
@@ -205,33 +247,12 @@ summary{cursor:pointer}
 .stories .intro-p{max-width:32ch;font-size:clamp(17px,1.4vw,21px)}
 .all{padding:clamp(8px,1vw,20px) var(--pad) clamp(64px,8vw,120px)}
 
-/* ---------- the wall: every repository is a brick ---------- */
+/* ---------- the wall: every public repository ---------- */
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wall{background:var(--lilac);color:var(--ink);padding:clamp(64px,7vw,112px) var(--pad) clamp(56px,6vw,96px);position:relative;z-index:2;--dot:var(--violet)}
 .wall-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 48px;margin-bottom:clamp(32px,4vw,56px)}
 .wall-head .intro-p{margin-top:0}
-/* one course of bricks per genre; odd courses are set half a brick in, as in a real wall */
-.courses{border-top:2px solid var(--ink);padding:20px 0 4px}
-.course{display:grid;grid-template-columns:214px minmax(0,1fr);align-items:start}
-.c-lab{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:26px;margin-right:14px;padding:0 9px 0 8px;font:600 14.5px/1 var(--display);cursor:pointer}
-.c-lab b{font:500 13px/1 var(--mono)}
-.c-lab:hover{background:var(--paper)}
-.c-lab[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.c-bricks{display:flex;flex-wrap:wrap;gap:4px;padding:2px 0}
-.course:nth-child(even) .c-bricks{padding-left:20px}
-.bk{display:block;flex:none;width:36px;height:20px;border:1.5px solid var(--ink);border-radius:3px;background:var(--ink);transition:opacity .2s,transform .1s steps(2),box-shadow .1s steps(2)}
-.bk.fresh{background:var(--lime)}
-.bk.ghost{background:transparent;border-style:dashed}
-.bk.off{opacity:.16}
-.c-bricks .bk{cursor:pointer}
-.c-bricks .bk:hover{opacity:1;transform:translate(2px,-2px);box-shadow:-2px 2px 0 var(--coral)}
-.courses.pre .bk{opacity:0}
-.courses.lay .bk{animation:lay .3s steps(3) backwards;animation-delay:calc(var(--i)*14ms + var(--c)*26ms)}
-@keyframes lay{from{opacity:0;transform:translateY(-18px)}}
-.legend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;font:400 13px/1.2 var(--mono)}
-.legend li{display:flex;align-items:center;gap:8px}
-.legend .bk{width:22px;height:12px}
 /* the search stays in reach while the list scrolls */
 .wbar{position:sticky;top:var(--bar);z-index:4;display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(36px,4vw,60px);padding:10px 0;background:var(--lilac);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .w-q,.w-sel,.w-chk{min-height:50px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper)}
@@ -317,11 +338,12 @@ button.tag:hover{background:var(--lime)}
 .sh-rel div{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
 .sh-rel button{padding:7px 0 4px;border-bottom:2px solid currentColor;font:700 15px/1 var(--display)}
 .sh-rel button:hover{color:var(--violet)}
+.sh-plat{margin-top:18px;font-size:15px}.sh-plat+.cmd{margin-top:8px}
 .sh-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font:500 13px/1 var(--mono)}
 .sh-nav button{padding:16px 0;font-size:13px}
 .sh-nav button:hover{color:var(--violet)}
 .sh-nav button:disabled{opacity:.5;cursor:default;color:inherit}
-html.px .bk,html.px select,html.px .w-chk,html.px .w-chk input{cursor:var(--hand)}
+html.px select,html.px .w-chk,html.px .w-chk input{cursor:var(--hand)}
 @media (max-width:1099px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:799px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:519px){.wgrid{grid-template-columns:minmax(0,1fr)}.wc{min-height:0}}
@@ -351,6 +373,9 @@ html.px .bk,html.px select,html.px .w-chk,html.px .w-chk input{cursor:var(--hand
 .plate{flex:1;display:flex;flex-direction:column;gap:5px;padding:9px 10px 16px}
 .plate b{font:800 16px/1.05 var(--display);font-variation-settings:"wdth" 82;letter-spacing:-.01em;overflow-wrap:anywhere}
 .plate small{font:400 13px/1.2 var(--mono)}
+.crew-n button{all:unset;cursor:pointer;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+.crew-n button:hover{background:var(--ink);color:var(--lime)}
+.plate small{align-self:flex-start;padding:3px 6px;background:var(--lime);border:1.5px solid var(--ink);border-radius:5px;color:var(--ink)}.you .plate small{padding:0;background:none;border:0;color:inherit}
 .mate>*:hover .plate b,.mate>*:focus-visible .plate b{background:var(--ink);color:var(--lime);box-shadow:0 0 0 3px var(--ink);align-self:flex-start}
 .mate>*:focus-visible{outline:3px solid var(--violet);outline-offset:-3px}
 .crew .fine+.fine{margin-top:14px}
@@ -479,10 +504,9 @@ html.px #board{cursor:var(--cur)}
   .stories-t{grid-template-columns:minmax(0,1fr)}
   .shot.wide .lens{aspect-ratio:4/3}
   .shot-t{min-height:62px}
-  #crew-list.short .mate:nth-child(n+13):not(.you){display:none}
+  #crew-list.short .mate.later{display:none}
   #crew-all:not([hidden]){display:inline-flex}
-  .w-genre{display:none;flex:1 1 100%}
-  .wbar:has(.w-more[aria-expanded="true"]) .w-genre{display:block;order:3}
+  .w-genre{flex:1 1 100%;order:-1}
   .wbar:has(.w-more[aria-expanded="true"]){position:static}
   .w-filters{order:4}
   body{font-size:16px}
@@ -499,7 +523,6 @@ html.px #board{cursor:var(--cur)}
   .cap-go a{padding:0 10px}
   .ruler{display:none}
   .cta{max-width:none;gap:8px}
-  .app,.app:nth-child(odd),.app:nth-child(even){padding-left:0;padding-right:0;border-right:0}
   .join .btn{min-height:68px;min-width:0;flex:1}
   .lede,.cap p{font-size:15px;max-width:30ch;top:84px}
   .cap.dark p{background:var(--paper);box-shadow:0 0 0 10px var(--paper)}
@@ -511,21 +534,10 @@ html.px #board{cursor:var(--cur)}
   .big.title .w,.big.stack .w{display:block}
   .cta{top:calc(84px + 7.2em);left:var(--pad);font-size:15px}
   .cta .btn{min-height:46px;padding:0 12px;gap:10px;font-size:14px}
-  .apps{grid-template-columns:minmax(0,1fr)}
   .join .row{grid-template-columns:minmax(0,1fr)}
   .seal{position:static}
   .seal img{margin:0;width:min(78%,340px)}
   .seal blockquote{margin-left:0}
-  .course{grid-template-columns:150px minmax(0,1fr)}
-  .course{align-items:center;border-top:1px solid var(--rule);position:relative}
-  .courses{padding:0;border-bottom:1px solid var(--rule)}
-  .c-lab{margin-right:8px;padding:0 6px 0 0;font-size:15px;min-height:46px}
-  .c-lab b{display:none}
-  .c-lab::after{content:"";position:absolute;inset:0}
-  .c-bricks{gap:3px;padding:8px 0}
-  .course:nth-child(even) .c-bricks{padding-left:9px}
-  .bk{width:15px;height:9px;border-width:1px;border-radius:2px}
-  .c-bricks .bk{pointer-events:none}
   .w-q kbd{display:none}
   .w-sel{flex:1 1 40%;min-width:0}
   .w-chk{flex:1 1 40%}
@@ -538,7 +550,7 @@ html.px #board{cursor:var(--cur)}
 .js.still .rise{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html:not(.js) *{animation:none!important;transition:none!important}}
 @media (prefers-contrast:more){:root{--rule:currentColor}.eyebrow::after{outline:1px solid currentColor}}
-@media (forced-colors:active){.bk,.pix,canvas{forced-color-adjust:none}.btn,.tool,.cells{border:1px solid}}
+@media (forced-colors:active){.pix,canvas,#wh-stage svg{forced-color-adjust:none}.btn,.tool,.cells{border:1px solid}}
 </style>
 </head>
 <body>
@@ -548,7 +560,7 @@ html.px #board{cursor:var(--cur)}
   <button class="tool" type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="cells" id="nav" aria-label="Main">
     <a href="#stories">Magazine</a>
-    <a href="#launchpad">Apps</a>
+    <a href="#wheel">Wheel</a>
     <a href="#wall">Projects</a>
     <a href="#live">Live</a>
     <a href="#crew" id="bar-crew" hidden>People</a>
@@ -574,7 +586,7 @@ html.px #board{cursor:var(--cur)}
 
     <div class="cap" data-win="4.9,5.7,8.1,8.7">
       <div class="cap-t"><p>A whiteboard, a shell, a 3D engine and a command-line tool.</p>
-      <p class="cap-go"><a href="#hydrawn">Hydrawn</a><a href="#polish">Polish</a><a href="#fdf">FdF</a><a href="#ctl">42ctl</a></p></div>
+      <p class="cap-go"><a href="/projects/hydrawn/">Hydrawn</a><a href="/projects/polish/">Polish</a><a href="/projects/fdf/">FdF</a><a href="/projects/42ctl/">42ctl</a></p></div>
       <div class="big stack"><span class="w">Four</span> <span class="w">projects</span></div>
     </div>
     <div class="cap dark" data-win="11.7,12.5,15.0,15.6">
@@ -619,8 +631,8 @@ html.px #board{cursor:var(--cur)}
     <h2 class="rise">Great software belongs to <em>everyone.</em></h2>
     <div class="stats rise" id="stats">
       <a class="stat" href="#wall"><b id="st-repos" data-n="176">176</b><span>open projects, <i id="st-built">125</i> with code already</span></a>
-      <a class="stat" href="#launchpad"><b data-n="4">4</b><span>apps to run today</span></a>
-      <a class="stat" href="#crew"><b id="st-crew" data-n="41">41</b><span>people so far</span></a>
+      <a class="stat" href="#wheel"><b data-n="13">13</b><span>kinds of projects</span></a>
+      <a class="stat" href="#crew"><b id="st-crew" data-n="42">42</b><span>people so far</span></a>
     </div>
     <details class="how rise"><summary>How we work</summary>
       <dl class="notes">
@@ -639,71 +651,27 @@ html.px #board{cursor:var(--cur)}
   <!-- stories:end -->
 </section>
 
-<section class="pad" id="launchpad">
-  <h2 class="rise">Four apps to run <em>today.</em></h2>
-
-  <div class="apps">
-    <article class="app rise" id="hydrawn">
-      <div class="win w-lime"><span class="scr"><img src="assets/stories/hydrawn-screen.webp" width="1300" height="813" loading="lazy" alt="A Hydrawn board with a coloured diagram, a smiling face and the drawing tools on top."></span><canvas class="live" data-maker="maker-hydrawn" aria-hidden="true"></canvas><img class="maker" src="assets/maker-hydrawn.svg" alt="A cartoon character riding a giant pencil" width="710" height="439" loading="lazy"></div>
-      <div class="app-h"><h3 translate="no"><img src="assets/hydrawn-logo.svg" alt="" width="32" height="32">Hydrawn</h3><p class="plat">Runs in your browser</p></div>
-      <p>A whiteboard in your browser. Send one link and draw together.</p>
-      <div class="app-go"><a class="btn lime" href="https://hydrawn-app.pages.dev" target="_blank" rel="noopener">Open Hydrawn <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a><a href="https://github.com/Univers42/hydrawn" target="_blank" rel="noopener">Source<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a><a href="stories/hydrawn-one-link/">Its story</a><details class="inst"><summary>Details<span class="sr"> about Hydrawn</span></summary><p><b>Web app, open it in your browser.</b> The drawing engine is Rust compiled to WebAssembly, running in the browser, and one link lets someone draw with you.</p></details></div>
-    </article>
-
-    <article class="app rise" id="polish">
-      <div class="win w-violet"><span class="scr term" role="img" aria-label="A terminal running Polish: a short script turns the words one, shell, many, tests into capitals, and finds the number in 42ctl."><code><i>$ </i>words=(one shell many tests)
-<i>$ </i>for w in "${words[@]}"; do printf '%s ' "${w^^}"; done
-<b>ONE SHELL MANY TESTS</b>
-<i>$ </i>v=hello.sh; echo "${v/.sh/.c}" "${#words[@]}"
-<b>hello.c 4</b>
-<i>$ </i>[[ "42ctl" =~ ^([0-9]+) ]] &amp;&amp; echo "${BASH_REMATCH[1]}"
-<b>42</b></code></span><canvas class="live" data-maker="maker-polish" aria-hidden="true"></canvas><img class="maker" src="assets/maker-polish.svg" alt="A moustached cartoon engineer typing happily at an old computer" width="691" height="442" loading="lazy"></div>
-      <div class="app-h"><h3 translate="no">Polish</h3><p class="plat">Linux, x86-64 and arm64</p></div>
-      <p>A shell for Linux, written from scratch in C.</p>
-      <div class="app-go"><details class="inst"><summary class="btn lime">Install Polish</summary><p><b>Shell for Linux, written in C.</b> An almost-POSIX shell, made from scratch. It is checked byte for byte against <code>bash --posix</code> on 5428 golden cases, and it loads real oh-my-zsh plugins.</p><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/Univers42/polish/main/install.sh | sh</code><button type="button" data-copy><span>Copy</span><span class="sr"> the Polish install command</span></button></div><p>Read a script before you pipe it to a shell.</p></details><a href="https://univers42.github.io/polish/" target="_blank" rel="noopener">Documentation<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a><a href="https://github.com/Univers42/polish" target="_blank" rel="noopener">Source<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a><a href="stories/polish-4248-tests/">Its story</a></div>
-    </article>
-
-    <article class="app rise" id="fdf">
-      <div class="win w-coral"><span class="scr"><img src="assets/stories/fdf-screen.webp" width="1300" height="890" loading="lazy" alt="FdF drawing a coloured wireframe landscape around a black hole."></span><canvas class="live" data-maker="maker-fdf" aria-hidden="true"></canvas><img class="maker" src="assets/maker-fdf.svg" alt="A cartoon explorer with round glasses flying a paper plane over wireframe mountains" width="708" height="463" loading="lazy"></div>
-      <div class="app-h"><h3 translate="no">FdF</h3><p class="plat">Linux with X11</p></div>
-      <p>A tiny 3D engine for Linux, with a black hole inside.</p>
-      <div class="app-go"><details class="inst"><summary class="btn lime">Build FdF</summary><p><b>3D engine for Linux with X11, built from source.</b> A wireframe renderer turned tiny 3D engine: a software rasterizer, a first-person camera, 17 morphable shapes and a black hole.</p><div class="cmd"><code>git -c url.https://github.com/.insteadOf=git@github.com: clone --recursive https://github.com/Univers42/fdf &amp;&amp; cd fdf &amp;&amp; make &amp;&amp; ./fdf test_maps/42.fdf</code><button type="button" data-copy><span>Copy</span><span class="sr"> the FdF install command</span></button></div></details><a href="https://github.com/Univers42/fdf" target="_blank" rel="noopener">Source<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a><a href="stories/fdf-black-hole/">Its story</a></div>
-    </article>
-
-    <article class="app rise" id="ctl">
-      <div class="win w-lilac"><span class="scr term" role="img" aria-label="A terminal showing the help of 42ctl: auth, push, pull, vault, keys, env and team commands."><code><i>$ </i>42ctl --help
-<b>Zero-knowledge secrets &amp; identity for the 42 stack</b>
-
-  auth   Log in / out of the platform
-  push   Upload the env tree, sealed to you
-  pull   Download the tree back
-  vault  Your own secrets, sealed on your machine
-  keys   Your local identity: create, export
-  env    What a team shares: keys, secrets, files
-  team   Teams inside an org: create, invite
-
-<i>$ </i>42ctl --version
-<b>42ctl 0.1.17</b></code></span><canvas class="live" data-maker="maker-42ctl" aria-hidden="true"></canvas><img class="maker" src="assets/maker-42ctl.svg" alt="A cartoon character striding along with an enormous key over his shoulder" width="677" height="455" loading="lazy"></div>
-      <div class="app-h"><h3 translate="no">42ctl</h3><p class="plat">Linux, x86-64 and arm64</p></div>
-      <p>One command for the whole 42 stack. Your secrets stay on your machine.</p>
-      <div class="app-go"><details class="inst"><summary class="btn lime">Install 42ctl</summary><p><b>Command-line tool for Linux x86-64 and aarch64, no root needed.</b> One static binary for the 42 stack. Secrets are sealed and opened on your machine, and every release is checksummed and verified before it is installed.</p><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/Univers42/42ctl/main/install.sh | sh</code><button type="button" data-copy><span>Copy</span><span class="sr"> the 42ctl install command</span></button></div><p>Read a script before you pipe it to a shell.</p></details><a href="https://github.com/Univers42/42ctl/blob/main/docs/manual/README.md" target="_blank" rel="noopener">Documentation<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a><a href="https://github.com/Univers42/42ctl" target="_blank" rel="noopener">Source<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a><a href="stories/42ctl-keys-stay-home/">Its story</a></div>
-    </article>
+<section class="wheel" id="wheel" aria-labelledby="wheel-h">
+  <div class="wh-in">
+    <div class="wh-stage" id="wh-stage"></div>
+    <div class="wh-side">
+      <h2 id="wheel-h">Spin the <em>wheel.</em></h2>
+      <p class="intro-p" id="wheel-p">Pick a category, and the showman spins it for you.</p>
+      <div class="wh-picks" id="wh-picks" role="group" aria-labelledby="wheel-h"></div>
+    </div>
+    <div class="wh-out" id="wh-out"></div>
   </div>
+  <noscript><p class="fine">The wheel needs scripts. Every project is also <a href="/projects/">in the list, by category</a>.</p></noscript>
 </section>
+<script type="application/json" id="u42-data">{}</script>
 
-<section class="wall" id="wall" aria-labelledby="wall-h" data-pages="" data-moved="" data-logos="">
+<section class="wall" id="wall" aria-labelledby="wall-h" data-pages="" data-logos="">
   <div class="wall-head">
-    <h2 class="rise" id="wall-h">Every brick is a <em>project.</em></h2>
-    <p class="intro-p rise">Pick a category, or search.</p>
+    <h2 class="rise" id="wall-h">Every project, in <em>one place.</em></h2>
+    <p class="intro-p rise">Search, or choose a category.</p>
   </div>
 
-  <div class="courses" id="w-courses" role="group" aria-label="Categories"></div>
-  <ul class="legend">
-    <li><i class="bk"></i>holds code</li>
-    <li><i class="bk fresh"></i>updated in the last 30 days</li>
-    <li><i class="bk ghost"></i>no code yet</li>
-  </ul>
-  <div class="wbar" id="w-bar" role="search" aria-label="Search and filter the wall">
+  <div class="wbar" id="w-bar" role="search" aria-label="Search and filter the projects">
     <label class="w-q"><span class="sr">Search the projects</span>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8"/><path d="m10.6 10.6 4 4" stroke-linecap="round"/></svg>
       <input type="search" id="w-q" name="q" placeholder="Search the projects…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><kbd aria-hidden="true" id="w-key">Ctrl K</kbd></label>
@@ -724,9 +692,9 @@ html.px #board{cursor:var(--cur)}
   <div id="w-list"></div>
   <noscript><p class="fine">The wall is drawn by a script. Every repository is also listed on <a href="https://github.com/orgs/Univers42/repositories">GitHub</a>.</p></noscript>
 
-  <details class="how"><summary>How this wall works</summary>
+  <details class="how"><summary>How this list works</summary>
     <p id="w-facts"></p>
-    <p>Every public repository gets its brick by itself. Its text is the description on GitHub, and its row comes from one topic: <code>u42-apps</code>, <code>u42-systems</code>, <code>u42-graphics</code>, <code>u42-gaming</code>, <code>u42-web</code>, <code>u42-ai</code>, <code>u42-security</code>, <code>u42-networks</code>, <code>u42-infra</code>, <code>u42-algo</code>, <code>u42-tools</code> or <code>u42-learning</code>. Last read from GitHub: <span id="w-sync">not yet</span>.</p>
+    <p>Every public repository appears here by itself, with its description from GitHub. A new one is sorted by its topic, for example <code>u42-web</code> or <code>u42-security</code>, or else by its language. Last read from GitHub: <span id="w-sync">not yet</span>.</p>
   </details>
 </section>
 
@@ -838,8 +806,9 @@ html.px #board{cursor:var(--cur)}
   <p class="sh-d" id="sh-d"></p>
   <div class="sh-tags" id="sh-t"></div>
   <dl class="sh-facts" id="sh-f"></dl>
-  <p class="sh-ghost" id="sh-ghost" hidden>This brick is pencilled in: the repository exists, and the code does not yet. If you want to start it, <a href="https://github.com/orgs/Univers42/discussions/3" target="_blank" rel="noopener">tell us</a>.</p>
-  <div class="cmd" id="sh-cmd"><code id="sh-code"></code><button type="button" data-copy><span>Copy</span><span class="sr"> the clone command</span></button></div>
+  <p class="sh-ghost" id="sh-ghost" hidden>The repository exists, but it has no code yet. If you want to start it, <a href="https://github.com/orgs/Univers42/discussions/3" target="_blank" rel="noopener">tell us</a>.</p>
+  <p class="sh-plat" id="sh-plat" hidden></p>
+  <div class="cmd" id="sh-cmd"><code id="sh-code"></code><button type="button" data-copy><span>Copy</span><span class="sr"> the command</span></button></div>
   <div class="sh-go" id="sh-go"></div>
   <div class="sh-by" id="sh-by"></div>
   <div class="sh-rel" id="sh-rel"></div>
@@ -888,7 +857,7 @@ const S = (p, n = 1, o = 0) => Math.sin(TAU * (p * n + o));
 function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 const screen = $('#screen'), film = $('#film');
-let ctx = film.getContext('2d');                          // the canvas being drawn on: the launchpad cards borrow the same drawing code
+let ctx = film.getContext('2d');                          // the canvas being drawn on: the crew and the album borrow the same drawing code
 const hero = $('#hero'), title = $('#title'), cta = $('#cta'), tip = $('#tip');
 const caps = $$('.cap').map(el => { const [a, a1, b, b1] = el.dataset.win.split(',').map(Number); return { el, a, a1, b, b1, last: 'last' in el.dataset, p: $('p', el), ws: $$('.w', el) }; });
 let dirty = true;
@@ -1136,7 +1105,7 @@ const WINS = [
 const POLISH = WINS[3];
 const fit = C => Math.min(800 / C.w, 520 / C.h);
 const gridToWorld = (x, y) => [GX + x * GS, GY + y * GS];
-const GO = { hydrawn: '#hydrawn', polish: '#polish', fdf: '#fdf', '42ctl': '#ctl' };   // film objects that lead to a launchpad card
+const GO = new Set(['hydrawn', 'polish', 'fdf', '42ctl']);   // film objects that open the window of their project
 
 const TREE = { cx: 1323, cy: 850, w: 2560, h: 2300 }, GROUND = 1985;
 const WORLD = { x: 900, y: 1220, r: 4400 };
@@ -1202,7 +1171,7 @@ function layout() {
   else { const l = Math.max(W * .22, pad + 326), r = Math.max(W * .1, pad); box = [l, 78, W - l - r, H - 78 - lineH]; boxTall = [l * .9, 70, W - l * .9 - r * .6, H - 70 - lineH * .98]; }
   const k3 = camFor(KEYS[3]).k, k4 = camFor(KEYS[4]).k;     // the clap lands when the windows are about fifty pixels wide
   clapU = clamp(Math.log(26 / (1040 * GS * k3)) / Math.log(k4 / k3), .4, .82);
-  sizeTrail(); sizeBoard(); cards.forEach(sizeCard);
+  sizeTrail(); sizeBoard();
   dirty = true;
 }
 function camFor(key) {
@@ -1556,7 +1525,7 @@ function setHot(h, X, Y) {
   if (h !== hot) {
     hot = h; dirty = true; screen.classList.toggle('hot', !!h); tip.hidden = !h || !fine;
     if (h) {
-      tip.textContent = h.hero ? 'polish · click for his move' : h.walk ? h.label + ' · click for its move' : h.bg ? h.id + ' ↓ get it' : GO[h.name] ? h.name + ' ↓ pick it' : h.name + ' ↗ on GitHub';
+      tip.textContent = h.hero ? 'polish · click for his move' : h.walk ? h.label + ' · click for its move' : h.bg ? h.id + ' · click to open' : GO.has(h.name) ? h.name + ' · click to open' : h.name + ' ↗ on GitHub';
       if (h.bg) emote(h.art); else if (h.walk) emote(h.n);
     }
   }
@@ -1565,12 +1534,12 @@ function setHot(h, X, Y) {
 function act(h) {
   if (h.hero) emote('maker-polish');
   else if (h.walk) emote(h.n);
-  else { const id = h.bg ? h.id : h.name; if (GO[id]) jump($(GO[id])); else window.open('https://github.com/Univers42/' + id, '_blank', 'noopener'); }
+  else { const id = h.bg ? h.id : h.name; if (GO.has(id) && hub.has && hub.has(id)) hub.openRepo(id); else window.open('https://github.com/Univers42/' + id, '_blank', 'noopener'); }
 }
 
 /* ================= the loop ================= */
 let liveDraw = null, liveStill = () => {}; const bar = $('#bar'), after0 = $('.after');
-let crewDraw = null;                                      // set further down, once the crew has been read
+let wheelDraw = null, crewDraw = null;                                      // set further down, once the crew has been read
 let s = 0, goal = 0, sLast = 0, still = 999, tShown = -1, lastNow = 0, lastTick = -1, started = false, sceneOn = -1, zPrev = 0, heroAt = 4;
 const rulerBtns = $$('.ruler button'), later = [];
 const yOf = t => (.12 + t / FILM * (RUN - .12)) * H;
@@ -1586,7 +1555,7 @@ function frame(now) {
   while (later.length && later[0][0] <= time) emote(later.shift()[1], time);
   const tick = reduce ? 0 : Math.floor(time * 12);
   if (s <= END + .4) filmFrame(now, time, tick); else if (hot) setHot(null);
-  if (tick !== lastTick || dirty) { for (const c of cards) if (c.on) drawCard(c, time); if (crewDraw) crewDraw(time); if (liveDraw) liveDraw(time); }
+  if (tick !== lastTick || dirty) { if (crewDraw) crewDraw(time); if (wheelDraw) wheelDraw(time); if (liveDraw) liveDraw(time); }
   lastTick = tick; if (s > END + .4) dirty = false;
   const solid = s > END + .12; if (solid !== bar.classList.contains('solid')) { bar.classList.toggle('solid', solid); if (solid) bar.classList.remove('blend'); }
 }
@@ -1685,27 +1654,6 @@ screen.addEventListener('click', e => {
   const r = screen.getBoundingClientRect(), h = hit(e.clientX - r.left, e.clientY - r.top); if (h) act(h);
 });
 
-/* ================= the launchpad cards: the same makers, alive ================= */
-const cards = $$('canvas.live').map(cv => ({ cv, g: cv.getContext('2d'), name: cv.dataset.maker, on: false, w: 0, h: 0, look: null }));
-function sizeCard(c) { const r = c.cv.getBoundingClientRect(); c.w = r.width; c.h = r.height; c.cv.width = Math.round(r.width * dpr); c.cv.height = Math.round(r.height * dpr); }
-function cardFit(c) { const C = CAST[c.name], sc = Math.min(c.w * .5 / C.w, c.h * .58 / C.h); return [sc, c.w * .97 - C.w * sc, c.h * .97 - C.h * sc]; }   // in front of the screen, at the lower right
-function drawCard(c, time) {
-  const fr = poseOf(c.name, 'idle', time, 0); if (!fr || !c.w) return;
-  const [sc, x, y] = cardFit(c), old = ctx; ctx = c.g;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, c.w, c.h);
-  drawActor(c.name, fr, x, y, sc, 1, INK, PAPER, { time, px: sc, look: c.look });
-  ctx = old; c.cv.parentNode.classList.add('on');
-}
-if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { const c = cards.find(k => k.cv === e.target); c.on = e.isIntersecting; if (c.on) dirty = true; }), { rootMargin: '80px' }); cards.forEach(c => io.observe(c.cv)); }
-else cards.forEach(c => c.on = true);
-cards.forEach(c => {
-  const win = c.cv.parentNode;
-  win.addEventListener('pointerenter', () => emote(c.name));
-  win.addEventListener('click', () => emote(c.name));
-  win.addEventListener('pointermove', e => { const r = c.cv.getBoundingClientRect(), [sc, x, y] = cardFit(c); c.look = [(e.clientX - r.left - x) / sc, (e.clientY - r.top - y) / sc]; });
-  win.addEventListener('pointerleave', () => { c.look = null; });
-});
-
 /* ================= clouds over the film's end, reveals, numbers ================= */
 function cloud(svg, seed, tone) {
   const r = rng(seed), W0 = 1920, H0 = 554; let circles = [], tops = [], x = -60;      // one bank of cloud, puffy on both edges
@@ -1774,13 +1722,13 @@ board.addEventListener('keydown', e => {
 });
 
 
-/* ================= the wall: every public repository, one brick each =================
+/* ================= the wall: every public repository =================
    GitHub is the only source of content. assets/projects.json is the last snapshot (tools/sync-wall.mjs writes it), and when
    that snapshot is more than a few hours old the page asks GitHub for the list again and remembers the answer.
-   A repository finds its genre from its topic u42-<genre>, unless MOVED says otherwise. Without one, the key words below make a guess, and with no guess
-   it waits in "Not sorted yet". The topic 42-subject marks a subject of the 42 curriculum. Nothing else is written here. */
+   Which project is of which kind is written in data/skills.json; the topic 42-subject marks a subject of the 42 curriculum. */
 const readJSON = async (url, again = true) => { try { const r = await fetch(url); if (r.ok) return await r.json(); } catch (e) {} if (!again) return null; await new Promise(k => setTimeout(k, 700)); return readJSON(url, false); };   // one more try if the network hiccups
-const hub = { people: new Map(), repo: new Map(), openPerson() {}, face: (m, px) => `https://avatars.githubusercontent.com/u/${+m.id}?s=${px}&v=4` };   // what the wall and the crew tell each other
+const DATA = (() => { try { return JSON.parse($('#u42-data').textContent); } catch (e) { return {}; } })();   // written by the build: the kinds of projects, and which project is what
+const hub = { kinds: DATA.skills || [], people: new Map(), repo: new Map(), openPerson() {}, face: (m, px) => `https://avatars.githubusercontent.com/u/${+m.id}?s=${px}&v=4` };   // what the wall and the crew tell each other
 hub.ready = readJSON('assets/people.json').then(d => {
   if (!d || !Array.isArray(d.people) || !d.people.length) return null;
   for (const p of d.people) { hub.people.set(p.login.toLowerCase(), p); for (const r of Object.keys(p.repos)) { const k = r.toLowerCase(); if (!hub.repo.has(k)) hub.repo.set(k, []); hub.repo.get(k).push(p); } }
@@ -1789,29 +1737,19 @@ hub.ready = readJSON('assets/people.json').then(d => {
 hub.wall = new Promise(done => { hub.wallUp = done; });
 {
 const ORG = 'Univers42', STORE = 'u42.wall.v1', FRESH = 6 * 3600e3, DAY = 864e5;
-const GENRES = [
-  { id: 'systems', label: 'Systems', blurb: 'Shells, compilers, allocators and the C underneath it all.', keys: 'shell posix kernel linux malloc allocator compiler parser lexer interpreter asm assembly libc syscall termcaps daemon unix' },
-  { id: 'graphics', label: 'Graphics', blurb: 'Renderers, drawing engines and ray tracers.', keys: 'graphics render renderer rendering ray raytracing raytracer draw drawing canvas 3d opengl vulkan shader png svg simulation vector' },
-  { id: 'gaming', label: 'Gaming', blurb: 'Things you can play, alone or against each other.', keys: 'game games gaming tetris pong snake arcade multiplayer rpg' },
-  { id: 'tools', label: 'Automation & scripts', blurb: 'Scripts, testers and command-line helpers that do the boring part.', keys: 'tool tools tester testers test tests testing qa debug debugging cli installer lint linter script scripts workflow automation ci visualiser visualizer benchmark' },
-  { id: 'apps', label: 'Digital solutions', blurb: 'Products you can open, install or host yourself.', keys: 'app apps platform workspace saas product notion obsidian notes calendar mail mobile android flutter clone' },
-  { id: 'web', label: 'UI/UX & web design', blurb: 'Design systems, interface kits, sites and what is behind them.', keys: 'web website webpage frontend ui css scss react svelte astro vue design landing portfolio components html site' },
-  { id: 'ai', label: 'AI & data', blurb: 'Agents, harnesses and machine learning written from scratch.', keys: 'ai agent agents agentic llm claude mcp ml neural perceptron regression harness skill skills gpt' },
-  { id: 'security', label: 'Security', blurb: 'Vaults, audits, ciphers and the classic exploitation subjects.', keys: 'security cybersecurity vault cipher crypto cryptography ssl tls exploit exploitation pentest pentesting malware virus secrets tor anonymity encryption privacy' },
-  { id: 'networks', label: 'Networks', blurb: 'Protocols, scanners and real-time plumbing.', keys: 'network networks networking irc ping nmap traceroute tcp udp socket sockets http realtime protocol arp dns packet' },
-  { id: 'infra', label: 'Infrastructure', blurb: 'Virtual machines, containers, clouds and a backend of our own.', keys: 'infrastructure infra docker compose kubernetes k8s k3s vm qemu virtualbox cloud deploy deployment ansible terraform orchestration orchestrator devops datacenter hypervisor baas backend selfhosted' },
-  { id: 'algo', label: 'Algorithms & maths', blurb: 'Sorters, solvers, automata and the maths that drives them.', keys: 'algorithm algorithms sort sorting solver puzzle graph graphs matrix math maths turing automata dsa optimiser optimizer huffman' },
-  { id: 'learning', label: 'School & community', blurb: 'Piscines, exam practice, talks and the places where we meet.', keys: 'pool piscine exam exams exercises tutorial course learn learning practice interview rushes community talk workshop seminar' },
-  { id: 'unsorted', label: 'Not sorted yet', blurb: 'New on GitHub and waiting for a topic. Add one to the repository and the brick moves by itself.', keys: '' },
-];
+const GENRES = hub.kinds, OF = DATA.of || {}, SAY = DATA.say || {}, KIN = DATA.by || {};
 const PAGES = new Set(($('#wall').dataset.pages || '').split(' ').filter(Boolean));            // the projects with something to read on their own page; the build fills it in
 const LOGOS = new Set(($('#wall').dataset.logos || '').split(' ').filter(Boolean));            // the projects that have a logo in assets/logos
-const MOVED = JSON.parse($('#wall').dataset.moved || '{}');                                       // projects whose category was chosen by hand, in data/pages-settings.json
-const READY = { hydrawn: 'hydrawn', polish: 'polish', fdf: 'fdf', '42ctl': 'ctl' };   // these four have install steps on the launchpad
-const GEN = new Map(GENRES.map(g => [g.id, g])); GENRES.forEach(g => { g.set = new Set(g.keys.split(' ').filter(Boolean)); });
+const READY = {                                           // these four can be used right away
+  hydrawn: { on: 'Runs in your browser' },
+  polish: { on: 'Linux, x86-64 and arm64', cmd: 'curl -fsSL https://raw.githubusercontent.com/Univers42/polish/main/install.sh | sh', more: 'Read a script before you pipe it to a shell.' },
+  fdf: { on: 'Linux with X11, built from source', cmd: 'git -c url.https://github.com/.insteadOf=git@github.com: clone --recursive https://github.com/Univers42/fdf && cd fdf && make && ./fdf test_maps/42.fdf' },
+  '42ctl': { on: 'Linux, x86-64 and arm64, no root needed', cmd: 'curl -fsSL https://raw.githubusercontent.com/Univers42/42ctl/main/install.sh | sh', more: 'Read a script before you pipe it to a shell.' },
+};
+const GEN = new Map(GENRES.map(g => [g.id, g])), kindOf = id => GEN.has(id) ? id : Object.hasOwn(DATA.old || {}, id) ? DATA.old[id] : '';   // older names still lead somewhere
 
-const root = $('#wall'), coursesEl = $('#w-courses'), barEl = $('#w-bar'), qEl = $('#w-q'), gEl = $('#w-g'), lEl = $('#w-l'), sEl = $('#w-s'), bEl = $('#w-b'), sumEl = $('#w-sum'), listEl = $('#w-list'), sheet = $('#sheet');
-const wall = { all: [], by: new Map(), groups: [], bricks: [], order: [], q: '', g: '', lang: '', who: '', sort: 'best', built: false, view: 'fame', more: 1, open: '', touched: false, synced: '', n: 0, next: null };
+const root = $('#wall'), barEl = $('#w-bar'), qEl = $('#w-q'), gEl = $('#w-g'), lEl = $('#w-l'), sEl = $('#w-s'), bEl = $('#w-b'), sumEl = $('#w-sum'), listEl = $('#w-list'), sheet = $('#sheet');
+const wall = { all: [], by: new Map(), groups: [], order: [], q: '', g: '', lang: '', who: '', sort: 'best', built: false, view: 'fame', more: 1, open: '', touched: false, synced: '', n: 0, next: null };
 
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tally = list => { const m = new Map(); for (const v of list) m.set(v, (m.get(v) || 0) + 1); return m; };
@@ -1820,20 +1758,14 @@ const columns = () => innerWidth >= 1100 ? 4 : innerWidth >= 800 ? 3 : innerWidt
 function safeURL(u) { if (!u) return ''; try { const x = new URL(/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : 'https://' + u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } }
 function ago(t) { const d = Math.max(0, Date.now() - t) / DAY; return d < 1 ? 'today' : d < 2 ? 'yesterday' : d < 14 ? Math.floor(d) + ' days ago' : d < 60 ? Math.floor(d / 7) + ' weeks ago' : d < 365 ? Math.floor(d / 30.4) + ' months ago' : d < 730 ? 'a year ago' : Math.floor(d / 365) + ' years ago'; }
 
-function guess(r) {                                       // no topic yet: score every genre on the topics (3), the name (2) and the description (1)
-  const bag = new Map(), put = (list, w) => { for (const x of list) if ((bag.get(x) || 0) < w) bag.set(x, w); };
-  put((r.topics || []).flatMap(t => [...wordsOf(t), String(t).replace(/-/g, '')]), 3); put(wordsOf(r.name), 2); put(wordsOf(r.description), 1);
-  return GENRES.map(g => [g.id, [...g.set].reduce((n, k) => n + (bag.get(k) || 0), 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
-}
 function prep(r) {
   const key = String(r.name).toLowerCase(), topics = Array.isArray(r.topics) ? r.topics.map(String) : [];
-  const tagged = topics.map(t => t.startsWith('u42-') ? t.slice(4) : '').filter(id => id !== 'unsorted' && GEN.has(id)), scored = guess(r);
-  const g = MOVED[key] || tagged[0] || (scored[0] && scored[0][0]) || 'unsorted';
-  const also = tagged.filter((id, i, a) => id !== g && a.indexOf(id) === i).slice(0, 2);
-  const say = Object.hasOwn(READY, key) && $(`#${READY[key]} > p`);
-  const p = { name: String(r.name), key, text: say ? say.textContent : String(r.description || ''), language: String(r.language || ''), topics: topics.filter(t => !t.startsWith('u42-') && t !== '42-subject'), stars: +r.stars || 0, forks: +r.forks || 0,
+  const tagged = topics.filter(t => t.startsWith('u42-')).map(t => t.slice(4)).map(kindOf).filter(Boolean);   // a repository younger than this page: its topic, then its language
+  const kinds = OF[key] ? OF[key].split(' ') : tagged.length ? [...new Set(tagged)] : [KIN[r.language] || 'dev'], g = kinds[0];
+  const also = kinds.slice(1);
+  const p = { name: String(r.name), key, text: SAY[key] || String(r.description || ''), language: String(r.language || ''), topics: topics.filter(t => !t.startsWith('u42-') && t !== '42-subject'), stars: +r.stars || 0, forks: +r.forks || 0,
     pushedAt: Date.parse(r.pushed) || 0, createdAt: Date.parse(r.created) || 0, home: safeURL(r.homepage), empty: !r.size, fork: !!r.fork, archived: !!r.archived, license: String(r.license || ''),
-    g, also, subject: topics.includes('42-subject'), ready: Object.hasOwn(READY, key) ? READY[key] : '', url: `https://github.com/${ORG}/${encodeURIComponent(r.name)}`, kin: [] };
+    g, also, subject: topics.includes('42-subject'), ready: Object.hasOwn(READY, key) ? READY[key] : null, logo: LOGOS.has(key), story: (DATA.stories || {})[key] || '', kinds, url: `https://github.com/${ORG}/${encodeURIComponent(r.name)}`, kin: [] };
   p.crew = hub.repo.get(key) || [];
   p.fresh = !p.empty && Date.now() - p.pushedAt < 30 * DAY;
   p.hay = [p.name, p.text, p.topics.join(' '), p.language, GEN.get(g).label, also.map(id => GEN.get(id).label).join(' '), p.subject ? '42 subject' : '', p.empty ? 'no code yet' : '', p.ready ? 'ready to run' : '', p.crew.map(m => m.login).join(' ')].join(' \n ').toLowerCase();
@@ -1850,9 +1782,7 @@ function use(data) {
     if (a.key.length < 4) continue;
     for (const b of wall.all) if (b !== a && (b.key.startsWith(a.key + '-') || b.key.startsWith(a.key + '_') || (a.key.length >= 6 && b.key.startsWith(a.key)))) { a.kin.push(b); b.kin.push(a); }
   }
-  wall.groups = GENRES.map(g => ({ g, list: wall.all.filter(p => p.g === g.id).sort(byBest) })).filter(x => x.list.length);
-  coursesEl.innerHTML = wall.groups.map((x, c) => `<div class="course" data-g="${x.g.id}" style="--c:${c}"><button type="button" class="c-lab" data-g="${x.g.id}" aria-pressed="false"><span>${esc(x.g.label)}</span><b></b></button><div class="c-bricks" aria-hidden="true">${x.list.map((p, i) => `<i class="bk${p.empty ? ' ghost' : p.fresh ? ' fresh' : ''}" data-p="${esc(p.key)}" style="--i:${Math.min(i, 70)}"></i>`).join('')}</div></div>`).join('');
-  wall.bricks = $$('.bk', coursesEl).map(el => [el, wall.by.get(el.dataset.p)]);
+  wall.groups = GENRES.map(g => ({ g, list: wall.all.filter(p => p.kinds.includes(g.id)).sort(byBest) })).filter(x => x.list.length);
   gEl.innerHTML = '<option value="">All categories</option>' + wall.groups.map(x => `<option value="${x.g.id}">${esc(x.g.label)}</option>`).join('');
   lEl.innerHTML = '<option value="">Any language</option>' + [...tally(wall.all.filter(p => p.language).map(p => p.language))].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([l]) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
   if (wall.g && !wall.groups.some(x => x.g.id === wall.g)) wall.g = '';
@@ -1862,7 +1792,7 @@ function use(data) {
   qEl.placeholder = fine ? `Search ${wall.n} projects: shell, rust, ray tracing…` : `Search ${wall.n} projects`;
   $('#w-n').textContent = $('#hero-n').textContent = wall.n; $('#st-built').textContent = built;
   $('#w-sync').textContent = when ? new Date(when).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'not yet';
-  controls(); draw();
+  controls(); draw(); hub.wallUp();
 }
 const moreB = $('#w-more'), filtersEl = $('#w-filters'), viewsEl = $('#w-views'), filters = open => { filtersEl.hidden = !open; moreB.setAttribute('aria-expanded', open); };
 moreB.addEventListener('click', () => filters(filtersEl.hidden));
@@ -1879,17 +1809,11 @@ function card(p) {                                         // name, one sentence
 function draw() {
   if (!wall.n) return;
   const ws = wall.q.toLowerCase().split(/\s+/).filter(Boolean), cols = columns(); wall.cols = cols;
-  const ok = (p, skip) => !(wall.built && p.empty) && (skip === 'g' || !wall.g || p.g === wall.g) && (skip === 'l' || !wall.lang || p.language === wall.lang) && (!wall.who || p.crew.some(m => m.login.toLowerCase() === wall.who)) && ws.every(t => p.hay.includes(t));
-  const hits = wall.all.filter(p => ok(p)), lit = new Set(hits), free = !ws.length && !wall.g && !wall.lang && !wall.who && !wall.built, browsing = free && wall.view !== 'all';   // free: nothing is filtered, so the switch decides
+  const ok = (p, skip) => !(wall.built && p.empty) && (skip === 'g' || !wall.g || p.kinds.includes(wall.g)) && (skip === 'l' || !wall.lang || p.language === wall.lang) && (!wall.who || p.crew.some(m => m.login.toLowerCase() === wall.who)) && ws.every(t => p.hay.includes(t));
+  const hits = wall.all.filter(p => ok(p)), free = !ws.length && !wall.g && !wall.lang && !wall.who && !wall.built, browsing = free && wall.view !== 'all';   // free: nothing is filtered, so the switch decides
   for (const b of $$('[data-view]', viewsEl)) b.setAttribute('aria-pressed', free && b.dataset.view === wall.view);
 
-  // the brick wall is a map of the list: what matches stays inked, the rest fades
-  for (const [el, p] of wall.bricks) el.classList.toggle('off', !lit.has(p));
-  for (const row of coursesEl.children) {
-    const x = wall.groups.find(k => k.g.id === row.dataset.g), n = x.list.filter(p => lit.has(p)).length, on = wall.g === x.g.id;
-    row.querySelector('b').textContent = n === x.list.length ? n : n + '/' + x.list.length; row.classList.toggle('sel', on); row.firstChild.setAttribute('aria-pressed', on);
-  }
-  const gN = tally(wall.all.filter(p => ok(p, 'g')).map(p => p.g)), lN = tally(wall.all.filter(p => ok(p, 'l')).map(p => p.language));
+  const gN = tally(wall.all.filter(p => ok(p, 'g')).flatMap(p => p.kinds)), lN = tally(wall.all.filter(p => ok(p, 'l')).map(p => p.language));
   for (const o of gEl.options) if (o.value) { const n = gN.get(o.value) || 0; o.textContent = `${GEN.get(o.value).label} · ${n}`; o.disabled = !n && o.value !== wall.g; }
   for (const o of lEl.options) if (o.value) { const n = lN.get(o.value) || 0; o.textContent = `${o.value} · ${n}`; o.disabled = !n && o.value !== wall.lang; }
 
@@ -1901,7 +1825,7 @@ function draw() {
 
   const cmp = (a, b) => a.empty - b.empty || (ws.length ? score(b, ws) - score(a, ws) : 0) || ranks[wall.sort](a, b) || ranks.az(a, b);
   let html = '';
-  if (!hits.length) { wall.order = []; html = '<div class="wnone"><h3>No brick matches that.</h3><p>Try a shorter word or another category, or <button type="button" data-clear="all">clear the filters</button>.</p></div>'; }
+  if (!hits.length) { wall.order = []; html = '<div class="wnone"><h3>No project matches that.</h3><p>Try a shorter word or another category, or <button type="button" data-clear="all">clear the filters</button>.</p></div>'; }
   else if (browsing) {
     const n = cols > 1 ? cols * 2 : 5, built = hits.filter(p => !p.empty);
     wall.order = wall.view === 'fresh' ? built.sort(ranks.moved).slice(0, n) : built.sort((a, b) => b.stars - a.stars || b.pushedAt - a.pushedAt).slice(0, n);
@@ -1927,7 +1851,7 @@ function hashOf() {
 function readHash() {
   if (!location.hash.startsWith('#wall?')) return null;
   const u = new URLSearchParams(location.hash.slice(6)), sort = u.get('sort') || 'best';
-  Object.assign(wall, { g: GEN.has(u.get('g')) ? u.get('g') : '', q: (u.get('q') || '').slice(0, 80), lang: u.get('lang') || '', who: hub.people.has((u.get('who') || '').toLowerCase()) ? u.get('who').toLowerCase() : '', sort: Object.hasOwn(ranks, sort) ? sort : 'best', built: u.get('built') === '1', view: ['fresh', 'all'].includes(u.get('view')) ? u.get('view') : sort !== 'best' ? 'all' : 'fame', more: 1, touched: true });
+  Object.assign(wall, { g: kindOf(u.get('g')), q: (u.get('q') || '').slice(0, 80), lang: u.get('lang') || '', who: hub.people.has((u.get('who') || '').toLowerCase()) ? u.get('who').toLowerCase() : '', sort: Object.hasOwn(ranks, sort) ? sort : 'best', built: u.get('built') === '1', view: ['fresh', 'all'].includes(u.get('view')) ? u.get('view') : sort !== 'best' ? 'all' : 'fame', more: 1, touched: true });
   return { p: (u.get('p') || '').toLowerCase() };
 }
 function settle(force) {                                  // after a change, put the first row of results back under the search bar
@@ -1959,10 +1883,10 @@ function openSheet(p) {
   if (p.createdAt) facts.push(['On GitHub since', new Date(p.createdAt).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })]);
   if (p.license) facts.push(['Licence', p.license]);
   $('#sh-f').innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
-  $('#sh-ghost').hidden = !p.empty; $('#sh-cmd').hidden = p.empty; $('#sh-code').textContent = `git clone ${p.url}.git`;
+  $('#sh-ghost').hidden = !p.empty; $('#sh-cmd').hidden = p.empty; $('#sh-code').textContent = p.ready && p.ready.cmd || `git clone ${p.url}.git`; $('#sh-plat').hidden = !p.ready; $('#sh-plat').textContent = p.ready ? `${p.ready.on}. ${p.ready.more || ''}`.trim() : '';
   const web = p.key === 'hydrawn';       // the loudest button is the one that runs it
   $('#sh-logo').innerHTML = LOGOS.has(p.key) ? `<img src="assets/logos/${encodeURIComponent(p.key)}.svg" alt="" width="96" height="96">` : '';
-  $('#sh-go').innerHTML = (p.ready && !web ? `<button type="button" class="btn lime" data-go="${p.ready}">Install steps ↑</button>` : '') + (web && p.home ? `<a class="btn lime" href="${esc(p.home)}" target="_blank" rel="noopener">Open Hydrawn${EXT}</a>` : '') + `<a class="btn ${p.ready ? 'paper' : 'lime'}" href="${esc(p.url)}" target="_blank" rel="noopener">${p.empty ? 'See the repository' : 'Open on GitHub'}${EXT}</a>` + (p.home && !web ? `<a class="btn paper" href="${esc(p.home)}" target="_blank" rel="noopener">Visit its site${EXT}</a>` : '') + (PAGES.has(p.key) ? `<a class="btn paper" href="/projects/${encodeURIComponent(p.name.replace(/^\.+/, ''))}/">Read about it</a>` : '');
+  $('#sh-go').innerHTML = (web && p.home ? `<a class="btn lime" href="${esc(p.home)}" target="_blank" rel="noopener">Open Hydrawn${EXT}</a>` : '') + `<a class="btn ${web ? 'paper' : 'lime'}" href="${esc(p.url)}" target="_blank" rel="noopener">${p.empty ? 'See the repository' : 'Open on GitHub'}${EXT}</a>` + (p.home && !web ? `<a class="btn paper" href="${esc(p.home)}" target="_blank" rel="noopener">Visit its site${EXT}</a>` : '') + (PAGES.has(p.key) ? `<a class="btn paper" href="/projects/${encodeURIComponent(p.name.replace(/^\.+/, ''))}/">Read about it</a>` : '');
   $('#sh-by').innerHTML = p.crew.length ? `<p class="eyebrow">People</p><div>${p.crew.slice(0, 12).map(m => `<button type="button" data-who="${esc(m.login)}"><img src="${hub.face(m, 56)}" alt="" width="28" height="28" loading="lazy">${esc(m.login)}</button>`).join('')}${p.crew.length > 12 ? `<span>and ${p.crew.length - 12} more</span>` : ''}</div>` : '';
   const family = [...new Set([...p.kin, ...p.kin.flatMap(k => k.kin)])].filter(k => k !== p), near = family.length ? family : wall.all.filter(k => k.g === p.g && k !== p && !k.empty).sort(byBest).slice(0, 4);
   $('#sh-rel').innerHTML = near.length ? `<p class="eyebrow">${family.length ? 'Same family' : 'Related'}</p><div>${near.slice(0, 6).map(k => `<button type="button" data-p="${esc(k.key)}">${esc(k.name)}</button>`).join('')}</div>` : '';
@@ -1982,10 +1906,14 @@ sheet.addEventListener('click', e => {
   else if ('tags' in b.dataset) { const t = $$('[hidden]', $('#sh-t')); t.forEach(x => { x.hidden = false; }); b.hidden = true; if (t[0]) t[0].focus(); }
   else if (b.dataset.g) layer.swap(sheet, () => set({ g: b.dataset.g, q: '', lang: '', who: '' }, true));
   else if (b.dataset.q) layer.swap(sheet, () => set({ q: b.dataset.q, g: '', lang: '', who: '' }, true));
-  else if (b.dataset.go) layer.swap(sheet, () => { const a = $('#' + b.dataset.go), d = $('.inst', a); if (d) d.open = true; jump(a); });
 });
 sheet.addEventListener('keydown', e => { if (e.target.closest('input,select,code')) return; if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
 
+// for the wheel: the projects of a kind, and the few worth showing first (something to read, a face of their own, code)
+hub.esc = esc; hub.ofKind = id => wall.all.filter(p => p.kinds.includes(id));
+hub.showcase = (id, n) => { const w = p => (p.story ? 8 : 0) + (p.ready ? 3 : 0) + (p.logo ? 4 : 0) + (p.g === id ? 5 : 0) - (p.empty ? 20 : 0) - (p.kinds.length - 1) * .1; return hub.ofKind(id).sort((a, b) => w(b) - w(a) || byBest(a, b)).slice(0, n); };
+hub.showKind = id => set({ g: id, q: '', lang: '', who: '', built: false }, true);
+hub.join = (repo, m) => { const k = repo.toLowerCase(), l = hub.repo.get(k) || hub.repo.set(k, []).get(k); if (!l.includes(m)) l.push(m); if (wall.by.has(k)) wall.by.get(k).crew = l; };   // somebody new on a project
 hub.has = n => wall.by.has(n.toLowerCase());
 hub.best = (a, b) => byBest(wall.by.get(a.toLowerCase()), wall.by.get(b.toLowerCase()));
 hub.openRepo = n => openSheet(wall.by.get(n.toLowerCase()));
@@ -1999,19 +1927,6 @@ lEl.addEventListener('change', () => set({ lang: lEl.value }));
 sEl.addEventListener('change', () => set({ sort: sEl.value, view: 'all' }));
 bEl.addEventListener('change', () => set({ built: bEl.checked }));
 sumEl.addEventListener('click', e => { const b = e.target.closest('[data-clear]'); if (b) clear(b.dataset.clear); });
-coursesEl.addEventListener('click', e => {
-  const lab = e.target.closest('.c-lab'), bk = e.target.closest('.bk');
-  if (lab) { set({ g: wall.g === lab.dataset.g ? '' : lab.dataset.g }, wall.g !== lab.dataset.g); }
-  else if (bk) openSheet(wall.by.get(bk.dataset.p));
-});
-if (fine) {                                               // a brick says its name under the pointer
-  coursesEl.addEventListener('pointermove', e => {
-    const bk = e.target.closest('.bk'), p = bk && wall.by.get(bk.dataset.p); if (!p) { tip.hidden = true; return; }
-    tip.textContent = p.name + (p.stars ? ' · ★ ' + p.stars : '') + (p.empty ? ' · no code yet' : ''); tip.hidden = false;
-    tip.style.transform = `translate(${Math.round(Math.min(e.clientX + 16, innerWidth - tip.offsetWidth - 8))}px, ${Math.round(e.clientY + 20)}px)`;
-  });
-  coursesEl.addEventListener('pointerleave', () => { tip.hidden = true; });
-}
 listEl.addEventListener('click', e => {
   const a = e.target.closest('a.wc'), b = e.target.closest('button');
   if (a) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); openSheet(wall.by.get(a.dataset.p)); }   // a plain click opens the sheet; with a modifier the link goes to GitHub
@@ -2024,14 +1939,8 @@ addEventListener('keydown', e => {                        // Ctrl K, or Cmd K on
   if (e.key.toLowerCase() !== 'k' || !(mac ? e.metaKey : e.ctrlKey) || e.altKey || e.shiftKey || document.querySelector('dialog[open]')) return;
   e.preventDefault(); const top = barEl.getBoundingClientRect().top + scrollY - $('#bar').offsetHeight; if (Math.abs(top - scrollY) > innerHeight * .6) scrollTo(0, top); qEl.focus({ preventScroll: true });
 });
-hub.still = () => coursesEl.classList.remove('pre', 'lay');
 addEventListener('resize', () => { if (wall.n && columns() !== wall.cols) draw(); });
 addEventListener('hashchange', () => { if (layer.quiet) return; const h = readHash(); if (!h || !wall.n) return; controls(); draw(); if (h.p && wall.by.has(h.p)) { layer.going = true; openSheet(wall.by.get(h.p)); layer.going = false; } else root.scrollIntoView(); });
-if ('IntersectionObserver' in window && !reduce) {        // the first time the wall comes into view, its bricks are laid course by course
-  coursesEl.classList.add('pre');
-  new IntersectionObserver((es, io) => { if (!es.some(e => e.isIntersecting)) return; coursesEl.classList.replace('pre', 'lay'); io.disconnect(); setTimeout(() => coursesEl.classList.remove('lay'), 3200); }, { threshold: .12 }).observe(coursesEl);
-}
-
 /* ---- fetching: the snapshot first, then GitHub itself when the snapshot is old ---- */
 const fromGitHub = r => ({ name: r.name, description: r.description || '', language: r.language || '', topics: r.topics || [], stars: r.stargazers_count || 0, forks: r.forks_count || 0, pushed: r.pushed_at || '', created: r.created_at || '', homepage: r.homepage || '', size: r.size || 0, fork: !!r.fork, archived: !!r.archived, license: r.license && r.license.spdx_id && r.license.spdx_id !== 'NOASSERTION' ? r.license.spdx_id : '' });
 async function live() {
@@ -2049,10 +1958,10 @@ async function live() {
   try { kept = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) {}
   data = await readJSON('assets/projects.json');
   if (kept && Array.isArray(kept.projects) && kept.projects.length && (!data || Date.parse(kept.synced) > Date.parse(data.synced))) data = kept;
-  await hub.ready;                                        // the names on each brick come from the crew list, a small file beside the snapshot
+  await hub.ready;                                        // the people of each project come from the crew list, a small file beside the snapshot
   const link = readHash();
   if (data && Array.isArray(data.projects) && data.projects.length) {
-    use(data); hub.wallUp();
+    use(data);
     if (link) requestAnimationFrame(() => { root.scrollIntoView(); if (link.p && wall.by.has(link.p)) { layer.going = true; openSheet(wall.by.get(link.p)); layer.going = false; } });
   } else listEl.innerHTML = `<div class="wnone"><h3>The wall is asking GitHub.</h3><p>If nothing appears, every repository is listed on <a href="https://github.com/orgs/${ORG}/repositories" target="_blank" rel="noopener">GitHub</a>.</p></div>`;
   if (data && Date.now() - Date.parse(data.synced) < FRESH) return;
@@ -2063,6 +1972,175 @@ async function live() {
     if (sheet.open) wall.next = now; else if (!wall.touched || !wall.n) use(now);   // never redraw under someone who is already browsing
   } catch (e) {}
 })();
+}
+/* ================= the wheel: pick a kind of project, and the showman turns it =================
+   The kinds come from src/editorial/skills.mjs and data/skills.json; the build puts them in #u42-data. The buttons do the work;
+   the drawing beside them is a show for the eyes, so it is hidden from screen readers. Everything is SVG, posed by hand. */
+{
+const root = $('#wheel'), stage = $('#wh-stage'), picks = $('#wh-picks'), out = $('#wh-out');
+const KINDS = hub.kinds, N = KINDS.length, STEP = 360 / N, CX = 566, CY = 352, R = 288, KNOB = R + 44, rad = a => a * Math.PI / 180, on = (a, r) => [CX + Math.cos(rad(a)) * r, CY + Math.sin(rad(a)) * r];
+const FILL = { violet: VIOLET, lime: LIME, coral: CORAL, lilac: LILAC }, f1 = v => v.toFixed(1), pt = p => f1(p[0]) + ' ' + f1(p[1]);
+const LINES = { network: ['Network', '& sysadmin'], imperative: ['Imperative', 'programming'], group: ['Group &', 'interpersonal'], company: ['Company', 'experience'], data: ['DB', '& data'], kernel: ['System', '& kernel'], maths: ['Cryptography', '& maths'], ai: ['Algorithms', '& AI'] };
+// one small drawing per kind, 60 by 60, on the rim of its slice
+const ICON = {
+  web: '<rect x="4" y="9" width="52" height="42" rx="6" fill="#fbf3e4"/><path d="M4 21h52M11 15h.1M18 15h.1"/><path d="M22 30v5M38 30v5M22 41q8 6 16 0"/>',
+  shell: '<path d="M30 52C12 50 4 38 5 26 9 8 24 6 30 8c6-2 21 0 25 18 1 12-7 24-25 26z" fill="#ff6a4d"/><path d="M30 52V10M30 52 15 13M30 52 45 13M30 52 6 27M30 52 54 27"/><path d="M20 52h20" stroke-width="8"/>',
+  security: '<path d="M17 28V18a13 13 0 0 1 26 0v10" stroke-width="6"/><rect x="8" y="26" width="44" height="30" rx="7" fill="#fbf3e4"/><path d="M22 36v5M38 36v5M24 47q6 4 12 0"/>',
+  network: '<path d="M30 16 13 44h34z"/><circle cx="30" cy="13" r="9" fill="#ff6a4d"/><circle cx="12" cy="45" r="9" fill="#fbf3e4"/><circle cx="48" cy="45" r="9" fill="#d2f24b"/>',
+  imperative: '<path d="M5 55V42h14V29h14V16h22v39z" fill="#d2f24b"/><path d="M8 26 24 9M24 9l-10 1M24 9l-1 10"/>',
+  group: '<path d="M6 11h32v22H20l-9 8v-8H6z" fill="#fbf3e4"/><path d="M26 27h28v20h-5v8l-9-8H26z" fill="#c9b6f2"/><path d="M34 37h.1M41 37h.1M48 37h.1"/>',
+  graphics: '<path d="M30 6C14 6 4 17 4 31s11 23 24 23c7 0 5-6 4-9-1-5 3-7 8-7 9 0 16-2 16-11C56 14 45 6 30 6z" fill="#fbf3e4"/><circle cx="19" cy="22" r="4.5" fill="#713fce"/><circle cx="33" cy="17" r="4.5" fill="#d2f24b"/><circle cx="45" cy="25" r="4" fill="#ff6a4d"/><path d="M15 37h.1"/>',
+  company: '<path d="M21 18v-7h18v7"/><rect x="4" y="17" width="52" height="36" rx="6" fill="#ff6a4d"/><path d="M4 32q26 11 52 0M30 33v7"/>',
+  data: '<path d="M8 14v32c0 5 10 9 22 9s22-4 22-9V14" fill="#d2f24b"/><ellipse cx="30" cy="14" rx="22" ry="9" fill="#fbf3e4"/><path d="M8 30c0 5 10 9 22 9s22-4 22-9"/>',
+  kernel: '<path d="M20 4v8M30 4v8M40 4v8M20 48v8M30 48v8M40 48v8M4 20h8M4 30h8M4 40h8M48 20h8M48 30h8M48 40h8"/><rect x="12" y="12" width="36" height="36" rx="5" fill="#c9b6f2"/><path d="M24 25v5M36 25v5M23 37q7 5 14 0"/>',
+  maths: '<path d="M7 20q4-8 11-8h36M22 13q0 24-9 37M39 13q-3 34 5 36 6 1 9-7" stroke-width="7"/>',
+  dev: '<path d="M27 24 8 47q-3 5 1 8t8-1l19-23z" fill="#c9b6f2"/><path d="M21 14 33 4l22 18-7 9-8-6-8 9-9-8 6-7z" fill="#fbf3e4"/>',
+  ai: '<path d="M30 14V5"/><circle cx="30" cy="5" r="3" fill="#ff6a4d"/><rect x="7" y="14" width="46" height="38" rx="9" fill="#fbf3e4"/><circle cx="21" cy="29" r="5" fill="#d2f24b"/><circle cx="39" cy="29" r="5" fill="#d2f24b"/><path d="M19 42h22M26 39v6M34 39v6"/>',
+};
+const slice = i => { const a = i * STEP, [x0, y0] = on(a - STEP / 2, R), [x1, y1] = on(a + STEP / 2, R); return `M${CX} ${CY}L${f1(x0)} ${f1(y0)}A${R} ${R} 0 0 1 ${f1(x1)} ${f1(y1)}Z`; };
+const words = (k, dark) => { const l = LINES[k.id] || [k.label]; return l.map((t, i) => `<text x="${CX + 203}" y="${CY + (l.length > 1 ? i * 20 - 4 : 7)}"${l.some(w => w.length > 9) ? ' class="long"' : ''} text-anchor="end" fill="${dark ? PAPER : INK}">${t.replace('&', '&amp;')}</text>`).join(''); };
+const GLOVE = {                                           // the wrist is at 0,0 and the hand points to the right
+  open: '<path d="M-6-13C6-20 14-20 20-16c4-9 9-14 14-11 4 3 0 10-3 15 8-6 17-8 19-3 2 6-6 9-13 12 8-1 15 1 14 7-1 5-10 5-17 4 4 3 6 8 2 11-7 5-17 4-26 1-7-1-11-4-16-8z"/><path class="l" d="M12-4 20-6M13 3h9M12 10l8 2"/>',
+  grip: '<path d="M-6-14C4-22 20-24 30-18c9 5 11 14 8 22-2 9-10 15-20 15-10 1-18-3-24-8z"/><path class="l" d="M20-14q9 2 11 9M17-5q10 1 12 8M14 5q8 0 10 6"/>',
+  point: '<path d="M-6-13C4-21 16-20 24-14h27c8 0 8 12 0 12H34c4 5 2 9-2 11 1 5-2 9-7 10-10 2-22-2-31-9z"/><path class="l" d="M19-2h13M18 7h12"/>',
+};
+const EYE = (x, y, c) => `<g class="${c}"><ellipse cx="${x}" cy="${y}" rx="12" ry="18" class="c"/><g class="pu"><ellipse cx="${x + 2}" cy="${y + 3}" rx="6.5" ry="11" fill="${INK}"/><path d="M${x + 3} ${y + 2}l9-9v11z" fill="${PAPER}" stroke="none"/></g></g>`;
+const swirl = (x, y) => `<path d="M${x} ${y}c4-3 7 3 2 6-7 4-13-4-9-11 5-9 19-6 20 5"/>`;
+
+stage.innerHTML = `<svg viewBox="0 0 960 712" aria-hidden="true" focusable="false">
+<g class="k">
+  <ellipse cx="500" cy="684" rx="440" ry="16" fill="${INK}" stroke="none" opacity=".16"/>
+  <path d="M${CX - 40} ${CY + 40} ${CX - 172} 664h44L${CX} ${CY + 140}l128 ${664 - CY - 140}h44L${CX + 40} ${CY + 40}z" fill="${PAPER}"/>
+  <path id="wh-s1" d="M${CX - 214} 684q-6-32 34-36 24-2 44 14 20 4 18 22z" fill="${CORAL}"/><path d="M${CX + 214} 684q6-32-34-36-24-2-44 14-20 4-18 22z" fill="${CORAL}"/>
+  <g id="wh-turn">
+    ${KINDS.map((k, i) => { const [x, y] = on((i + .5) * STEP, KNOB), [a, b] = on((i + .5) * STEP, R); return `<path d="M${f1(a)} ${f1(b)}L${f1(x)} ${f1(y)}" stroke-width="17"/><circle cx="${f1(x)}" cy="${f1(y)}" r="14" fill="${CORAL}"/>`; }).join('')}
+    <circle cx="${CX}" cy="${CY}" r="${R + 15}" fill="${INK}"/>
+    ${KINDS.map((k, i) => `<g class="sl" data-k="${i}"><path d="${slice(i)}" fill="${FILL[k.tone]}" stroke-width="5"/><g transform="rotate(${f1(i * STEP)} ${CX} ${CY})">${words(k, k.tone === 'violet')}<g class="ic" transform="translate(${CX + 214} ${CY - 29}) scale(.97)">${ICON[k.id] || ''}</g></g></g>`).join('')}
+    ${Array.from({ length: N * 2 }, (_, i) => { const [x, y] = on(i * STEP / 2 + STEP / 4, R + 8); return `<circle class="bu${i % 2 ? ' b' : ''}" cx="${f1(x)}" cy="${f1(y)}" r="5" stroke="none"/>`; }).join('')}
+  </g>
+  <g id="wh-hub"><circle cx="${CX}" cy="${CY}" r="70" fill="${PAPER}" stroke-width="8"/>
+    <g id="wh-face"><g class="see">${EYE(CX - 15, CY - 14, 'e1')}${EYE(CX + 19, CY - 14, 'e2')}</g><g class="dizzy">${swirl(CX - 22, CY - 16)}${swirl(CX + 18, CY - 16)}</g><path class="grin" d="M${CX - 34} ${CY + 15}q34 14 68 0-6 38-34 38t-34-38z" fill="${INK}"/><path class="grin" d="M${CX - 15} ${CY + 45}q15-13 30 0-15 13-30 0z" fill="${CORAL}" stroke="none"/><circle class="oh" cx="${CX}" cy="${CY + 34}" r="12" fill="${INK}"/></g></g>
+  <g id="wh-flap"><path d="M948 ${CY - 30}h-34l-66 30 66 30h34q8-30 0-60z" fill="${PAPER}"/><circle cx="926" cy="${CY}" r="7" fill="${INK}"/></g>
+  <g id="wh-stars"></g>
+  <g id="wh-man">
+    <path id="m-la" class="hose"/><g id="m-lh" class="gl"></g>
+    <path id="m-ll" class="hose leg"/><path id="m-rl" class="hose leg"/>
+    <g id="m-lf"><path d="M-16 0q-6-30 18-32 14 0 20 12 28-2 30 20z" fill="${PAPER}"/><path d="M-15-8h66" /></g><g id="m-rf"><path d="M-16 0q-6-30 18-32 14 0 20 12 28-2 30 20z" fill="${PAPER}"/><path d="M-15-8h66"/></g>
+    <g id="m-body"><path d="M-30 6q-7-60-24-104 54-26 108 0-15 44-22 104-31 14-62 0z" fill="${VIOLET}"/><path d="M-15-106 2-46 21-105q-18-7-36-1z" fill="${PAPER}"/><path d="M2-46V8M12-26h.1M12-8h.1"/><path d="M3-101l-23-14v27zM3-101l23-14v27z" fill="${CORAL}"/><circle cx="3" cy="-101" r="5" fill="${CORAL}"/></g>
+    <g id="m-head">
+      <path d="M-46-22c-22-6-30 6-24 16-14 4-12 20 0 22-4 12 10 20 22 12z" fill="${INK}"/>
+      <path d="M-50 6C-54-48-20-74 12-72c36 2 54 30 52 66-2 40-26 62-58 62C-26 56-48 36-50 6z" fill="${PAPER}"/>
+      <path d="M-44 2q-20-8-20 10t22 14" fill="${PAPER}"/>
+      ${EYE(12, -18, 'e1')}${EYE(43, -18, 'e2')}<g class="dizzy">${swirl(6, -20)}${swirl(42, -20)}</g><g class="shut"><path d="M0-12q12-12 24 0M32-12q11-12 22 0"/></g>
+      <g id="m-br"><path d="M-2-46q12-10 24-4M34-50q10-6 22 2" stroke-width="7"/></g>
+      <path class="grin" d="M2 28q28 12 50 0-2 27-25 28-21 0-25-28z" fill="${INK}"/><path class="grin" d="M14 48q12-10 25 0-12 10-25 0z" fill="${CORAL}" stroke="none"/><path class="teeth" d="M6 30h42v15H6zM20 30v15M34 30v15" fill="${PAPER}"/><circle class="oh" cx="30" cy="41" r="9" fill="${INK}"/>
+      <path d="M31 21C14 14 2 20-6 30-14 36-24 32-24 24-34 40-14 52 6 44c12-4 20-8 27-16 6 8 14 12 24 14 16 2 28-8 20-22-1 8-8 10-15 4C54 16 42 14 31 21z" fill="${INK}" stroke-width="2"/>
+      <ellipse cx="50" cy="8" rx="19" ry="14" fill="${PAPER}"/><path d="M46 2q5-4 10-1" stroke-width="4"/>
+    </g>
+    <g id="m-hat"><path d="M-40-14v-34q42-12 84 0v34z" fill="${PAPER}"/><path d="M-40-14v-16q42-12 84 0v16z" fill="${CORAL}"/><ellipse cx="2" cy="-12" rx="70" ry="12" fill="${PAPER}"/></g>
+    <path id="m-ra" class="hose"/><g id="m-rh" class="gl"></g>
+  </g>
+</g></svg>`;
+const q = id => $('#' + id, stage), turn = q('wh-turn'), flap = q('wh-flap'), hubF = q('wh-hub'), face = q('wh-face'), man = q('wh-man'), stars = q('wh-stars');
+for (const id of ['m-lh', 'm-rh']) q(id).innerHTML = Object.entries(GLOVE).map(([k, d]) => `<g class="g-${k}">${d}<rect x="-15" y="-15" width="13" height="30" rx="5"/></g>`).join('');
+
+/* ---- the showman: a pose is a handful of points, and the limbs are drawn between them ---- */
+const REST = { x: 150, y: 548, up: 1, lean: 0, head: 0, hx: 0, hy: 0, L: [92, 520], R: [222, 508], lb: -46, rb: 40, lf: [112, 684], rf: [176, 684], hat: [0, 0, -7], mood: 'grin', lg: 'grip', rg: 'open', ra: 0, la: 100, flip: 1 };
+const limbTo = (a, b, bend) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, mx = (a[0] + b[0]) / 2 - dy / d * bend, my = (a[1] + b[1]) / 2 + dx / d * bend; return `M${pt(a)}Q${f1(mx)} ${f1(my)} ${pt(b)}`; };
+function pose(p) {
+  const wide = 1 / Math.sqrt(p.up), c = Math.cos(rad(p.lean)), s = Math.sin(rad(p.lean)), at = (x, y) => [p.x + x * wide * c - y * p.up * s, p.y + x * wide * s + y * p.up * c];
+  const neck = at(2, -108), sw = 42 * Math.abs(p.flip), ls = at(-sw, -88), rs = at(sw, -88), hd = [neck[0] + p.hx + 2, neck[1] - 50 + p.hy];
+  q('m-body').setAttribute('transform', `translate(${f1(p.x)} ${f1(p.y)}) rotate(${f1(p.lean)}) scale(${(wide * p.flip).toFixed(3)} ${p.up.toFixed(3)})`);
+  q('m-head').setAttribute('transform', `translate(${pt(hd)}) rotate(${f1(p.head)}) scale(${p.flip} 1)`);
+  const top = [hd[0] + p.hat[0] + Math.sin(rad(p.head)) * 58, hd[1] + p.hat[1] - Math.cos(rad(p.head)) * 58]; q('m-hat').setAttribute('transform', `translate(${pt(top)}) rotate(${f1(p.head + p.hat[2])})`);
+  q('m-la').setAttribute('d', limbTo(ls, p.L, p.lb)); q('m-ra').setAttribute('d', limbTo(rs, p.R, p.rb));
+  q('m-lh').setAttribute('transform', `translate(${pt(p.L)}) rotate(${f1(p.la)}) scale(1.12)`); q('m-rh').setAttribute('transform', `translate(${pt(p.R)}) rotate(${f1(p.ra)}) scale(1.12)`);
+  q('m-ll').setAttribute('d', limbTo(at(-16, 6), [p.lf[0], p.lf[1] - 24], 10)); q('m-rl').setAttribute('d', limbTo(at(16, 6), [p.rf[0], p.rf[1] - 24], -10));
+  q('m-lf').setAttribute('transform', `translate(${pt(p.lf)})`); q('m-rf').setAttribute('transform', `translate(${pt(p.rf)})`);
+  q('m-lh').dataset.g = p.lg; q('m-rh').dataset.g = p.rg; man.dataset.mood = p.mood;
+}
+const mix = (a, b, k) => { const o = { ...(k < .5 ? a : b) }; for (const n in a) if (typeof a[n] === 'number') o[n] = lerp(a[n], b[n], k); else if (Array.isArray(a[n])) o[n] = a[n].map((v, i) => lerp(v, b[n][i], k)); return o; };
+function idle(t) {                                        // breathing, a tapping foot, now and then a wave towards the wheel
+  const b = Math.sin(t * 2.6), w = (t % 7) / 7, wave = w > .62 && w < .9, tap = !wave && t % 1.1 < .16 ? -9 : 0, k = wave ? Math.sin((w - .62) / .28 * Math.PI) : 0;
+  return { ...REST, up: 1 + b * .014, hy: -b * 2, head: b * 1.6 + k * 5, rf: [176, 684 + tap], R: [lerp(222, 250, k), lerp(508, 356, k)], rb: lerp(40, 26, k), ra: lerp(20, -70 + Math.sin(t * 16) * 22, k), rg: 'open', mood: t % 3.7 < .13 ? 'shut' : 'grin' };
+}
+
+/* ---- one turn: he reaches up, hangs on a knob, throws the wheel, is thrown himself, and shows the result ---- */
+const A = .34, B = .36, T = 1.9, END = 3.3;               // reach, heave, free run; then the bow
+const spin = { on: false, t0: 0, from: 0, to: 0, a: 0, pick: -1, last: 0, peg: 0, hit: 0, deal: null }, SW = 74;
+function wheelAt(t) {                                     // the angle: a little back, then down with his whole weight, then slower and slower to the slice that was asked for
+  const { from, to } = spin; if (t < A) return from + 7 * smooth(t / A);
+  if (t < A + B) return from + 7 - SW * Math.pow((t - A) / B, 3);
+  const rest = to - (from + 7 - SW), n = clamp(3 * SW / B * T / Math.abs(rest), 2, 3.6), u = clamp((t - A - B) / T); return to - rest * Math.pow(1 - u, n);
+}
+function manAt(t) {
+  const k0 = spin.knob, knob = a => on(k0 + a - spin.from, KNOB + 2), hold = a => { const p = knob(a); return { L: [p[0] - 22, p[1] + 10], R: [p[0] - 24, p[1] - 14] }; };
+  const reach = { ...REST, x: 176, y: 520, up: 1.2, lean: 9, head: -13, ...hold(spin.from + 7), lb: 20, rb: -14, la: -14, ra: -20, lg: 'grip', rg: 'grip', lf: [118, 684], rf: [196, 676], hat: [-4, -5, -14], mood: 'oh' };
+  if (t < A) return mix(REST, reach, back(clamp(t / A * 1.1)) * .96 + .04 * (t / A));
+  const down = { ...REST, x: 158, y: 594, up: .78, lean: -13, head: 9, ...hold(spin.from + 7 - SW), lb: -30, rb: 34, la: 10, ra: 0, lg: 'grip', rg: 'grip', lf: [96, 684], rf: [196, 684], hat: [6, -16, 8], mood: 'teeth' };
+  if (t < A + B) { const u = (t - A) / B, p = mix(reach, down, u * u); return { ...p, ...hold(wheelAt(t)), lg: 'grip', rg: 'grip', mood: 'teeth' }; }
+  const u = t - A - B, fly = clamp(u / .75);
+  if (u < .75) {                                          // he let go too late: up in the air and round, with the hat following
+    const h = Math.sin(fly * Math.PI), sp = Math.cos(fly * TAU * 2);
+    return { ...REST, x: lerp(158, 144, fly), y: lerp(594, 548, fly) - h * 96, up: 1 + h * .1, flip: Math.abs(sp) < .14 ? .14 : sp, L: [lerp(158, 144, fly) - 92 - h * 14, 470 - h * 100], R: [lerp(158, 144, fly) + 92 + h * 14, 470 - h * 100], lb: 14, rb: -14, la: 200, ra: -20, lg: 'open', rg: 'open', lf: [112 - h * 24, 684 - h * 112], rf: [176 + h * 24, 684 - h * 92], hat: [0, -h * 70, sp * 24], mood: 'oh' };
+  }
+  const stop = T - .75, d = u - .75;
+  if (d < stop) { const w = Math.sin(d * 8.5), e = 1 - smooth(clamp((d - stop + .3) / .3)); return { ...REST, x: 144 + w * 13 * e, lean: w * 8 * e, head: -w * 12 * e, hat: [w * 5, -3, w * 10 - 7], L: [84 + w * 16, 500], R: [226 + w * 16, 470 - w * 16], la: 130, ra: -20, lg: 'open', rg: 'open', mood: 'dizzy' }; }
+  const e = d - stop, v = clamp(e / .22), out = 1 - smooth(clamp((e - .82) / .3)), j = Math.abs(Math.sin(clamp(e / .8) * TAU)) * 30 * out;
+  const bow = { ...REST, x: 160, y: 542 - j, lean: 5, head: -4, L: [100, 512 - j], R: [262, 330 - j * .6], rb: 20, ra: -26, rg: 'point', lf: [112, 684 - j], rf: [182, 684 - j], hat: [0, -j * .4, -10], mood: 'grin' };
+  return mix(mix(REST, bow, back(v)), REST, 1 - out);
+}
+const star = (x, y, r, c, a) => `<path transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" d="M0 ${-r}Q${r * .16} ${-r * .16} ${r} 0 ${r * .16} ${r * .16} 0 ${r} ${-r * .16} ${r * .16} ${-r} 0 ${-r * .16} ${-r * .16} 0 ${-r}z" fill="${c}"/>`;
+function setWheel(a) { spin.a = a; turn.setAttribute('transform', `rotate(${a.toFixed(2)} ${CX} ${CY})`); }
+function step(t) {
+  const a = wheelAt(t), v = (a - spin.last) / Math.max(.001, t - spin.lt); spin.last = a; spin.lt = t; setWheel(a);
+  const peg = Math.floor(a / STEP + .5); if (peg !== spin.peg) { spin.peg = peg; spin.hit = t; } const since = t - spin.hit, bend = Math.abs(v) > 500 ? 20 + Math.sin(t * 70) * 7 : since < .22 && t > .1 ? 24 * (1 - since / .22) * Math.cos(since * 30) : 0;   // the pointer clicks over every knob
+  flap.setAttribute('transform', `rotate(${f1(bend)} 926 ${CY})`);
+  const fast = Math.abs(v) > 240, done = t > A + B + T; stage.classList.toggle('fast', fast); face.setAttribute('transform', fast ? `rotate(${f1(Math.sin(t * 24) * 9)} ${CX} ${CY})` : done ? `translate(0 ${f1(-Math.abs(Math.sin((t - A - B - T) * 9)) * 7 * (1 - clamp((t - A - B - T) / .8)))})` : '');
+  pose(manAt(t));
+  if (done) { const u = clamp((t - A - B - T) / .6), k = outCubic(u); stars.innerHTML = u < 1 ? [[-40, 0], [-75, 1], [-8, 2], [28, 3], [62, 4], [100, 5]].map(([g, i]) => star(850 + Math.cos(rad(g)) * k * 100, CY + Math.sin(rad(g)) * k * 120, (1 - u) * [22, 15, 26, 17, 22, 14][i], [PAPER, CORAL, VIOLET][i % 3], u * 120)).join('') : ''; }
+}
+
+/* ---- the answer ---- */
+const lots = i => hub.ofKind(KINDS[i].id);
+function deal(i, talk) {
+  const k = KINDS[i], all = lots(i), three = hub.showcase(k.id, 3); out.dataset.tone = k.tone; out.classList.remove('in'); void out.offsetWidth; out.classList.add('in');
+  out.innerHTML = `<p class="wh-k">The wheel stops at</p><h3 id="wh-h">${hub.esc(k.label)}</h3><p class="wh-b">${hub.esc(k.blurb)}</p><ul>${three.map((p, n) => `<li style="--n:${n}"><button type="button" data-p="${hub.esc(p.key)}">${p.logo ? `<img src="assets/logos/${encodeURIComponent(p.key)}.svg" alt="" width="54" height="54">` : `<i aria-hidden="true">${hub.esc(p.name.slice(0, 2))}</i>`}<span><b>${hub.esc(p.name)}</b><small>${hub.esc(p.text)}</small></span></button></li>`).join('')}</ul><p class="wh-go"><button type="button" class="btn ink" data-all="${k.id}">${all.length > 1 ? `All ${all.length} projects` : 'See it in the list'} <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 1v10M2 7l4 4 4-4"/></svg></button><button type="button" class="btn paper" data-again>Spin again</button></p>`;
+  if (talk) say(`${k.label}, ${all.length} projects. ${three.map(p => p.name).join(', ')}`);
+}
+function choose(i, quiet) {
+  if (!hub.ofKind) return; if (spin.deal) { clearTimeout(spin.deal); spin.deal = null; }
+  spin.pick = i; $$('button', picks).forEach((b, n) => b.setAttribute('aria-pressed', n === i)); $$('.sl', stage).forEach((g, n) => g.classList.toggle('won', false));
+  const home = -i * STEP;
+  if (reduce) { setWheel(home); pose({ ...REST, R: [262, 330], rb: 20, ra: -26, rg: 'point' }); deal(i, !quiet); return; }
+  const from = spin.a, least = from + 7 - SW - 400; let to = home; while (to > least) to -= 360; while (to < least - 360) to += 360;
+  let knob = 0, best = 999; for (let n = 0; n < N; n++) { const a = ((n + .5) * STEP + from) % 360, d = Math.abs((a + 720) % 360 - 214); if (d < best) { best = d; knob = (a + 720) % 360; } }
+  Object.assign(spin, { on: true, t0: performance.now() / 1000, from, to, knob, last: from, lt: 0, peg: Math.floor(from / STEP + .5), hit: -1 });
+  out.classList.add('wait'); spin.deal = setTimeout(() => { spin.deal = null; out.classList.remove('wait'); deal(i, !quiet); }, (A + B + T * .86) * 1000);
+  requestAnimationFrame(run);
+}
+function run() {
+  if (!spin.on) return; const t = performance.now() / 1000 - spin.t0;
+  if (reduce || t >= END) { spin.on = false; stage.classList.remove('fast'); stars.innerHTML = ''; face.removeAttribute('transform'); flap.removeAttribute('transform'); setWheel(-spin.pick * STEP); pose(REST); if (spin.deal) { clearTimeout(spin.deal); spin.deal = null; out.classList.remove('wait'); deal(spin.pick, true); } return; }
+  step(t); requestAnimationFrame(run);
+}
+const seeStage = () => { const r = stage.getBoundingClientRect(), top = $('#bar').offsetHeight; if (r.top < top - 40 || r.top > innerHeight * .6) scrollTo({ top: scrollY + r.top - top - 12, behavior: reduce ? 'auto' : 'smooth' }); };   // on a phone the wheel comes into view when a kind is picked
+const other = () => { let i; do i = Math.floor(Math.random() * N); while (i === spin.pick); return i; };
+picks.innerHTML = KINDS.map((k, i) => `<button type="button" data-k="${i}" data-tone="${k.tone}" aria-pressed="false">${hub.esc(k.label)}</button>`).join('');
+picks.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { seeStage(); choose(+b.dataset.k); } });
+stage.addEventListener('click', e => { const g = e.target.closest('.sl'); if (g) choose(+g.dataset.k); else if (e.target.closest('#wh-hub,#wh-man')) choose(other()); });
+out.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p) hub.openRepo(b.dataset.p); else if ('again' in b.dataset) { seeStage(); choose(other()); $$('button', picks)[spin.pick].focus({ preventScroll: true }); } else hub.showKind(b.dataset.all); });
+let seen = false, tick = 0; const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) % N;      // every day opens on another kind
+wheelDraw = time => { if (seen && !reduce && !spin.on) pose(idle(time)); if (seen && !reduce) stage.classList.toggle('blink', Math.floor(time * (spin.on ? 8 : 1.6)) % 2 === 0); };
+setWheel(-((day + 5) % N) * STEP); pose(REST);
+hub.wall.then(() => {
+  if (reduce || !('IntersectionObserver' in window)) { choose(day, true); seen = true; return; }
+  let first = true; deal((day + 5) % N); out.classList.add('wait');
+  new IntersectionObserver(es => { for (const e of es) { seen = e.isIntersecting; if (seen && first && e.intersectionRatio > .45) { first = false; if (spin.pick < 0) choose(day, true); } } }, { threshold: [0, .5] }).observe(stage);
+});
+hub.stillWheel = () => { if (spin.pick < 0) choose(day, true); };
+const OLDER = { '#hydrawn': 'hydrawn', '#polish': 'polish', '#fdf': 'fdf', '#ctl': '42ctl' }[location.hash]; if (OLDER) location.replace(`/projects/${OLDER}/`);   // links to the four cards that used to be here
+if (/^#(wheel|launchpad)$/.test(location.hash)) requestAnimationFrame(() => root.scrollIntoView());
 }
 /* ================= the crew: everyone who laid a brick, held a lamp to one, or told us one was loose =================
    assets/people.json (written by tools/sync-people.mjs) lists GitHub usernames, what they did and since when. Each person is
@@ -2186,27 +2264,30 @@ function fit() {                                          // the empty place tak
   const cols = getComputedStyle(box).gridTemplateColumns.split(' ').length, n = box.classList.contains('short') && cols === 3 ? Math.min(12, crew.shown.length) : crew.shown.length, left = cols - n % cols;
   box.style.setProperty('--cols', cols); you.li.style.gridColumn = 'span ' + left; dirty = true;
 }
-const allB = $('#crew-all'); allB.addEventListener('click', () => { const next = crew.shown[12]; box.classList.replace('short', 'full'); allB.hidden = true; fit(); if (next) next.li.firstChild.focus(); });   // on a phone the first twelve come first
+const newest = list => { const m = list[list.length - 1]; return m && Date.now() - Date.parse(m.since) < 30 * 864e5 ? m : null; };   // whoever arrived last, for a month
+const allB = $('#crew-all'); allB.addEventListener('click', () => { const next = crew.shown[11]; box.classList.replace('short', 'full'); allB.hidden = true; fit(); if (next) next.li.firstChild.focus(); });   // a phone starts with twelve people, and the newest is always one of them
 function show(role) {
   crew.role = role; crew.shown = crew.all.filter(m => !role || m.kinds.includes(role));
-  for (const m of crew.all) { m.li.hidden = !crew.shown.includes(m); if (!reduce) m.pop = -1; if (io) { io.unobserve(m.li); if (!m.li.hidden) io.observe(m.li); } }
+  const fresh = newest(crew.shown), twelve = crew.shown.length <= 12 ? crew.shown : [...crew.shown.slice(0, fresh ? 11 : 12), ...(fresh ? [fresh] : [])];
+  for (const m of crew.all) { m.li.classList.toggle('later', !twelve.includes(m)); m.li.hidden = !crew.shown.includes(m); if (!reduce) m.pop = -1; if (io) { io.unobserve(m.li); if (!m.li.hidden) io.observe(m.li); } }
   $$('button', rolesEl).forEach(b => b.setAttribute('aria-pressed', b.dataset.r === role)); allB.hidden = !box.classList.contains('short') || crew.shown.length <= 12; allB.textContent = `Show all ${crew.shown.length}`; fit();
 }
 function build(data) {
+  for (const m of crew.all) { if (io) io.unobserve(m.li); m.li.remove(); }
   crew.all = [...hub.people.values()].map(p => {
     const h = hash(p.login), kinds = [...new Set(Object.values(p.repos).map(v => v[0]).join(''))].join(''), bricks = Object.values(p.repos).filter(v => v[0].includes('b')).length;
     return Object.assign(p, { kinds, bricks, move: MOVES[h % MOVES.length], hat: HATS[(h >>> 5) % HATS.length], tone: TONES[(h >>> 9) % TONES.length], round: [8, 18, 43][(h >>> 13) % 3], shoe: [INK, CORAL, VIOLET, PAPER][(h >>> 16) % 4], off: (h >>> 20) % 100 / 100, prop: kinds.includes('r') ? 'r' : kinds.includes('b') ? 'b' : 't', pop: -1, at: -1 });
   });
   crew.all.forEach(m => {
     const li = document.createElement('li'); li.className = 'mate' + (m.login.length > 13 ? ' long' : ''); li.m = m; m.li = li;
-    li.innerHTML = `<button type="button"><span class="stand"><canvas aria-hidden="true"></canvas></span><span class="plate"><b>${e42(m.login)}</b></span></button>`;
+    li.innerHTML = `<button type="button"><span class="stand"><canvas aria-hidden="true"></canvas></span><span class="plate"><b>${e42(m.login)}</b>${Date.now() - Date.parse(m.since) < 14 * 864e5 ? '<small>new here</small>' : ''}</span></button>`;
     m.cv = $('canvas', li); m.g = m.cv.getContext('2d'); box.insertBefore(li, you.li);
     li.firstChild.addEventListener('click', () => openWho(m)); if (fine) li.addEventListener('pointerenter', () => { if (m.at < 0 && !reduce) m.at = now(); });
     if (!io) { m.on = true; m.pop = 0; photo(m); }
   });
   const n = crew.all.length, count = k => crew.all.filter(m => m.kinds.includes(k)).length;
   rolesEl.innerHTML = [['', 'Everyone', n], ...Object.entries(ROLES).map(([k, v]) => [k, v[0], count(k)])].filter(x => x[2]).map(([k, t, c]) => `<button type="button" data-r="${k}" aria-pressed="${!k}">${t} <b>${c}</b></button>`).join('');
-  $('#crew-n').textContent = n === 41 ? '41 people so far. You make 42.' : `${n} people so far. The next one is you.`;
+  const last = newest(crew.all); $('#crew-n').innerHTML = `${n} people so far. ` + (last ? `Welcome, <button type="button">${e42(last.login)}</button>.` : 'The next one is you.'); if (last) $('#crew-n button').addEventListener('click', () => openWho(last));
   $('#crew-you small').textContent = 'the ' + nth(n + 1); $('#st-crew').dataset.n = $('#st-crew').textContent = n; $('#bar-crew').hidden = false;
   if (data.machines && data.machines.length) { $('#crew-bots').hidden = false; $('#crew-bots').innerHTML = `Also on site, without a picture: ${data.machines.length} machines (${data.machines.map(b => e42(b.login)).join(', ')}).`; }
   if (io) io.observe(you.li); else crew.seen = [...crew.all, you], you.on = true;
@@ -2223,13 +2304,13 @@ function openWho(m) {
   $('#who-f').innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${e42(v)}</dd></div>`).join('');
   const names = Object.keys(m.repos).filter(hub.has).sort((a, b) => hub.best(a, b));
   $('#who-w').innerHTML = Object.entries({ b: 'Built', r: 'Reviewed', t: 'Reported' }).map(([k, t]) => { const l = names.filter(n => m.repos[n][0].includes(k)); return l.length ? `<p class="eyebrow">${t}</p><div>${l.slice(0, 12).map(n => `<button type="button" data-p="${e42(n)}">${e42(n)}</button>`).join('')}${l.length > 12 ? `<span>and ${l.length - 12} more</span>` : ''}</div>` : ''; }).join('');
-  $('#who-go').innerHTML = (names.length ? `<button type="button" class="btn lime" data-wall>${names.length > 1 ? `See the ${names.length} projects on the wall ↑` : 'See the project on the wall ↑'}</button>` : '') + `<a class="btn paper" href="/people/${encodeURIComponent(m.login.toLowerCase())}/">Their page</a><a class="btn paper" href="${GH + encodeURIComponent(m.login)}" target="_blank" rel="noopener">GitHub profile${EXT}</a>`;
+  $('#who-go').innerHTML = (names.length ? `<button type="button" class="btn lime" data-wall>${names.length > 1 ? `See the ${names.length} projects on the wall ↑` : 'See the project on the wall ↑'}</button>` : '') + `${m.justNow ? '' : `<a class="btn paper" href="/people/${encodeURIComponent(m.login.toLowerCase())}/">Their page</a>`}<a class="btn paper" href="${GH + encodeURIComponent(m.login)}" target="_blank" rel="noopener">GitHub profile${EXT}</a>`;
   const list = crew.shown.includes(m) ? crew.shown : crew.all, i = list.indexOf(m);
   $('#who-pos').textContent = `${i + 1} / ${list.length}`; $('#who-prev').disabled = !i; $('#who-next').disabled = i === list.length - 1;
   layer.open(whoEl, '#crew?p=' + encodeURIComponent(m.login)); whoEl.scrollTop = 0; dirty = true;
 }
 const stepWho = d => { const l = crew.shown.includes(crew.big) ? crew.shown : crew.all; openWho(l[l.indexOf(crew.big) + d]); };
-whoEl.addEventListener('close', () => { crew.big = null; if (!layer.closed(whoEl) && location.hash.startsWith('#crew?')) history.replaceState(null, '', '#crew'); });
+whoEl.addEventListener('close', () => { crew.big = null; if (crew.wait) { const d = crew.wait; crew.wait = null; build(d); } if (!layer.closed(whoEl) && location.hash.startsWith('#crew?')) history.replaceState(null, '', '#crew'); });
 whoEl.addEventListener('click', e => {
   if (e.target === whoEl) return whoEl.close();
   if (e.target.id === 'who-cv') { if (crew.big.at < 0 && !reduce) crew.big.at = now(); return; }
@@ -2241,7 +2322,24 @@ whoEl.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' && !$('#who-p
 hub.openPerson = login => openWho(hub.people.get(String(login).toLowerCase()));
 const fromHash = e => { if (layer.quiet || !location.hash.startsWith('#crew')) return; const p = new URLSearchParams(location.hash.slice(6)).get('p'); if (!e && !p) $('#crew').scrollIntoView(); if (p) { if (!e) $('#crew').scrollIntoView(); layer.going = true; hub.openPerson(p); layer.going = false; } };
 addEventListener('hashchange', fromHash);
-hub.ready.then(data => { if (data) { build(data); hub.wall.then(() => requestAnimationFrame(fromHash)); } else { $('#crew').hidden = true; $('#st-crew').closest('a').hidden = true; } });
+/* ---- the list is read again every hour; whoever arrived since then is asked for here, so nobody waits for a build ---- */
+async function arrivals(data) {
+  const KEY = 'u42.new.v2', skip = new Set(DATA.skip || []); let got = null;
+  try { const c = JSON.parse(localStorage.getItem(KEY)); if (c && Date.now() - c.at < 6e5) got = c.list; } catch (e) {}
+  if (!got) {
+    const ask = async (q, k) => { const r = await fetch(`https://api.github.com/search/issues?q=org:Univers42+${q}&sort=created&order=desc&per_page=50`); if (!r.ok) throw r.status; return (await r.json()).items.filter(i => i.user && i.user.type === 'User').map(i => [i.user.login, i.user.id, i.repository_url.split('/').pop(), k, i.created_at]); };
+    got = (await Promise.all([ask('is:issue', 't'), ask('is:pr+is:merged', 'b')])).flat(); try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), list: got })); } catch (e) {}
+  }
+  const fresh = new Map();
+  for (const [login, id, repo, kind, at] of got.sort((a, b) => a[4] < b[4] ? -1 : 1)) {    // in the order they arrived
+    const day = String(at).slice(0, 10), k = String(login).toLowerCase(); if (skip.has(hash(k)) || skip.has(hash(k + '/' + String(repo).toLowerCase())) || hub.people.has(k) && !fresh.has(k)) continue;
+    const p = fresh.get(k) || fresh.set(k, { login: String(login), id: +id, since: day, repos: {}, justNow: true }).get(k), v = p.repos[repo] || (p.repos[repo] = ['', day]);
+    if (!v[0].includes(kind)) v[0] += kind; if (day < p.since) p.since = day; hub.people.set(k, p);
+  }
+  if (!fresh.size) return; for (const p of fresh.values()) for (const r of Object.keys(p.repos)) hub.join(r, p);
+  if (whoEl.open) crew.wait = data; else build(data);
+}
+hub.ready.then(data => { if (data) { build(data); hub.wall.then(() => arrivals(data)).catch(() => {}); hub.wall.then(() => requestAnimationFrame(fromHash)); } else { $('#crew').hidden = true; $('#st-crew').closest('a').hidden = true; } });
 }
 
 /* ================= live: the collective in a room =================
@@ -2324,10 +2422,10 @@ $('#motion').addEventListener('click', () => {
   reduce = !reduce; try { localStorage.setItem('u42.motion', reduce ? 'off' : 'on'); } catch (e) {}
   setRun(); motionSay(); const now0 = after0.getBoundingClientRect().top + scrollY; scrollTo(0, past > -H ? now0 + past : k * now0);   // the film changes length, the place you are at does not
   s = sLast = goal = scrollY / (H || 1); tShown = -1; dirty = true; sparks.clear();
-  if (reduce) { $$('.rise').forEach(el => el.classList.add('on')); if (hub.still) hub.still(); } liveStill();
+  if (reduce) { $$('.rise').forEach(el => el.classList.add('on')); if (hub.stillWheel) hub.stillWheel(); } liveStill();
   say(reduce ? 'Motion is paused' : 'Motion is on');
 });
-if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { const a = $(`#nav a[href="#${e.target.id}"]`); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54% 0px' }); ['launchpad', 'stories', 'wall', 'live', 'crew', 'join'].forEach(id => io.observe($('#' + id))); }
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { const a = $(`#nav a[href="#${e.target.id}"]`); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54% 0px' }); ['wheel', 'stories', 'wall', 'live', 'crew', 'join'].forEach(id => io.observe($('#' + id))); }
 
 /* ================= small behaviours, and go ================= */
 $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {

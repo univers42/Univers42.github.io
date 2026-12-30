@@ -39,11 +39,9 @@ test('every README we have can be drawn', async () => {
   const { org, readmes } = JSON.parse(await readFile(new URL('data/readmes.json', root), 'utf8'));
   for (const [repo, r] of Object.entries(readmes)) { const { html } = renderReadme(r, { org, repo }); assert.doesNotMatch(html, /<script|<[^>]+\son\w+=|"javascript:/i, repo); const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, `${repo}: two parts share an id`); }
 });
-test('the genres are the same on the wall, in the topics and on the project pages', async () => {
-  const wall = await readFile(new URL('front/index.html', root), 'utf8'), topics = await readFile(new URL('stories/topics.yml', root), 'utf8');
-  const list = [...wall.slice(wall.indexOf('const GENRES')).split('];')[0].matchAll(/id: '(\w+)', label: '([^']+)'/g)].map(m => [m[1], m[2]]);
-  assert.deepEqual(GENRES.map(g => [g.id, g.label]), list);
-  for (const [id, label] of list) if (id !== 'unsorted') assert.ok(topics.includes(`${id}:\n  label: ${label}\n`), id);
+test('the sections of the magazine are the same in the code and in the topics', async () => {
+  const topics = await readFile(new URL('stories/topics.yml', root), 'utf8');
+  for (const { id, label } of GENRES) if (id !== 'unsorted') assert.ok(topics.includes(`${id}:\n  label: ${label}\n`), id);
 });
 test('a category chosen by hand wins over the topic on GitHub', () => {
   assert.equal(genreOf(['u42-graphics'], 'gaming').id, 'gaming'); assert.equal(genreOf(['u42-graphics']).id, 'graphics'); assert.equal(genreOf([]).id, 'unsorted');

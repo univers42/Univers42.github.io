@@ -1,6 +1,7 @@
-# Builds the site and publishes it on GitHub Pages, on every push to main and once a day.
-# The daily run reads the organisation again, so a new repository, a new description, a new topic or a new README
-# reaches the site without anyone touching this repository.
+# Builds the site and publishes it on GitHub Pages, on every push to main and once an hour.
+# Every run reads the projects and the people again, so a newcomer or a new repository reaches the site without anyone
+# touching this repository. The READMEs and the releases take many more requests, so they are read once a day.
+# GitHub allows this workflow 1000 requests an hour. The lists of the last run are kept: if GitHub refuses, nobody disappears.
 # On a pull request it only checks: a story with a mistake shows a red cross and a message, and nothing is published.
 # In the repository settings, Pages must be set to "GitHub Actions" as its source.
 name: Publish the site
@@ -10,7 +11,7 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: '17 5 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -30,13 +31,27 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Take the lists of the last run
+        if: github.event_name != 'pull_request'
+        uses: actions/cache@v4
+        with:
+          path: |
+            static/assets/projects.json
+            static/assets/people.json
+            data/releases.json
+            data/readmes.json
+            .lists-day
+          key: lists-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lists-
       - name: Read the repositories, the people and the READMEs from GitHub
         if: github.event_name != 'pull_request'
-        run: |                    # if GitHub does not answer, the lists in this repository are published as they are
+        run: |                    # if GitHub does not answer, the lists stay as they are
           node tools/sync-wall.mjs || true
           node tools/sync-people.mjs || true
-          node tools/sync-releases.mjs || true
-          node tools/sync-readmes.mjs || true
+          if [ "$(cat .lists-day 2>/dev/null)" != "$(date -u +%F)" ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            all=yes; node tools/sync-releases.mjs || all=no; node tools/sync-readmes.mjs || all=no
+            if [ $all = yes ]; then date -u +%F > .lists-day; fi
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm test

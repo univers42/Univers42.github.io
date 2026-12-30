@@ -22,7 +22,8 @@ Docusaurus also takes care of the addresses, the topics, the writers, the RSS fe
 | `guides/` | One file per guide |
 | `front/index.html` | The front page |
 | `static/assets/` | Pictures, clips, terminal recordings, demos, logos, and the lists read from GitHub |
-| `data/pages-settings.json` | Categories chosen by hand, and READMEs to hide |
+| `data/skills.json` | Which project is of which kind, for the wheel and the filters |
+| `data/pages-settings.json` | Sentences for a few projects, and READMEs to hide |
 | `data/readmes.json` | The last READMEs read from GitHub |
 | `src/editorial/` | How stories and projects look, and the blocks a story can use |
 | `src/theme/` | The Docusaurus pages we replaced |

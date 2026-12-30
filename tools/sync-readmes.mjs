@@ -1,6 +1,6 @@
 // Writes data/readmes.json: the README of every public repository, which the site turns into project pages.
 // Run it with a token: GITHUB_TOKEN=$(gh auth token) node tools/sync-readmes.mjs
-// The workflow runs it once a day. If GitHub does not answer for a repository, its earlier README is kept.
+// The workflow runs it once a day, on the first run of the day. If GitHub does not answer for a repository, its earlier README is kept.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url), file = new URL('data/readmes.json', root);

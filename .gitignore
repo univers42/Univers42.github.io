@@ -1,6 +1,7 @@
 .docusaurus/
 .generated/
 build/
+.lists-day
 node_modules/
 stories/authors.yml
 .DS_Store
