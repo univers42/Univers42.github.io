@@ -4,9 +4,9 @@ description: "ASAP looks like a big online workspace. Open its folder and you fi
 project: asap
 label: ASAP
 date: 2026-12-30
-cover: asap-page.webp
-alt: "A page called Garden plan in ASAP, with a list of pages on the left, a note about a frozen tap, a to-do list and a table of beds."
-clip: asap-two-ways.mp4
+cover: asap-film-cover.webp
+alt: "Two cartoon gloves hold up a window of ASAP. It shows a page called Garden plan, with a drawn garden at sunset as its cover and a list of pages on the left."
+clip: asap-loop.mp4
 tone: lime
 link: https://github.com/Univers42/asap/releases
 linkText: Get the app
@@ -18,6 +18,20 @@ Think of the place where you keep your notes. Now imagine that the company behin
 With most online workspaces the answer is an export: a zip file, half your links broken, and no program that opens it the way it was.
 
 ASAP Local starts from the other end. Every page is a text file, in a folder that you choose. The app is a good way to look at that folder. It is not the only way.
+
+```video
+asap-film.mp4 | A film of 45 seconds, without sound. Notes about one plan are lost in email, chat and photos, until two cartoon hands clap them together and drop them in a folder. The folder opens into ASAP. Boxes are ticked, a note is added with the slash menu, a search finds a recipe, and a card is dragged to done. The same jobs appear in a calendar and in a table. A garden is drawn on a whiteboard, and 26 pages turn into a circle of links. Then a text file and its page stand side by side: a change in the file shows on the page, and a tick on the page shows in the file. The page tries on six colour themes, and the last card says: ASAP, your workspace is a folder, get the app.
+0:00 | Where is the plan?
+0:04 | Write it down
+0:11 | Find any page
+0:14 | One list, three views
+0:20 | Draw it out
+0:25 | Every link on a map
+0:29 | The page is a text file
+0:37 | Six sets of colours
+```
+
+What you see inside the windows is the real app, version 0.6.117, on a Mac. The garden and its people are invented. The hands, the captions, the moving camera and the card that follows the hand are ours. So is the panel with the text file, which shows the text of the file from that moment. We cut the waiting.
 
 ```situation
 You have | The plan of a shared garden, a watering list, and 13 more pages that point at each other.
@@ -37,7 +51,7 @@ asap-two-ways.mp4 | ASAP and a terminal next to each other. A line added in the 
 0:15 | The terminal adds soup
 ```
 
-The garden is our example, written for this story. The app is the real one, version 0.6.117, running on Linux.
+The garden is our example, written for this story. This clip and the pictures below show the same version of the app, 0.6.117, this time on Linux.
 
 > The app is a good way to look at that folder. It is not the only way.
 
@@ -101,7 +115,7 @@ Its README asks for Docker, 8 GB of memory and 30 GB of disk, and one long `make
 
 ## What to know before you move in
 
-- **Boards are not files yet.** We made a board, gave it a card and looked in the folder. The board has a file, but its cards stayed in the app's private storage. The project's own design says each row should become a file. Until it does, keep important things in pages.
+- **Boards are not files yet.** We made a board, gave it a card and looked in the folder. The board has a file, but its cards stayed in the app's private storage. The project's own design says each row should become a file. Until it does, keep important things in pages. Drawings do better: each whiteboard is a file, in a hidden folder called `.whiteboards`.
 - **The header grows.** After you edit a page in the app, the header also lists an identifier for every block. When a page holds something that Markdown cannot say, such as a colour, the header keeps a full copy in the app's own format too, with a check that tells it when somebody changed the text outside. It is harmless, and it is not pretty in a diff.
 - **Links by hand are hard.** A link holds an identifier like `b6d6775f` and more. The app writes it for you. In another editor you have to copy it.
 - **The builds are not signed.** Your system may warn you. The release page explains how to check where a file comes from.
