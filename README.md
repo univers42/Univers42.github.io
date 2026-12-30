@@ -30,7 +30,7 @@ npm run build      # the whole site, in build/. Stops at a broken link or a mist
 | `guides/` | The guides, and their order in `sidebar.mjs` |
 | `front/index.html` | The front page. The build puts the latest stories between its two markers |
 | `static/assets/` | Pictures and styles, copied as they are |
-| `static/assets/projects.json`, `people.json` | The projects and the crew (usernames only), read from GitHub |
+| `static/assets/projects.json`, `people.json` | The projects, the people (usernames only) and the number of small tasks, read from GitHub |
 | `data/magazine.yml` | The issues of the magazine, week by week, and the events. See [Run the magazine](guides/magazine.md) |
 | `data/releases.json` | The published versions, read from GitHub, for the logbook |
 | `people/*.md` | What people say about themselves, one file per username. See [Your own page](guides/your-page.md) |
@@ -58,6 +58,10 @@ The wheel on the front page turns to thirteen kinds of projects. `data/skills.js
 ## Change or remove a person
 
 Nobody has to add a newcomer. Whoever opens an issue or gets a pull request merged appears on the front page right away, because the page asks GitHub, and gets a page of their own within about an hour. GitHub sometimes starts an hourly run late.
+
+The group picture on the front page arranges itself. Whoever started on a project most recently stands in front, and more people make longer rows, never a longer page. Those who no longer fit are on the page `/people/`, which has the search and the filters. A visitor can type a GitHub username to try the empty place: the photo comes from GitHub, the name is remembered in that browser only, and nothing is sent to us.
+
+The number under "Take a small task" counts the open issues with the label `good first issue` that nobody has taken. Give that label to more issues to offer more tasks.
 
 Edit `tools/people-settings.json`. Add a username to `hide` to take that person off the page. The change shows after the next run.
 

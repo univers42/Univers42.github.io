@@ -7,6 +7,8 @@ Everybody who worked on a project has a page under [People](/people/). It lists 
 
 One thing is missing, and only you can write it: who you are.
 
+Not in the picture yet? On the <a href="pathname:///#crew" target="_self">front page</a>, type your GitHub username to see yourself in it, then pick one of the three ways to stay: report a problem or an idea, take a small task, or write about your project.
+
 ## Write it
 
 1. Open your page and press **Write your page**. GitHub opens a new file with your username as its name.
@@ -32,4 +34,4 @@ As long as you have not written anything, your page asks search engines not to l
 
 ## You would rather not have a page
 
-Ask in a [discussion](https://github.com/orgs/Univers42/discussions/3), or add your username to `hide` in `tools/people-settings.json`. You disappear from the crew and from the people within about an hour.
+Ask in a [discussion](https://github.com/orgs/Univers42/discussions/3), or add your username to `hide` in `tools/people-settings.json`. You disappear from the group picture and from the people within about an hour.
