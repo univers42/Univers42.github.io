@@ -1,0 +1,53 @@
+{
+ "title": "Offline, not exposed",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "curl -s site.test",
+   "note": "site.test is our pretend website. It tells every visitor which address it sees.",
+   "out": "Hello. You are calling from 203.0.113.7",
+   "code": 0,
+   "ms": 128
+  },
+  {
+   "cmd": "cloak on",
+   "note": "We load the project's rules for global mode. No Tor is running: that is the point.",
+   "out": "global mode on",
+   "code": 0,
+   "ms": 37
+  },
+  {
+   "cmd": "curl -sS site.test",
+   "out": "curl: (7) Failed to connect to site.test port 80 after 2 ms: Could not connect to server",
+   "code": 7,
+   "ms": 23
+  },
+  {
+   "cmd": "sudo curl -sS site.test; python3 /usr/local/bin/say-udp.py",
+   "note": "The administrator is not special. And a call or a game, which uses UDP, fails too.",
+   "out": "curl: (7) Failed to connect to site.test port 80 after 0 ms: Could not connect to server\n[Errno 1] Operation not permitted",
+   "code": 0,
+   "ms": 51
+  },
+  {
+   "cmd": "relay start; curl -s site.test",
+   "note": "Now a relay of ours stands where Tor would stand.",
+   "out": "relay started\nHello. You are calling from 203.0.113.99",
+   "code": 0,
+   "ms": 724
+  },
+  {
+   "cmd": "relay stop; curl -sS site.test",
+   "note": "And it breaks, in the middle of the day.",
+   "out": "relay stopped\ncurl: (7) Failed to connect to site.test port 80 after 0 ms: Could not connect to server",
+   "code": 7,
+   "ms": 315
+  },
+  {
+   "cmd": "cloak off; curl -s site.test",
+   "out": "global mode off\nHello. You are calling from 203.0.113.7",
+   "code": 0,
+   "ms": 19
+  }
+ ]
+}

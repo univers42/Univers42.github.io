@@ -1,14 +1,16 @@
 ---
-title: One room, one board
-summary: On 10 December 2026 we took GitHub to a computer room at URJC. The slides had 21 pages. The board had the whole room on it.
+title: "One room, one board"
+description: "On 10 December 2026 we took GitHub to a computer room at URJC. The slides had 21 pages. The board had the whole room on it."
 project: hydrawn
 label: Live
 date: 2026-12-10
 cover: room.webp
-alt: A full computer room seen from the back. A guest speaks on two big screens, and four people from the team stand at the front.
+alt: "A full computer room seen from the back. A guest speaks on two big screens, and four other people are at the front."
 tone: coral
 link: https://univers42.github.io/community/
 linkText: Open the slides, in Spanish
+authors: univers42
+tags: [learning]
 ---
 Two people change the same line. One writes 30, the other writes 90. Who is right?
 

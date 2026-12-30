@@ -1,0 +1,27 @@
+{
+ "title": "What a scan sounds like",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "./watch 6 > heard & sleep 1; echo listening",
+   "note": "A second window listens on the wire (tcpdump, addresses replaced by \"we\" and \"house\").",
+   "out": "listening",
+   "code": 0,
+   "ms": 1049
+  },
+  {
+   "cmd": "./ft_nmap --ip home.lab --ports 80,8080 --scan SYN --scan ACK --scan FIN | tail -7 | cut -c1-90",
+   "note": "Three questions, two doors: 80 has a web server behind it, 8080 has nothing.",
+   "out": "IP address: 192.168.192.3 (home.lab)\nOpen ports:\nPort   Service Name      Results                                       Conclusion\n80     http              SYN(Open) FIN(Open|Filtered) ACK(Unfiltered)  Open\nClosed/Filtered/Unfiltered ports:\nPort   Service Name      Results                                       Conclusion\n8080   http-alt          SYN(Closed) FIN(Closed) ACK(Unfiltered)       Closed",
+   "code": 0,
+   "ms": 1717
+  },
+  {
+   "cmd": "sleep 4; cat heard",
+   "note": "What really went over the wire. Each question was asked twice.",
+   "out": "we:44000 > house:80: Flags [S]\nhouse:80 > we:44000: Flags [S.]\nwe:44000 > house:80: Flags [R]\nwe:44000 > house:80: Flags [S]\nhouse:80 > we:44000: Flags [S.]\nwe:44000 > house:80: Flags [R]\nwe:44000 > house:8080: Flags [S]\nhouse:8080 > we:44000: Flags [R.]\nwe:44000 > house:8080: Flags [S]\nhouse:8080 > we:44000: Flags [R.]\nwe:44003 > house:80: Flags [F]\nwe:44003 > house:80: Flags [F]\nwe:44003 > house:8080: Flags [F]\nhouse:8080 > we:44003: Flags [R.]\nwe:44003 > house:8080: Flags [F]\nhouse:8080 > we:44003: Flags [R.]\nwe:44002 > house:80: Flags [.]\nhouse:80 > we:44002: Flags [R]\nwe:44002 > house:80: Flags [.]\nhouse:80 > we:44002: Flags [R]\nwe:44002 > house:8080: Flags [.]\nhouse:8080 > we:44002: Flags [R]\nwe:44002 > house:8080: Flags [.]\nhouse:8080 > we:44002: Flags [R]",
+   "code": 0,
+   "ms": 4003
+  }
+ ]
+}

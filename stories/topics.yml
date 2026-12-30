@@ -1,0 +1,49 @@
+# The topics a story can have: the categories of the projects. A story names them as tags: [graphics]
+systems:
+  label: Systems
+  permalink: /systems
+  description: Shells, compilers, allocators and the C underneath it all.
+graphics:
+  label: Graphics
+  permalink: /graphics
+  description: Renderers, drawing engines and ray tracers.
+gaming:
+  label: Gaming
+  permalink: /gaming
+  description: Things you can play, alone or against each other.
+tools:
+  label: Automation & scripts
+  permalink: /tools
+  description: Scripts, testers and command-line helpers that do the boring part.
+apps:
+  label: Digital solutions
+  permalink: /apps
+  description: Products you can open, install or host yourself.
+web:
+  label: UI/UX & web design
+  permalink: /web
+  description: Design systems, interface kits, sites and what is behind them.
+ai:
+  label: AI & data
+  permalink: /ai
+  description: Agents, harnesses and machine learning written from scratch.
+security:
+  label: Security
+  permalink: /security
+  description: Vaults, audits, ciphers and the classic exploitation subjects.
+networks:
+  label: Networks
+  permalink: /networks
+  description: Protocols, scanners and real-time plumbing.
+infra:
+  label: Infrastructure
+  permalink: /infra
+  description: Virtual machines, containers, clouds and a backend of our own.
+algo:
+  label: Algorithms & maths
+  permalink: /algo
+  description: Sorters, solvers, automata and the maths that drives them.
+learning:
+  label: School & community
+  permalink: /learning
+  description: Piscines, exam practice, talks and the places where we meet.

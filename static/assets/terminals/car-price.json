@@ -1,0 +1,47 @@
+{
+ "title": "24 cars, one line",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "python3 predict.py 50000",
+   "note": "Before training, the program knows nothing",
+   "out": "Estimated price for 50000 km: 0.00",
+   "code": 0,
+   "ms": 2451
+  },
+  {
+   "cmd": "python3 train.py",
+   "note": "Learn from 24 cars",
+   "out": "Trained on 24 points in 428 iterations.\n  theta0 = 8499.542790\n  theta1 = -0.02144842\n  R^2 = 0.7330   RMSE = 667.57\nSaved thetas to theta.csv",
+   "code": 0,
+   "ms": 148
+  },
+  {
+   "cmd": "python3 predict.py 50000",
+   "note": "Now ask again",
+   "out": "Estimated price for 50000 km: 7427.12",
+   "code": 0,
+   "ms": 133
+  },
+  {
+   "cmd": "python3 precision.py",
+   "note": "How good is the line?",
+   "out": "Data points     : 24\ntheta0 / theta1 : 8499.542790 / -0.02144842\nR^2 (precision) : 0.7330  (73.3% of variance explained)\nMSE             : 445645.25\nRMSE            : 667.57\nMAE             : 557.83",
+   "code": 0,
+   "ms": 83
+  },
+  {
+   "cmd": "python3 plot.py",
+   "out": "price 8,290\n  |           o                                                    \n  |o.       o   o                                                  \n  |  ....                                                          \n  |      .... oo                                                   \n  |          ...                                                   \n  |       o     o.o.   o o                                         \n  |               o ....                                           \n  |            o    o   ...                                        \n  |                  oo    ....       o                            \n  |                            ....          o                     \n  |                                ...                             \n  |                           o       ....     o                   \n  |                                       ....                     \n  |                                           ....                 \n  |                                     o         o..              \n  |                                                  ....          \n  |                                  o                   ....      \n  |                                                          .    o\n  +----------------------------------------------------------------\n   22,899                                                  240,000 km\n\nWrote regression.svg (open in a browser for the full graph).",
+   "code": 0,
+   "ms": 184
+  },
+  {
+   "cmd": "python3 train.py --learning-rate 2",
+   "note": "Corrections that are too large",
+   "out": "train: diverged — try a smaller --learning-rate",
+   "code": 1,
+   "ms": 109
+  }
+ ]
+}

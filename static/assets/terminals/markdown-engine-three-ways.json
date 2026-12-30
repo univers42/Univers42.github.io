@@ -1,0 +1,38 @@
+{
+ "title": "One tree, three ways to show it",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "cat note.md",
+   "note": "The text somebody typed.",
+   "out": "# Flat bread for *four*\n\nYou need **one bowl** and 20 minutes.\n\n> [!TIP]\n> Let it rest. The dough does the work.\n\n| Side   | Time |\n| ------ | ---: |\n| First  | 90 s |\n| Second | 60 s |\n\n- [x] Mix\n- [ ] Bake",
+   "code": 0,
+   "ms": 303
+  },
+  {
+   "cmd": "npx esbuild try.ts --bundle --platform=node --log-level=error --outfile=try.js",
+   "note": "A short program reads it and asks for the tree, for HTML or for the terminal.",
+   "out": "",
+   "code": 0,
+   "ms": 4457
+  },
+  {
+   "cmd": "node try.js tree",
+   "out": "heading\nparagraph\ncallout\ntable\ntask_list",
+   "code": 0,
+   "ms": 108
+  },
+  {
+   "cmd": "node try.js html | fold -s -w 84",
+   "out": "<h1 id=\"flat-bread-for-four\" data-block-state=\"reading\">Flat bread for <em \nstyle=\"font-style:italic\">four</em></h1>\n<p data-block-state=\"reading\">You need <strong>one bowl</strong> and 20 minutes.</p>\n<div class=\"md-callout md-callout-tip\" data-block-state=\"reading\">\n<p data-block-state=\"reading\">Let it rest. The dough does the  ...",
+   "code": 0,
+   "ms": 110
+  },
+  {
+   "cmd": "node try.js terminal",
+   "out": "\u001b[1m\u001b[38;5;75m# Flat bread for \u001b[3mfour\u001b[0m\u001b[0m\n\u001b[38;5;75m═════════════════════\u001b[0m\n\nYou need \u001b[1mone bowl\u001b[0m and 20 minutes.\n\n\u001b[38;5;40m\u001b[1m✔ TIP\u001b[0m\n\u001b[38;5;40m│\u001b[0m Let it rest. The dough does the work.\n\n\n\u001b[38;5;240m┌────────┬──────┐\u001b[0m\n\u001b[38;5;240m│\u001b[0m \u001b[1mSide  \u001b[0m \u001b[38;5;240m│\u001b[0m \u001b[1mTime\u001b[0m \u001b[38;5;240m│\u001b[0m\n\u001b[38;5;240m├────────┼──────┤\u001b[0m\n\u001b[38;5;240m│\u001b[0m First  \u001b[38;5;240m│\u001b[0m 90 s \u001b[38;5;240m│\u001b[0m\n\u001b[38;5;240m│\u001b[0m Second \u001b[38;5;240m│\u001b[0m 60 s \u001b[38;5;240m│\u001b[0m\n\u001b[38;5;240m└────────┴──────┘\u001b[0m\n\n\u001b[38;5;40m[✓]\u001b[0m \u001b[9m\u001b[2mMix\u001b[0m\n\u001b[38;5;245m[ ]\u001b[0m Bake\u001b[0m",
+   "code": 0,
+   "ms": 204
+  }
+ ]
+}

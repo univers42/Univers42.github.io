@@ -1,0 +1,38 @@
+{
+ "title": "Moving house",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "pkill binocle-one; sleep 1; cp -r data moved; du -sh moved",
+   "note": "Stop it, copy the folder, and start again from the copy",
+   "out": "160K\tmoved",
+   "code": 0,
+   "ms": 1049
+  },
+  {
+   "cmd": "cat up.sh",
+   "out": "#!/bin/bash\n# start the backend in the folder $1 and wait until it answers\nexport DATA_PLANE_ROUTER_PORT=8090 NANO_DATA_DIR=$1; t=$(date +%s%N)\n./binocle-one >> /tmp/binocle.log 2>&1 &\nuntil curl -sf localhost:8090/v1/health > /dev/null; do :; done\necho \"answers after $(( ($(date +%s%N) - t) / 1000000 )) ms\"",
+   "code": 0,
+   "ms": 1
+  },
+  {
+   "cmd": "./up.sh moved",
+   "out": "answers after 6 ms",
+   "code": 0,
+   "ms": 9
+  },
+  {
+   "cmd": ". ./ask.sh; NORA=\"Authorization: Bearer $(ask /one/v1/auth/login nora.json | jq -r .token)\"",
+   "note": "Nora signs in and asks for her plants",
+   "out": "",
+   "code": 0,
+   "ms": 45
+  },
+  {
+   "cmd": "ask /data/v1/query list.json \"$NORA\" | jq -c .rows",
+   "out": "[{\"id\":\"p1\",\"name\":\"Broad beans\",\"owner_id\":\"user:fa4c1cddedea4251897bcff2faa96d74\"}]",
+   "code": 0,
+   "ms": 8
+  }
+ ]
+}

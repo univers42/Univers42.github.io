@@ -1,0 +1,13 @@
+{
+  "_": "hideReadme: projects whose README should not be shown here. categories: projects that belong somewhere else than their GitHub topic says.",
+  "hideReadme": [],
+  "categories": {
+    "red-tetris": "gaming",
+    "swingy": "gaming",
+    "playground": "gaming",
+    "born2root": "tools",
+    "harness42": "tools",
+    "jobRadar42": "tools",
+    "inception-of-things": "tools"
+  }
+}

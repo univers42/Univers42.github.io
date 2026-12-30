@@ -1,0 +1,44 @@
+{
+ "title": "Two mistakes, caught",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "sed -n '6,11p' leak.c",
+   "note": "Line 7 is lost: the next line writes over the only pointer to it.",
+   "out": "\tchar\t*kept = ft_malloc(24);\n\tchar\t*lost = ft_malloc(900);\n\n\tlost = ft_malloc(48);\n\tft_free(kept);\n\tft_free(lost);",
+   "code": 0,
+   "ms": 329
+  },
+  {
+   "cmd": "sh build.sh leak ft_malloc_dbg",
+   "out": "",
+   "code": 0,
+   "ms": 1420
+  },
+  {
+   "cmd": "./leak 2>/dev/null | head -2",
+   "out": "=== ft_malloc leak map ===\n  #1  900B  leak.c:7  (small)",
+   "code": 0,
+   "ms": 87
+  },
+  {
+   "cmd": "sed -n '6,10p' overflow.c",
+   "note": "This one writes six letters in five bytes.",
+   "out": "\tchar\t*word = ft_malloc(5);\n\n\tfor (int i = 0; i < 6; i++)\n\t\tword[i] = 'a';\n\tft_free(word);",
+   "code": 0,
+   "ms": 13
+  },
+  {
+   "cmd": "sh build.sh overflow ft_malloc_dbg",
+   "out": "",
+   "code": 0,
+   "ms": 797
+  },
+  {
+   "cmd": "sh -c ./overflow",
+   "out": "\nmalloc: overflow.c:10: assertion botched\nmalloc: failed assertion: free: start and end sizes differ\nAborted",
+   "code": 134,
+   "ms": 57
+  }
+ ]
+}

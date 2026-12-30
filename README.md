@@ -1,48 +1,56 @@
 # Univers42: the website
 
-The site behind https://univers42.github.io/. The front page is one file, `index.html`, with its styles and scripts inside. The stories are Markdown files that one small script turns into pages. Nothing to install.
+The site behind https://univers42.github.io/. It has two halves:
+
+- **The front page**, a film, the issue of the week and a wall of projects: one file written by hand, `front/index.html`.
+- **The editorial**, made with [Docusaurus](https://docusaurus.io): a weekly magazine, guides, one page per project and one per person. Stories and READMEs are drawn by our own [markdown-engine](https://github.com/Univers42/markdown-engine).
+
+## Write something
+
+You do not need to install anything. Open [Write a story](https://univers42.github.io/write/), see the page while you type, and send it to GitHub. The [guides](https://univers42.github.io/guides/) explain the rest; they are the files in `guides/`.
 
 ## See it on your computer
 
-```bash
-python3 -m http.server 8742
-```
+You need Node.js 22 or newer.
 
-Then open http://localhost:8742/.
+```bash
+npm ci
+npm start          # http://localhost:3000, changes while you write
+npm run story -- polish my-title   # starts a new story about a project
+npm test           # the Markdown engine stays safe, the lists agree
+npm run build      # the whole site, in build/. Stops at a broken link or a mistake in a story
+```
 
 ## What is where
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole page: the film, the wall of projects and the crew |
-| `stories/*.md` | The stories. Write here |
-| `stories/<name>/index.html` | The pages made from them. Never edit these |
-| `tools/build-stories.mjs` | Turns the stories into pages and puts them on the front page |
-| `assets/stories/` | Pictures of the stories, the apps and the talk |
-| `assets/projects.json` | The projects on the wall, read from GitHub |
-| `assets/people.json` | The people in the crew, read from GitHub (usernames only) |
-| `assets/live/` | Portraits, other photos and the silent clip of the talk of 10 December 2026 |
-| `tools/sync-wall.mjs` | Writes `assets/projects.json` again |
-| `tools/sync-people.mjs` | Writes `assets/people.json` again |
-| `tools/people-settings.json` | Corrections to the crew that GitHub cannot know |
-| `.github/workflows/pages.yml` | Publishes the site on every push to `main`, and once a day |
+| `stories/*.md` | Stories, drawn by markdown-engine. `.mdx` files are drawn by Docusaurus and can hold React components |
+| `stories/topics.yml` | The categories a story can have: the same as on the wall |
+| `guides/` | The guides, and their order in `sidebar.mjs` |
+| `front/index.html` | The front page. The build puts the latest stories between its two markers |
+| `static/assets/` | Pictures and styles, copied as they are |
+| `static/assets/projects.json`, `people.json` | The projects and the crew (usernames only), read from GitHub |
+| `data/magazine.yml` | The issues of the magazine, week by week, and the events. See [Run the magazine](guides/magazine.md) |
+| `data/releases.json` | The published versions, read from GitHub, for the logbook |
+| `people/*.md` | What people say about themselves, one file per username. See [Your own page](guides/your-page.md) |
+| `data/readmes.json` | The READMEs, read from GitHub |
+| `data/pages-settings.json` | Projects whose README must stay off the site, and projects whose category we choose by hand |
+| `static/assets/logos/` | One drawing per project, named after its repository: `polish.svg`. Without one, a project shows two letters |
+| `static/assets/clips/`, `terminals/`, `demos/` | What moves in the stories. See the guide [Things that move](guides/media.md) |
+| `src/editorial/` | How stories, cards and project pages look |
+| `src/theme/` | The Docusaurus pages we replaced |
+| `plugins/` | The project pages, and the stories of the front page |
+| `tools/sync-*.mjs` | Read GitHub again: `npm run sync` |
+| `tools/make-clip.mjs`, `record-terminal.mjs` | Make a clip (`npm run clip`) and record a terminal (`npm run terminal`) |
+| `tools/make-picture.mjs` | Makes the three files of a story picture: `npm run picture -- photo.jpg my-picture` |
+| `.github/workflows/pages.yml` | Checks every pull request. Publishes on every push to `main`, and once a day |
 
-## Write a story
+The front page shows the issue of the week, from `data/magazine.yml`.
 
-1. Copy one of the files in `stories/` and give it a short name, for example `stories/ft-malloc.md`. The name becomes the address.
-2. Fill in the block at the top: `title`, `summary`, `label`, `date`, `cover`, `alt` and `tone` (`lime`, `violet`, `lilac`, `coral` or `ink`). `project` links it to the wall, `link` and `linkText` make the button at the end.
-3. Write in Markdown: `##` for a heading, `>` for a large quote, `![what it shows](picture.webp "caption")` for a picture, and a ```` ```numbers ```` block for figures (`176 | projects`).
-4. Run `node tools/build-stories.mjs`, or just push: GitHub does it too.
+## Change a project
 
-The front page shows the four stories named at the top of `tools/build-stories.mjs`. The page `stories/` shows them all.
-
-**Pictures** go in `assets/stories/`, as large as you have them (2880 pixels wide is ideal). `name.webp` is the version in two inks, `name-real.webp` the real colours that appear under the pointer, and `name-s.webp` a small one for phones (1100 pixels). Only the first is required.
-
-Say only what the project's README or a real run can prove.
-
-## Change a project on the wall
-
-Edit the description and topics of its repository on GitHub. The wall picks them up at the next daily run. The four apps use the sentence of their card on the front page.
+Edit the description and topics of its repository on GitHub. The wall and the page of the project pick them up at the next daily run, and so does its README. The four apps use the sentence of their card on the front page.
 
 ## Change or remove a person
 
@@ -50,9 +58,9 @@ Edit `tools/people-settings.json`. Add a username to `hide` to take that person 
 
 ## Change the photos of an event
 
-They are in the `live` section of `index.html`, and the files are in `assets/live/`.
+They are in the `live` section of `front/index.html`, and the files are in `static/assets/live/`.
 
-- On the page: three portraits (`print-1` to `print-3`, transparent background) printed in dots, and three photos in two inks (`room`, `slide` and `board`, in `assets/stories/`). Large photos are never printed in dots: they must stay sharp.
+- On the page: three portraits (`print-1` to `print-3`, transparent background) printed in dots, and three photos in two inks (`room`, `slide` and `board`, in `static/assets/stories/`). Large photos are never printed in dots: they must stay sharp.
 - In the album: the same three photos in their own colours, then the items of the `#album` list, the clip included.
 - Names on screens and badges are blurred. We credit people by username only.
 
@@ -69,9 +77,7 @@ The page is built to meet WCAG 2.2, level AA. When you add something, check that
 ## Refresh the lists by hand
 
 ```bash
-export GITHUB_TOKEN=$(gh auth token)
-node tools/sync-wall.mjs
-node tools/sync-people.mjs
+GITHUB_TOKEN=$(gh auth token) npm run sync
 ```
 
 The earlier Astro site is in this repository's history, at commit `d7848a6`.

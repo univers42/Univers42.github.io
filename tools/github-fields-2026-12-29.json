@@ -1,0 +1,2768 @@
+{
+ "org": "Univers42",
+ "applied": "2026-12-29T19:21:11.912Z",
+ "note": "Fields filled by tools: only empty descriptions and websites were set, topics were only added. \"before\" is what each repository had.",
+ "changes": [
+  {
+   "name": "francinette-installer",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "A one-script installer for the Francinette tester.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "libft",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "Our own C library, grown from the first 42 project.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "GetNextLine",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "A C function that reads a file one line at a time.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "DSA",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo"
+   ],
+   "description": "Data structures and algorithms exercises in C: backtracking, sliding window, two pointers.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "Testor",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "A small C test framework, with tests for libft functions.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "Pool42",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": "Exercises from the 42 C piscine.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "gnlTester",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "A tester for get_next_line, with a range of test cases.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_printf_tester",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "A tester for ft_printf.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "TDD",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "An interactive command-line tool for running project assessments at 42.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "tb_workflow",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "An interactive command-line tool for running project assessments at 42.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ps_tester",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "A shell tester for push_swap.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ia_AVAX",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai"
+   ],
+   "description": "An experiment with an AI agent API on the Avalanche test network.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_printf_42",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "printf written twice in C, to compare two architectures.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "Examen42",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning"
+   ],
+   "description": "Practice for the 42 exams, from rank 02 to rank 06.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "minitalk",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "A client and a server that talk with nothing but UNIX signals.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "philosopher",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "The dining philosophers, with threads and mutexes.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "test",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning"
+   ],
+   "description": "Experiments with C, Docker and make.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "FrameWork_test",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "Our testers gathered in one repository, as submodules.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "libft_tester",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "A tester for libft: ctype, strings, memory, lists and more.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "push-swap",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "Sorting a stack in the fewest moves: the classic 42 algorithm project.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pomodoro_system",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "A Linux Pomodoro timer that enforces your breaks: at break time it locks the screen.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "cipher-vault",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo"
+   ],
+   "description": "Huffman coding in C.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "minitalk_tester",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "A shell tester for minitalk.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "log_debug",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "A logging helper in C with printf-style formatting.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "visualizer_ps",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "A visualiser that replays push_swap moves.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "design-patterns",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning"
+   ],
+   "description": "Notes and examples of design patterns (planned).",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "catch_error",
+   "before": {
+    "description": "This is a lightweight framework idea to catch errors efficiently without being forced to call multiple overhead if that load too much the CPU. it has been thought about speedness. This design has been chosen for modularity to be integrated into project and handle multiple errors. ",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "fdf",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-graphics"
+   ],
+   "description": "A wireframe renderer turned tiny 3D engine: software rasterizer, first-person camera, 17 morphable shapes and a black hole.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pool_cpp",
+   "before": {
+    "description": "all my answers of cpp modules here from 42 school",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "libcpp",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "A modular C++17 utility library, from the 42 libftpp subject and beyond.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "Canagrou",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "A PHP MVC web app with a mobile client in Dart, MariaDB and Docker.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "Inception",
+   "before": {
+    "description": "This project involves setting up a small infrastructure encompassing og different services under specific rules. The whole project has to be done in a virtual machine that's why I will be using a whole script to install and preconfigure this machine",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-infra",
+    "42-subject"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_malloc",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "A memory allocator in C: malloc, free and realloc with zone-based management.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ray-tracing",
+   "before": {
+    "description": "miniRT is though as the mvp version of the engine algorithm RAY-TRACING developed in the early 70's. As the computational is expensive, it cannot adapt a real-time use case. but still can produce a higher degree of realism. This project has for purpose to create an engine render that is functional and humble in C",
+    "homepage": "",
+    "topics": [
+     "algorithms-and-data-structures",
+     "motor",
+     "ray-tracing",
+     "ray-tracing-in-one-weekend",
+     "rt",
+     "vector-graphics"
+    ]
+   },
+   "add": [
+    "u42-graphics",
+    "42-subject"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_irc",
+   "before": {
+    "description": "IRC from (internet relay chat) is text-based protocol communication in the internet. It offers real-time messaging that can be either public or pivate. Users can excange message and direct messages and join group channels",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-networks",
+    "42-subject"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "scripts",
+   "before": {
+    "description": "library of really useful script to use into any projects",
+    "homepage": "",
+    "topics": [
+     "config",
+     "libraries",
+     "script",
+     "transcendence",
+     "virtual-machine"
+    ]
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "portfolio",
+   "before": {
+    "description": "",
+    "homepage": "https://portfolio-univers42.vercel.app",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A project portfolio with a small multi-persona AI workspace, built with React and Vite.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "transcendence",
+   "before": {
+    "description": "",
+    "homepage": "https://univers42.github.io/transcendence/",
+    "topics": [
+     "42"
+    ]
+   },
+   "add": [
+    "u42-apps",
+    "42-subject"
+   ],
+   "description": "ft_transcendence, the capstone of the 42 Common Core: one full-stack web app built by a team of five.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "network_practice",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-networks",
+    "42-subject"
+   ],
+   "description": "Ten solved NetPractice levels: small networks, configured and verified.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "en-decoder_png",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-graphics"
+   ],
+   "description": "A PNG encoder and decoder written in C.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "libpy",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-graphics"
+   ],
+   "description": "A PNG codec in C: it decodes PNG files and encodes new ones.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "inception-of-things",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-infra"
+   ],
+   "description": "Automation of Active Directory group policies and a SIEM, in PowerShell.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "red-tetris",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-graphics",
+    "42-subject"
+   ],
+   "description": "Multiplayer Tetris in the browser, in full-stack JavaScript.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "music-room",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-apps",
+    "42-subject"
+   ],
+   "description": "Music Room: a mobile app for music and collaboration, built as a modular monolith.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "grobase",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "data-center",
+     "data-engineering",
+     "orchestrator-engine",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-infra"
+   ],
+   "description": "A self-hostable Backend-as-a-Service: one backend, any frontend, no per-project server code.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "QA",
+   "before": {
+    "description": "QA and pentesting",
+    "homepage": "",
+    "topics": [
+     "42",
+     "automation",
+     "qa",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_lex",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "A POSIX-compliant lex in Rust.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "libasm",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "Standard C library functions rewritten in 64-bit NASM assembly.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "nm",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "The nm command, which lists the symbols of a binary, rebuilt in C.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_ls",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "The ls command, rebuilt in C.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_yacc",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "A yacc parser generator in Rust.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "b_compiler",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems"
+   ],
+   "description": "A compiler written in C, with lex and yacc.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_linux",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "A Linux distribution built from source, with the whole build scripted.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "prismatica",
+   "before": {
+    "description": "",
+    "homepage": "https://prismatica-eta.vercel.app",
+    "topics": [
+     "42",
+     "frontend",
+     "transcendence",
+     "webpage"
+    ]
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "The front end of Prismatica: landing page, sign-in portal and workspace UI, built with Astro.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "cc1",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems"
+   ],
+   "description": "A C compiler written in Rust.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "libcss",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "css",
+     "library",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "The Prismatica design system: an SCSS library and React components, organised by atomic design.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "born2root",
+   "before": {
+    "description": "program to orchestrate your virtual machine as hypervisor qemu or virtualbox of type I",
+    "homepage": "",
+    "topics": [
+     "architecture-srv",
+     "data-center",
+     "data-centric-ai",
+     "infrastructure",
+     "network",
+     "orchestration",
+     "qemu",
+     "transcendence",
+     "virtual-box",
+     "vm"
+    ]
+   },
+   "add": [
+    "u42-infra"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": ".github",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning"
+   ],
+   "description": "The organisation profile: who we are and what we work on.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "web_shell",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A web-based terminal emulator built with React, xterm.js and node-pty.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "netflix",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A Netflix-inspired web app in TypeScript, built with Vite.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "notion-database-sys",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "notion-database",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "A full-stack Notion clone: ten database views, a block-based editor, a Rust/WASM formula engine and real-time collaboration.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "formula-engine",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "notion-database",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "A fast formula evaluator in Rust, compiled to WebAssembly. It powers formulas and rollups in our databases.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "monkey-bot",
+   "before": {
+    "description": "Automation bot to test the security of our projects",
+    "homepage": "",
+    "topics": [
+     "42",
+     "bot",
+     "cybersecurity",
+     "security",
+     "testing",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-security"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "osionos",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "graphs",
+     "notes",
+     "notion-like",
+     "obsidian-like",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "The osionos web app: a notes workspace in the spirit of Notion and Obsidian, built with Vite and React.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "realtime-agnostic",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "real-time",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-networks"
+   ],
+   "description": "A database-agnostic, horizontally scalable realtime event routing engine, written in Rust.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "UI-Collection",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A reusable UI library: media registries, curated assets and React icons.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "savanna-zoo",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "A zoo management website that runs entirely on our own Backend-as-a-Service.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "symfony-back",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-infra"
+   ],
+   "description": "A Dockerised Symfony back end: Apache, PHP-FPM, MySQL and Composer.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "asap",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "agentic-ai",
+     "bots-team",
+     "cloud",
+     "soverei",
+     "sovereign-ai",
+     "startup",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "Osionos: a workspace where your data stays yours. Pages, databases, chat and an AI assistant, running on grobase.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "osionos-mail",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "A standalone mail bridge prototype for osionos.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "osionos-calendar",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "notion-calendar",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "The calendar service of osionos, connected to Google Calendar.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "GestiON",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "GestiON: a management system for small businesses (in Spanish).",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "polish",
+   "before": {
+    "description": "in 42 school, we have both project of shell minishell and 42sh, after having so much trouble building the shell and output a quality solution.  I had to review my skill of programming TDD and devops technique. This is when I understood those techniques that I decided to to hellish, a posix shell",
+    "homepage": "",
+    "topics": [
+     "42",
+     "42paris",
+     "42school",
+     "42sh",
+     "apple-silicon",
+     "ast",
+     "bash",
+     "cross-platform",
+     "interpreter",
+     "linux",
+     "parser",
+     "polish",
+     "powershell",
+     "pragmatic",
+     "shell",
+     "transcendence",
+     "vector"
+    ]
+   },
+   "add": [
+    "u42-systems"
+   ],
+   "description": null,
+   "homepage": "https://univers42.github.io/polish/",
+   "done": true
+  },
+  {
+   "name": "dental-clinic-website",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A mirrored copy of a dental clinic website, kept as a reference.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pool_rust",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning"
+   ],
+   "description": "A Rust piscine in a Docker workspace.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "design_webpage_explorer",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A gallery of websites built with AI, each one an experiment in its own container.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "grobase-website",
+   "before": {
+    "description": "",
+    "homepage": "https://work-dlesieur.vercel.app",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "The marketing site for Grobase, built with Astro.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "harness42",
+   "before": {
+    "description": "configuration of claude code here you have the best practice of skillls, hooks, rules, cripts, and different tools to help the ai consume much less tokens.",
+    "homepage": "",
+    "topics": [
+     "ai",
+     "ai-agents",
+     "claude-code",
+     "claude-skills",
+     "devils-advocate",
+     "hub",
+     "skill"
+    ]
+   },
+   "add": [
+    "u42-ai"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "vault42",
+   "before": {
+    "description": "what is better than doing our own defensive cyberattack project  to learn cybersecurity and use it of cours daily.",
+    "homepage": "",
+    "topics": [
+     "ai",
+     "cybersecurity",
+     "environment-variables",
+     "notes",
+     "rust",
+     "secrets-management",
+     "transcendence",
+     "vault",
+     "vault-server"
+    ]
+   },
+   "add": [
+    "u42-security"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "42ctl",
+   "before": {
+    "description": "42ctl — the umbrella platform CLI for the 42 stack (grobase + vault42): zero-knowledge secrets, auth, query. Signed, multi-channel distribution.",
+    "homepage": "https://univers42.github.io/42ctl/docs",
+    "topics": [
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "design-explorer",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A gallery of website experiments, one per folder.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "interview",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "A script that resets git commits and credentials.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_malcolm",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "ARP spoofing in C, to study man-in-the-middle attacks.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_nmap",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-networks",
+    "42-subject"
+   ],
+   "description": "A multithreaded TCP/UDP port scanner in C, a focused recode of part of nmap.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "dr-quine",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "Quines in assembly, C and Python: programs that print their own source code.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "tinky-winkey",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "A Windows service and a keylogger. A study project.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "woody-woodpecker",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "A packer that encrypts a binary and decrypts it when it runs.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "famine",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "The virus series, part one: a program that signs other binaries. A study project.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pestilence",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "The virus series, part two: hiding from debuggers. A study project.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "war",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "The virus series, part three: a signature that changes with every infection. A study project.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "death",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "The virus series, last part: code that rewrites itself. A study project.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_shield",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "A study trojan: a daemon that opens a remote shell.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "snowcrash",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "A first security challenge on a Linux machine, level by level.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "rainfall",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "Binary exploitation, level by level: the second of the series.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "override",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "Binary exploitation, level by level: the last of the series.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "UnleashTheBox",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "Penetration testing practice on vulnerable machines.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "zappy",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-networks",
+    "42-subject"
+   ],
+   "description": "A networked game played by AI clients on a shared world.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "dslr",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai",
+    "42-subject"
+   ],
+   "description": "Logistic regression from scratch, to sort students into Hogwarts houses.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_linear_regression",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai",
+    "42-subject"
+   ],
+   "description": "Predicts a car's price from its mileage: linear regression by gradient descent, in pure Python.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "multiplayer-perceptron",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai",
+    "42-subject"
+   ],
+   "description": "A neural network written from scratch.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "total_perceptive_vortex",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai",
+    "42-subject"
+   ],
+   "description": "A brain-computer interface: classifying EEG signals with machine learning.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "leafliction",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai",
+    "42-subject"
+   ],
+   "description": "Leaf disease recognition by computer vision.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "gomoku",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai",
+    "42-subject"
+   ],
+   "description": "A Gomoku player that thinks ahead with minimax.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "krpsim",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "An optimiser for chains of processes that compete for resources.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "expert-system",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai",
+    "42-subject"
+   ],
+   "description": "A reasoning engine for propositional logic.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "lem_in",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "An ant colony to move across a graph in the fewest turns.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "n_puzzle",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "An N-puzzle solver that searches with A*.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "rubik",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "A Rubik's cube solver.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "cloud-1",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-infra",
+    "42-subject"
+   ],
+   "description": "A web stack deployed on a remote server, fully automated.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_traceroute",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-networks",
+    "42-subject"
+   ],
+   "description": "The traceroute command, rebuilt in C.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_ping",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-networks",
+    "42-subject"
+   ],
+   "description": "The ping command, rebuilt in C.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "taskmaster",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "A job control daemon in the manner of supervisor.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "avaj-launcher",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-apps",
+    "42-subject"
+   ],
+   "description": "An aircraft and weather simulation in Java, built from a class diagram.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "swingy",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-graphics",
+    "42-subject"
+   ],
+   "description": "A role-playing game in Java, with a text interface and a window interface.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "fix-me",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-networks",
+    "42-subject"
+   ],
+   "description": "A simulated stock exchange in Java, speaking the FIX protocol.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "abstract-data",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "The C++ standard containers, rebuilt.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "h42-n42",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-graphics",
+    "42-subject"
+   ],
+   "description": "A small infection simulation that runs in the browser, written in OCaml.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_turing",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "A Turing machine simulator.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_ality",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "A fighting-game combo trainer built on finite automata, in OCaml.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "Open-Project",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": "A free project: the team proposes it and builds it.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "rushes",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": "Weekend team challenges from the piscines.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "computorv2",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "A command-line calculator with variables, functions, matrices and complex numbers.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "computorv1",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "A solver for polynomial equations up to the second degree.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ready-set-boole",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "Boolean algebra and set theory, in code.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_kalman",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "A Kalman filter that tracks a vehicle from noisy sensors.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "matrix",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo",
+    "42-subject"
+   ],
+   "description": "Vectors, matrices and the linear algebra behind them.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_ssl_rsa",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "OpenSSL rebuilt, part three: RSA keys.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_ssl_des",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "OpenSSL rebuilt, part two: Base64 and the DES ciphers.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_ssl_mda",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "OpenSSL rebuilt, part one: message digests such as MD5 and SHA-256.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "rt",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-graphics",
+    "42-subject"
+   ],
+   "description": "A complete ray tracer.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pool_django",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": "The Django piscine.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pool_symfony",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": "The Symfony piscine.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pool_ror",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": "The Ruby on Rails piscine.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pool_ocaml",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": "The OCaml piscine.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pool_python",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": "The Python piscine.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pool_data_science",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": "The data science piscine.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "pool_c",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning",
+    "42-subject"
+   ],
+   "description": "The C piscine, the month that opens 42.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "Torturette",
+   "before": {
+    "description": "Debug tool to track the dynamic allocation of your program. Use it before submitting your project. it can avoid you some surprise !",
+    "homepage": "",
+    "topics": [
+     "allocator",
+     "arena",
+     "debugging",
+     "debugging-tool",
+     "malloc-lab"
+    ]
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_select",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "An interactive list selector for the terminal, built with termcaps.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_script",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems",
+    "42-subject"
+   ],
+   "description": "The script command, which records a terminal session, rebuilt in C.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "darkly",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-security",
+    "42-subject"
+   ],
+   "description": "A web security audit of the Darkly subject: one folder per breach, and a report dashboard.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "ft_hangout",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-apps",
+    "42-subject"
+   ],
+   "description": "A contacts and messaging app for Android, in Kotlin.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "audit_network",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-networks"
+   ],
+   "description": "Packet Gateway: an animated console that shows which networking rule stops two hosts from talking.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "codewar",
+   "before": {
+    "description": "Terminal simulator for technical coding assessments: timed practice and real-exam modes, ranked random exercises with per-exercise statements, automated grading (build, run, output diff, memory checks), escalating cooldowns and a non-negotiable 3-hour countdown.",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "polishrc_plugins",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-systems"
+   ],
+   "description": "The configuration framework for polish: plugins, a prompt theme engine and thirty-six themes.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "lear_programming",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-learning"
+   ],
+   "description": "Material for learning to program (planned).",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "turings",
+   "before": {
+    "description": "my turing programs",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-algo"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "markdown-engine",
+   "before": {
+    "description": "Markdown engine",
+    "homepage": "",
+    "topics": [
+     "42",
+     "engine",
+     "markdown",
+     "md",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "outbox-ledger",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "An offline-first ledger that records what has really been synced to the server.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "perf-probe",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A small browser performance probe: marks, React commit counters, event timing and heap sampling.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "feature-flags",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "Three-tier feature-flag resolution for web apps. Zero dependencies, safe on the server.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "http-gate",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A JSON-over-HTTP client with request hygiene built in, plus a Server-Sent Events reader.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "osionos-ui",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "42",
+     "frontend",
+     "react",
+     "transcendence",
+     "ui"
+    ]
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A React component kit: atoms, primitives, molecules and hooks, with no runtime dependencies.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "laboratory",
+   "before": {
+    "description": "as petition to create a  laboratory space where we can crash test and doing a  bunch of stuff ot our program is raising. We're creating this new repository called laboratory",
+    "homepage": "",
+    "topics": [
+     "devops",
+     "laboratory",
+     "management",
+     "management-system",
+     "tools",
+     "tools-and-automation"
+    ]
+   },
+   "add": [
+    "u42-infra"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "draw-engine",
+   "before": {
+    "description": "Excalidraw like engine",
+    "homepage": "",
+    "topics": [
+     "42",
+     "draw",
+     "efficient",
+     "engine",
+     "excalidraw",
+     "math",
+     "svelte",
+     "transcendence",
+     "vectors"
+    ]
+   },
+   "add": [
+    "u42-graphics"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "hydrawn",
+   "before": {
+    "description": "Excalidraw like frontend api",
+    "homepage": "hydrawn-app.pages.dev",
+    "topics": [
+     "42",
+     "api",
+     "excalidraw",
+     "frontend",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "bob",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": "Install scripts for IBM watsonx Orchestrate in a Python virtual environment.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "motionsites.ai",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": "A library of 65 prompts for designing websites with AI.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "commit-history-visualizer",
+   "before": {
+    "description": "Project to help the process of checking who has contributed to the ft_transcendence project",
+    "homepage": "https://univers42.github.io/commit-history-visualizer/",
+    "topics": [
+     "42",
+     "python",
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "graph_render",
+   "before": {
+    "description": "deterministic graph and diagrams layout engine in Rust, compile to WebAssembly: force-directed, layered DAG, tree, spectral. Ships a typescript SDK and a WebGL2 viewer for large networks. ",
+    "homepage": "",
+    "topics": [
+     "42",
+     "dag",
+     "deterministic-ai",
+     "force-directed-graphs",
+     "graph-database",
+     "graph-layout",
+     "graph-visualization",
+     "knowledge-graph",
+     "layout-engine",
+     "network-visualization",
+     "sdk"
+    ]
+   },
+   "add": [
+    "u42-graphics"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "invisibility-cloak",
+   "before": {
+    "description": "Hide your IP on any linux: every app, user and container through rotating Tor exits, fail-closed.",
+    "homepage": "",
+    "topics": [
+     "anonimity",
+     "bash",
+     "ip-change",
+     "ip-rotation",
+     "kill-switch",
+     "linux",
+     "nftables",
+     "obfs4",
+     "privacy",
+     "proxychains",
+     "snowflak",
+     "socks5",
+     "systemd",
+     "termux",
+     "tor",
+     "tor-bridges"
+    ]
+   },
+   "add": [
+    "u42-security"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "Univers42.github.io",
+   "before": {
+    "description": "The Univers42 web page",
+    "homepage": "https://univers42.github.io/",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "community",
+   "before": {
+    "description": "",
+    "homepage": "https://univers42.github.io/community/#s1",
+    "topics": []
+   },
+   "add": [
+    "u42-learning"
+   ],
+   "description": "Material and slides for a talk on using GitHub and collaborating on projects (in Spanish).",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "grobase-cli",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": [
+     "transcendence"
+    ]
+   },
+   "add": [
+    "u42-infra"
+   ],
+   "description": "A command-line remote control for a grobase deployment: users, keys, queries and storage.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "hydrawn-site",
+   "before": {
+    "description": "The showcase site for Hydrawn, the free whiteboard you can share privately",
+    "homepage": "https://hydrawn.pages.dev/",
+    "topics": [
+     "design",
+     "drawing",
+     "uiux",
+     "website"
+    ]
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "download_intra_forbidden_file.sh",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-tools"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "deos",
+   "before": {
+    "description": "Design engineering OS",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "agent_qa_accessibility",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai"
+   ],
+   "description": "An accessibility QA agent for websites: it audits and repairs pages to RGAA 4.1.2 and WCAG 2.1 AA.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "agent_qa_gdpr",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai"
+   ],
+   "description": "A data protection QA agent: it audits and repairs websites for the GDPR and the ePrivacy cookie rules.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "mcp_asap",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai"
+   ],
+   "description": "An MCP server for ASAP (planned).",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "playground",
+   "before": {
+    "description": "Playground para locos por Github",
+    "homepage": "https://univers42.github.io/playground/",
+    "topics": []
+   },
+   "add": [
+    "u42-learning"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "infra_ai",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-infra"
+   ],
+   "description": "Infrastructure for our AI work (planned).",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "meniscus",
+   "before": {
+    "description": "Liquid glass for React as one shared, spring-driven optical field (Apple WWDC25 model)",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-web"
+   ],
+   "description": null,
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "asap_harness",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-ai"
+   ],
+   "description": "Teaches any AI agent to use ASAP: writing pages, choosing blocks, building databases and driving the app.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "dcompose",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-infra"
+   ],
+   "description": "A terminal UI for Docker and Docker Compose: containers, logs and stats on one screen.",
+   "homepage": null,
+   "done": true
+  },
+  {
+   "name": "jobRadar42",
+   "before": {
+    "description": "",
+    "homepage": "",
+    "topics": []
+   },
+   "add": [
+    "u42-apps"
+   ],
+   "description": "A personal job radar: it polls job boards, scores new openings against your profile and sends the good ones to Telegram.",
+   "homepage": null,
+   "done": true
+  }
+ ]
+}

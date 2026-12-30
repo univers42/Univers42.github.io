@@ -1,0 +1,55 @@
+{
+ "title": "A key, made on a computer with no network",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "grep -r \"\" --include=\".env\" .",
+   "note": "A throwaway project with two invented secrets.",
+   "out": "./api/.env:MAIL_TOKEN=also-made-up\n./.env:DATABASE_PASSWORD=not-a-real-one",
+   "code": 0,
+   "ms": 194
+  },
+  {
+   "cmd": "42ctl keys init",
+   "note": "The passphrase is asked for here. For the recording it comes from a variable.",
+   "out": "identity created\nprincipal 90f0b293d2448d8b9bdeb80ae32f462d\naddress   v42:mJLgDtY6hf8WizpaWDRBSsdjNsdpxs5w15bWAIc5XkdYLOGJw4XNlTA-Myv_vv7i62I0KnKV6DNjncXxQHZyUg",
+   "code": 0,
+   "ms": 851
+  },
+  {
+   "cmd": "ls -l ~/.config/42ctl",
+   "note": "What did that write on the disk?",
+   "out": "total 4\n-rw------- 1 you you 506 Dec 30 17:19 keystore.v42",
+   "code": 0,
+   "ms": 36
+  },
+  {
+   "cmd": "FT_PASSPHRASE=\"let me in\" 42ctl keys export-pub",
+   "note": "The same key, with the wrong passphrase.",
+   "out": "error: could not unlock keystore",
+   "code": 1,
+   "ms": 970
+  },
+  {
+   "cmd": "42ctl keys init",
+   "note": "Nothing overwrites a key by accident.",
+   "out": "error: keystore already exists at /home/you/.config/42ctl/keystore.v42 (use --force)",
+   "code": 1,
+   "ms": 31
+  },
+  {
+   "cmd": "42ctl push --project my-app",
+   "note": "This computer has no network. Pushing stops there.",
+   "out": "error: transport error: dns error: dns error: failed to lookup address information: Try again\n  → can't reach the server — check `42ctl config show` and your connection",
+   "code": 1,
+   "ms": 6262
+  },
+  {
+   "cmd": "42ctl help security | sed -n '12,18p'",
+   "note": "And the help says what is still your job.",
+   "out": "\n  ▸ What is on you\n  ────────────────\n    ! The passphrase. There is no reset. Lose it → the data is unrecoverable, by design.\n    ! The machine. A compromised host can read what you decrypt on it.\n    ! The binary. 42ctl decrypts plaintext, so a tampered binary IS a breach.\n    Install only via the official installer or a verified release (42ctl help update).",
+   "code": 0,
+   "ms": 15
+  }
+ ]
+}

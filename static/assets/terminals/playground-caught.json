@@ -1,0 +1,38 @@
+{
+ "title": "Caught, then green",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "git switch -q -c my-changes; echo \"Una frase nueva.\" >> README.md; git commit -qam \"fixed stuff\"",
+   "note": "A first try, with a branch and a message picked in a hurry.",
+   "out": "",
+   "code": 0,
+   "ms": 127
+  },
+  {
+   "cmd": "python3 scripts/conventions.py --local | fold -s -w 86",
+   "out": "✖ branch: 'my-changes' is not a gitflow branch name: use feature/<topic>, \nbugfix/<topic>, hotfix/<topic> or release/<x.y.z>, in lowercase with hyphens\n✖ commit c50e86d: the first line must read 'type(scope): Description', for example \n'docs(readme): Corrige la fecha de la batalla de Lodi' [header-format]\n  To fix the branch: rename it with git branch -m feature/<topic>; an open pull \nrequest cannot change branch, so open a new one\n  To fix the commit: reword it with git commit --amend (last commit) or git rebase -i \n<base> (older ones), then git push --force-with-lease\n2 problem(s). Rules: \nhttps://github.com/Univers42/playground/blob/develop/.github/CONTRIBUTING.md#ramas-y-m\nensajes-de-commit",
+   "code": 0,
+   "ms": 2600
+  },
+  {
+   "cmd": "git branch -m feature/12-una-frase",
+   "note": "Now follow the two hints.",
+   "out": "",
+   "code": 0,
+   "ms": 5
+  },
+  {
+   "cmd": "git commit -q --amend -m \"docs(readme): Añade una frase sobre el juego\"",
+   "out": "",
+   "code": 0,
+   "ms": 6
+  },
+  {
+   "cmd": "python3 scripts/conventions.py --local | fold -s -w 86",
+   "out": "Branch feature/12-una-frase and its 1 new commit(s) follow the conventions. The title \nand 'Closes #<number>' are checked on the pull request.",
+   "code": 0,
+   "ms": 960
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "title": "The same question, twice",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "echo 'x=\"a  b\"; printf \"[%s]\" $x \"$x\" \"\" $none; echo' > q1.sh",
+   "note": "A small question: what do quotes do to two spaces, and to nothing at all?",
+   "out": "",
+   "code": 0,
+   "ms": 81
+  },
+  {
+   "cmd": "bash5 q1.sh | tee bash.txt; polish q1.sh | tee polish.txt",
+   "out": "[a][b][a  b][]\n[a][b][a  b][]",
+   "code": 0,
+   "ms": 12
+  },
+  {
+   "cmd": "cmp bash.txt polish.txt && echo \"the same, to the last byte\"",
+   "out": "the same, to the last byte",
+   "code": 0,
+   "ms": 2
+  },
+  {
+   "cmd": "cd /srv/polish/tests; bash tester arith brace </dev/null 2>&1 | tr '\\r' '\\n' | grep -E '337 /|TESTS'",
+   "note": "Two groups of the real test suite: 337 questions like that one.",
+   "out": "\u001b[KProgress: 337 / 337 tests completed...\n\u001b[0;32m\u001b[1m🎊 ALL 337 TESTS PASSED! 🎊\u001b[0m",
+   "code": 0,
+   "ms": 4364
+  },
+  {
+   "cmd": "tr '\\r' '\\n' < /tmp/tester.log | grep -E 'ALL|real'",
+   "note": "The whole suite, run earlier on the same machine. Its last lines:",
+   "out": "\u001b[0;32m\u001b[1m🎊 ALL 5428 TESTS PASSED! 🎊\u001b[0m\nreal\t5m52.623s",
+   "code": 0,
+   "ms": 1
+  },
+  {
+   "cmd": "echo 'a=(x y z); printf \"[%s]\" \"${a[@]:1}\"; echo' > /srv/q/q2.sh; bash5 /srv/q/q2.sh; polish /srv/q/q2.sh",
+   "note": "And one difference that the suite does not catch yet. bash first, then polish.",
+   "out": "[y][z]\n[y z]",
+   "code": 0,
+   "ms": 2
+  }
+ ]
+}

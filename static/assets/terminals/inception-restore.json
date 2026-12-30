@@ -1,0 +1,44 @@
+{
+ "title": "Lose everything, then get it back",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "sql \"SELECT COUNT(*) FROM wp_posts WHERE post_status = 'publish'\"",
+   "note": "`sql` is a shortcut to the database client. How many pages and articles does the site have?",
+   "out": "68",
+   "code": 0,
+   "ms": 2202
+  },
+  {
+   "cmd": "backup.sh",
+   "out": "[backup] 2026-12-30T17:10:16+00:00 OK wordpress-20261230-171013.sql.gz (146356 bytes, 19 tables)",
+   "code": 0,
+   "ms": 3958
+  },
+  {
+   "cmd": "sql \"DELETE FROM wp_posts\"",
+   "note": "Now the accident.",
+   "out": "",
+   "code": 0,
+   "ms": 722
+  },
+  {
+   "cmd": "sql \"SELECT COUNT(*) FROM wp_posts WHERE post_status = 'publish'\"",
+   "out": "0",
+   "code": 0,
+   "ms": 191
+  },
+  {
+   "cmd": "restore.sh",
+   "out": "[restore] restoring wordpress-20261230-171013.sql.gz into wordpress ...\n[restore] done.",
+   "code": 0,
+   "ms": 26593
+  },
+  {
+   "cmd": "sql \"SELECT COUNT(*) FROM wp_posts WHERE post_status = 'publish'\"",
+   "out": "68",
+   "code": 0,
+   "ms": 732
+  }
+ ]
+}

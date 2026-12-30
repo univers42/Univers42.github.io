@@ -1,0 +1,34 @@
+{
+ "title": "Three ads, one message",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "chat /sources",
+   "note": "`chat` types to the bot, and `publish` puts an ad on the board. Both are pretend servers.",
+   "out": "Sources\ngreenhouse:orbit\n  state: active\n  baseline: complete\n  last success: 2026-12-30T17:41:45Z\n  next attempt: 2026-12-30T17:46:19Z\n  failures: 0",
+   "code": 0,
+   "ms": 2101
+  },
+  {
+   "cmd": "publish one.txt two.txt three.txt",
+   "note": "Three invented ads appear on the board.",
+   "out": "published: Junior Backend Engineer, Lyon, France\npublished: Senior Backend Engineer, Lyon, France\npublished: Junior Backend Engineer, Berlin, Germany",
+   "code": 0,
+   "ms": 30
+  },
+  {
+   "cmd": "wait-for-message",
+   "note": "The radar comes back a few minutes later. We wait.",
+   "out": "Title: junior backend engineer\nCompany: Orbit Workshop\nLocation: lyon, france\nRemote: hybrid\nEmployment: full_time\nMatch: 83/100\nSkills: go, sql, docker\nPublished: 2026-01-05T08:00:00Z\nDiscovered: 2026-12-30T17:46:19Z (0s ago)\nWhy: category: compatible (1.00): title \"junior backend engineer\" matches accepted\n     title \"backend engineer\"\nseniority: compatible (1.00): job level junior is explicitly accepted\nemployment_type: unknown (0.50): no accepted employment types\ngeography: compatible (1.00): location lyon is accepted\nskills: compatible (0.86): matched 3 of 3 required and 0 of 1 preferred skills\nexperience: unknown (0.50): no stated minimum experience\nlanguages: unknown (0.50): no required languages\nmatched skills: docker, go, sql\nmissing skills: kubernetes\nscore 83, threshold 60, notify true\nGaps: kubernetes\n[Apply]  [Save]  [Ignore]\n[Mark as applied]  [More like this]  [Less like this]",
+   "code": 0,
+   "ms": 65875
+  },
+  {
+   "cmd": "chat /latest",
+   "note": "One message. What about the other two?",
+   "out": "Latest matches\n1. 55/100 senior backend engineer - Orbit Workshop\n     (2ab310d19f81b6ab5f04fc657363e147)\n2. 83/100 junior backend engineer - Orbit Workshop\n     (cdbbc12922aba4ce0d790d97e66f25a8)\n3. 48/100 junior backend engineer - Orbit Workshop\n     (e7479cbef4ffb2d0e53d49a3523090d3)\n4. 50/100 platform engineer - Orbit Workshop (17b1ac9e8e264aedea79c58bacd8f29f)\n5. 63/100 junior backend engineer - Orbit Workshop\n     (48da3e9c01c9f06217e7c80708c8cc96)",
+   "code": 0,
+   "ms": 2029
+  }
+ ]
+}

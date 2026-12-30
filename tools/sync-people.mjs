@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Refresh assets/people.json, the list behind "The crew": everyone who committed to, reviewed or reported on a public repository.
+// Refresh static/assets/people.json, the list behind "The crew": everyone who committed to, reviewed or reported on a public repository.
 //
 //   GITHUB_TOKEN=... node tools/sync-people.mjs          about three calls per repository, so a token is needed; --force accepts a much shorter list
 //
@@ -13,7 +13,7 @@
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const ORG = 'Univers42', at = p => fileURLToPath(new URL(p, import.meta.url)), out = at('../assets/people.json');
+const ORG = 'Univers42', at = p => fileURLToPath(new URL(p, import.meta.url)), out = at('../static/assets/people.json');
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'crew-sync', 'X-GitHub-Api-Version': '2022-11-28' };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 let calls = 0;

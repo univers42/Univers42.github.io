@@ -1,0 +1,54 @@
+{
+ "title": "Two people, one table",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "du -h binocle-one; grep VmRSS /proc/$(pgrep -n binocle-one)/status",
+   "note": "The whole backend is this file, already running",
+   "out": "7.0M\tbinocle-one\nVmRSS:\t    6148 kB",
+   "code": 0,
+   "ms": 229
+  },
+  {
+   "cmd": "cat ask.sh; head *.json",
+   "note": "Two short helpers around curl, and the messages we will send",
+   "out": "ask()    { curl -s \"localhost:8090$1\" -H 'Content-Type: application/json' -H \"$3\" -d @$2; }\nsignup() { echo \"Authorization: Bearer $(ask /one/v1/auth/register $1 | jq -r .token)\"; }\n==> add.json <==\n{\"db_id\":\"main\", \"operation\":\n {\"op\":\"insert\", \"resource\":\"plants\", \"data\":{\"id\":\"p1\", \"name\":\"Broad beans\"}}}\n\n==> list.json <==\n{\"db_id\":\"main\", \"operation\":{\"op\":\"list\", \"resource\":\"plants\"}}\n\n==> nora.json <==\n{\"email\":\"nora@garden.example\",\"password\":\"rain-in-march\"}\n\n==> table.json <==\n{\"db_id\":\"main\",\n \"statement\":\"CREATE TABLE plants (id TEXT PRIMARY KEY, owner_id TEXT, name TEXT)\"}\n\n==> tariq.json <==\n{\"email\":\"tariq@garden.example\",\"password\":\"garlic-in-may\"}",
+   "code": 0,
+   "ms": 15
+  },
+  {
+   "cmd": ". ./ask.sh; ask /nano/v1/raw table.json \"$ADMIN\" | jq -c .",
+   "note": "The administrator makes a table",
+   "out": "{\"rows\":[],\"affected_rows\":0,\"next_cursor\":null}",
+   "code": 0,
+   "ms": 117
+  },
+  {
+   "cmd": "NORA=$(signup nora.json); TARIQ=$(signup tariq.json); ask /data/v1/query add.json \"$NORA\" | jq -c .",
+   "note": "Two people sign up, and Nora adds a plant",
+   "out": "{\"rows\":[],\"affected_rows\":1,\"next_cursor\":null}",
+   "code": 0,
+   "ms": 248
+  },
+  {
+   "cmd": "ask /data/v1/query list.json \"$NORA\" | jq -c .rows",
+   "note": "The same question, asked by each of them",
+   "out": "[{\"id\":\"p1\",\"name\":\"Broad beans\",\"owner_id\":\"user:fa4c1cddedea4251897bcff2faa96d74\"}]",
+   "code": 0,
+   "ms": 20
+  },
+  {
+   "cmd": "ask /data/v1/query list.json \"$TARIQ\" | jq -c .rows",
+   "out": "[]",
+   "code": 0,
+   "ms": 10
+  },
+  {
+   "cmd": "ls -s data",
+   "note": "Everything it knows is in one folder",
+   "out": "total 424\n     4 main.db\n    32 main.db-shm\n    24 main.db-wal\n     4 nano_meta.db\n    32 nano_meta.db-shm\n   188 nano_meta.db-wal\n     4 pb_logs.db\n    32 pb_logs.db-shm\n    24 pb_logs.db-wal\n     4 pb_meta.db\n    32 pb_meta.db-shm\n    44 pb_meta.db-wal",
+   "code": 0,
+   "ms": 3
+  }
+ ]
+}

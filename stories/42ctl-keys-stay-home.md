@@ -1,6 +1,6 @@
 ---
-title: The key stays at home
-summary: 42ctl moves a project's secrets between people and machines. It locks them on your computer, so the server only ever stores something it cannot read.
+title: "The key stays at home"
+description: "42ctl moves a project's secrets between people and machines. It locks them on your computer, so the server only ever stores something it cannot read."
 project: 42ctl
 label: 42ctl
 date: 2026-12-30
@@ -8,10 +8,18 @@ cover: art:key
 tone: lilac
 link: https://github.com/Univers42/42ctl/blob/main/docs/manual/README.md
 linkText: Read the manual
+authors: univers42
+tags: [security]
 ---
 Every project has a file that nobody should share: passwords, tokens, addresses. And every team shares it anyway, in a chat message, because a new person needs it to start working.
 
 42ctl is our answer. It is one command for the tools we call the 42 stack.
+
+```situation
+You have | A new teammate, and a file of passwords they need today.
+You do | Invite them, run `42ctl env push` on your computer, and they run `42ctl env pull` on theirs.
+You get | The same file on both, and nothing readable in between.
+```
 
 ## Locked before it leaves
 
@@ -19,13 +27,19 @@ When you push a project's secrets, 42ctl locks them on your own computer first. 
 
 > The server stores something it cannot read.
 
-```console
-$ 42ctl keys init
-$ 42ctl push --project my-app
-$ 42ctl pull --project my-app --apply
+```sh
+42ctl keys init
+42ctl env push --org acme --project my-app --env prod
+42ctl env pull --org acme --project my-app --env prod --apply
 ```
 
-The first command creates your key. Once you have signed in, the second locks and sends. The third brings everything back, exactly as it was, byte for byte.
+The first command creates your key. The second locks and sends, once you have signed in, created the project and invited your teammate. `42ctl help kickoff` lists those steps. The third runs on their computer and brings every file back, byte for byte. Without the word `env`, push and pull are for you alone, from one of your own machines to another.
+
+Here is the first step on a computer that we cut off from the network. The key is made there and stays there. When we try to push, nothing can leave.
+
+```terminal
+42ctl-tour
+```
 
 ## Then the tool itself must be safe
 

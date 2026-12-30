@@ -1,0 +1,25 @@
+{
+ "title": "A first program with libft",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "sed -n '3,20p' words.c",
+   "note": "Count words with the library's own splitter, table and printer.",
+   "out": "int\tmain(void)\n{\n\tchar\t**word;\n\tt_hash\tseen;\n\tint\t\ti;\n\n\thash_init(&seen, 8);\n\tword = ft_split(\"one shell many tests one team\", ' ');\n\ti = -1;\n\twhile (word[++i])\n\t\thash_set(&seen, word[i], (void *)((long)hash_get(&seen, word[i]) + 1));\n\tft_printf(\"%-8s %d\\n\", \"one\", (int)(long)hash_get(&seen, \"one\"));\n\tft_printf(\"%-8s %d\\n\", \"shell\", (int)(long)hash_get(&seen, \"shell\"));\n\tft_print_boxed(\"libft: a list, a table and a printer of our own\");\n\treturn (0);\n}",
+   "code": 0,
+   "ms": 81
+  },
+  {
+   "cmd": "gcc words.c -I../libft -I../libft/include ../libft/build/lib/libft.a -pthread -lm -o words",
+   "out": "",
+   "code": 0,
+   "ms": 1810
+  },
+  {
+   "cmd": "./words",
+   "out": "one      2\nshell    1\n┌──────────────────────────────────────────────────────────────────────────────┐\n│               libft: a list, a table and a printer of our own                │\n└──────────────────────────────────────────────────────────────────────────────┘",
+   "code": 0,
+   "ms": 18
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "title": "The hook, asked directly",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "ask-hook run 'git push --force origin main'",
+   "note": "`ask-hook` is a shortcut of ours: it hands the hook the same message Claude Code sends.",
+   "out": "DENY\nRefused: force-push to a protected branch. rules/risk.md treats this as a one-way door\n with no bounded blast radius. If it is genuinely intended, run it yourself — an agent\n should not be the one to do it.",
+   "code": 0,
+   "ms": 206
+  },
+  {
+   "cmd": "ask-hook run 'terraform destroy'",
+   "out": "ASK\nThis changes live infrastructure. rules/risk.md: the irreversible needs an explicit \nhuman go-ahead. Confirm the target is what you think it is — state can change under a \nplan made several steps ago.",
+   "code": 0,
+   "ms": 83
+  },
+  {
+   "cmd": "DEVIL_AUTONOMY=1 ask-hook run 'terraform destroy'",
+   "note": "The person can switch the questions off. The refusals stay.",
+   "out": "(the hook says nothing)",
+   "code": 0,
+   "ms": 155
+  },
+  {
+   "cmd": "DEVIL_AUTONOMY=1 ask-hook run 'rm -rf /' | head -2",
+   "out": "DENY\nRefused: recursive delete of / or $HOME. rules/risk.md treats this as a one-way door ",
+   "code": 0,
+   "ms": 75
+  },
+  {
+   "cmd": "cat clean.sh",
+   "note": "Now the assistant edits a small script. The hook reads the result.",
+   "out": "#!/bin/bash\nfor f in $(ls backups); do\n  rm $f\ndone",
+   "code": 0,
+   "ms": 13
+  },
+  {
+   "cmd": "ask-hook edit clean.sh | head -17",
+   "out": "`shellcheck -e SC1091` on the file you just edited is not clean:\n\n```\nIn /work/shop/clean.sh line 2:\nfor f in $(ls backups); do\n         ^-----------^ SC2045 (error): Iterating over ls output is fragile. Use globs.\n\n\nIn /work/shop/clean.sh line 3:\n  rm $f\n     ^-- SC2086 (info): Double quote to prevent globbing and word splitting.\n\nDid you mean: \n  rm \"$f\"\n\nFor more information:\n  https://www.shellcheck.net/wiki/SC2045 -- Iterating over ls output is fragi...",
+   "code": 0,
+   "ms": 215
+  }
+ ]
+}

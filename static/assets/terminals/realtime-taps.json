@@ -1,0 +1,32 @@
+{
+ "title": "One row, two readers",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "python3 listen.py 'pg/**' 3 & python3 listen.py 'pg/cards/deleted' 1 & sleep 2; echo ready",
+   "note": "Two readers. One wants everything, the other only deletions",
+   "out": "ready",
+   "code": 0,
+   "ms": 2578
+  },
+  {
+   "cmd": "psql -c \"INSERT INTO cards (id, list_id, title) VALUES ('t1', 'list-done', 'water the plants')\"; sleep 1",
+   "note": "Somebody writes in the database, and nowhere else",
+   "out": "INSERT 0 1\npg/** got pg/cards/inserted | water the plants",
+   "code": 0,
+   "ms": 1643
+  },
+  {
+   "cmd": "psql -c \"UPDATE cards SET title = 'water the plants again' WHERE id = 't1'\"; sleep 1",
+   "out": "UPDATE 1\npg/** got pg/cards/updated | water the plants again",
+   "code": 0,
+   "ms": 1318
+  },
+  {
+   "cmd": "psql -c \"DELETE FROM cards WHERE id = 't1'\"; sleep 1",
+   "out": "DELETE 1\npg/** got pg/cards/deleted | water the plants again\npg/cards/deleted got pg/cards/deleted | water the plants again",
+   "code": 0,
+   "ms": 1612
+  }
+ ]
+}

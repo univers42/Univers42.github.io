@@ -1,0 +1,126 @@
+---
+title: What you can write
+description: Every block a story can have, with its result.
+---
+
+import words from '@site/static/assets/terminals/libft-words.json';
+
+Stories saved as `.md` are drawn by [our own Markdown engine](/projects/markdown-engine/). On the left, what you write. On the right, what it becomes, drawn by the engine on this page.
+
+## Text
+
+<Engine>{`## A heading
+
+A sentence with **strong words**, some \`code\` and [a link](/stories/).
+
+- One thing
+- Another thing`}</Engine>
+
+## The sentence to remember
+
+<Engine>{`> The black hole bends the wires, not only the stars.`}</Engine>
+
+## Numbers
+
+<Engine>{`\`\`\`numbers
+176 | projects
+41 | people
+\`\`\``}</Engine>
+
+## A terminal, or code to copy
+
+<Engine>{`\`\`\`console
+$ polish -c 'echo hello'
+hello
+\`\`\``}</Engine>
+
+<Engine>{`\`\`\`sh
+git clone https://github.com/Univers42/polish.git
+\`\`\``}</Engine>
+
+## A picture
+
+The text in brackets is for people who cannot see the picture. The text in quotes is the caption.
+
+<Engine>{`![Hands above a keyboard, in front of a shared drawing board.](board.webp "Everybody draws at once.")`}</Engine>
+
+[How to add your own pictures](./pictures.md)
+
+## A situation
+
+One moment where somebody needs your project. Always the same three lines.
+
+<Engine>{`\`\`\`situation
+You have | A bash script that works, and a wish to try another shell.
+You do | Run \`polish script.sh\`.
+You get | The output bash gives.
+\`\`\``}</Engine>
+
+## A clip
+
+Written like a picture. [How to make one](./media.md)
+
+<Engine>{`![A diagram written as text becomes shapes, and the arrows follow the boxes.](hydrawn-diagram.mp4 "Text in, shapes out.")`}</Engine>
+
+With moments the reader can jump to:
+
+<Engine>{`\`\`\`video
+fdf-tour.mp4 | A landscape of wires turns in space, then becomes solid.
+0:00 | The map as wires
+0:05 | The same map, solid
+\`\`\``}</Engine>
+
+## A recorded terminal
+
+<Engine terminals={{ 'libft-words': words }}>{`\`\`\`terminal
+libft-words
+\`\`\``}</Engine>
+
+## Before and after
+
+<Engine>{`\`\`\`compare
+meniscus-flat.webp | Straight lines behind a piece of glass. | Before
+meniscus-bent.webp | The same lines, curved at the rim. | After
+\`\`\``}</Engine>
+
+## A row of pictures
+
+<Engine>{`\`\`\`gallery
+meniscus-flat.webp | Straight lines behind a piece of glass. | Flat glass
+meniscus-bent.webp | The same lines, curved at the rim. | Curved glass
+\`\`\``}</Engine>
+
+## A live demo
+
+<Engine>{`\`\`\`demo
+minitalk | Send a message, one tap at a time | Type something short, press Send, and drag the slider to go back over it.
+\`\`\``}</Engine>
+
+## A table
+
+<Engine>{`| Command | What it does |
+| --- | --- |
+| make | Builds it |
+| make test | Checks it |`}</Engine>
+
+## A note, and text to unfold
+
+<Engine>{`> [!NOTE] Good to know
+> Works on Linux only.
+
+- [x] Written
+- [ ] Translated`}</Engine>
+
+## The other style: Docusaurus
+
+Save a story as `.mdx` instead of `.md`, and [Docusaurus](https://docusaurus.io/docs/markdown-features) draws it. You can then mix React components with your text, such as a small demo of your project. This guide is made that way.
+
+These pieces are ready to use in it:
+
+```jsx
+<Pull>The sentence to remember.</Pull>
+<Numbers rows={[['176', 'projects'], ['41', 'people']]} />
+<Picture name="board.webp" alt="What it shows" caption="The caption" />
+```
+
+Choose `.md` unless you need a component. It forgives more, and the Write page can show it to you.

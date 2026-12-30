@@ -1,0 +1,26 @@
+{
+ "title": "Seven names",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "for p in kitchen garden workshop; do git -C repositories/$p log --format=%an; done | sort | uniq -c | sort -rn",
+   "note": "Three invented projects, and what git says about who worked on them.",
+   "out": "     59 otto\n     56 june\n     38 mira\n     31 mira-laptop\n     11 otto-old-pc\n      9 Mira P\n      7 sam",
+   "code": 0,
+   "ms": 50
+  },
+  {
+   "cmd": "sed -n '/groups/,$p' config.toml | grep -v highlight | head -8",
+   "note": "The configuration says which names are the same person.",
+   "out": "[[groups]]\nname = \"mira\"\nmembers = [\"mira-laptop\", \"Mira P\"]\n\n[[groups]]\nname = \"otto\"\nmembers = [\"otto-old-pc\"]",
+   "code": 0,
+   "ms": 2
+  },
+  {
+   "cmd": "./create_commit_history.sh | grep -v tomli",
+   "out": "Report written to /work/chv/report.html\nCollecting origin/kitchen (/work/chv/repositories/kitchen)...\nStored 91 commits for origin/kitchen.\nCollecting origin/garden (/work/chv/repositories/garden)...\nStored 77 commits for origin/garden.\nCollecting origin/workshop (/work/chv/repositories/workshop)...\nStored 43 commits for origin/workshop.\nFinished. Successful repositories: 3. Failed repositories: 0.",
+   "code": 0,
+   "ms": 284
+  }
+ ]
+}

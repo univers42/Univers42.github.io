@@ -1,0 +1,19 @@
+{
+ "title": "After the repair",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "cp /work/words-fixed.c words.c && sed -n 16,27p words.c",
+   "note": "The repair: give back what we already had, then give up.",
+   "out": "\t{\n\t\tcopy[i] = strdup(words[i]);\n\t\tif (!copy[i])\n\t\t{\n\t\t\twhile (i > 0)\n\t\t\t\tfree(copy[--i]);\n\t\t\tfree(copy);\n\t\t\treturn (NULL);\n\t\t}\n\t}\n\tcopy[i] = NULL;\n\treturn (copy);",
+   "code": 0,
+   "ms": 469
+  },
+  {
+   "cmd": "make torture one shell many tests | grep -E '│|┌|├|└|OVERALL'",
+   "out": "\u001b[0m┌──────┬────────────────┬─────────┬───────┬─────────┬────────┐\n│ TEST │ SCENARIO       │ MALLOCS │ FREES │ MEMORY  │ STATUS │\n├──────┼────────────────┼─────────┼───────┼─────────┼────────┤\n│ #01  │ Malloc 1 fails │ \u001b[1;37m1\u001b[0m       │ \u001b[1;37m0\u001b[0m     │ 0 bytes │ \u001b[1;32mOK\u001b[0m     │\n│ #02  │ Malloc 2 fails │ \u001b[1;37m2\u001b[0m       │ \u001b[1;37m1\u001b[0m     │ 0 bytes │ \u001b[1;32mOK\u001b[0m     │\n│ #03  │ Malloc 3 fails │ \u001b[1;37m3\u001b[0m       │ \u001b[1;37m2\u001b[0m     │ 0 bytes │ \u001b[1;32mOK\u001b[0m     │\n│ #04  │ Malloc 4 fails │ \u001b[1;37m4\u001b[0m       │ \u001b[1;37m3\u001b[0m     │ 0 bytes │ \u001b[1;32mOK\u001b[0m     │\n│ #05  │ Malloc 5 fails │ \u001b[1;37m5\u001b[0m       │ \u001b[1;37m4\u001b[0m     │ 0 bytes │ \u001b[1;32mOK\u001b[0m     │\n└──────┴────────────────┴─────────┴───────┴─────────┴────────┘\n \u001b[1;32mOVERALL RESULT:\u001b[0m [\u001b[1;32mOK\u001b[0m] The binary tolerates memory failures and its base run is clean.",
+   "code": 0,
+   "ms": 2443
+  }
+ ]
+}

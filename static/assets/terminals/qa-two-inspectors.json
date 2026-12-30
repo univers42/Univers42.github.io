@@ -1,0 +1,33 @@
+{
+ "title": "Two inspectors visit a shop",
+ "recorded": "2026-12-30",
+ "steps": [
+  {
+   "cmd": "node gdpr/tools/consent.mjs --base $B --pages bad --label bad --out out | tail -n +4 | grep -v ': 0$' | fold -w 88",
+   "note": "Inspector 1 opens the shop with a fresh browser, and writes down what it stores and contacts.",
+   "out": "storedWithoutConsent: 2\n  cookie 127.0.0.1 _ga\n  localStorage http://127.0.0.1:4400 visitor-profile\nthirdPartyWithoutConsent: 1\n  localhost\nthirdPartyFingerprinting: 1\n  canvas.toDataURL ← localhost\ncookiesOver13Months: 1\n  127.0.0.1 _ga (400 days)\nunlockedByConsent: 2\n  cookie 127.0.0.1 consent\n  cookie 127.0.0.1 _fbp\nleftAfterWithdraw: 2\n  cookie 127.0.0.1 consent\n  cookie 127.0.0.1 _fbp\nbanner: {\"rejectOnFirstLayer\":true,\"rejectIsLinkWhileAcceptIsButton\":true,\"sameFormat\":{\n\"areaRatio\":29.07,\"sameFontSize\":false,\"sameWeight\":true,\"bothFilledOrBothNot\":false,\"te\nxtContrast\":{\"accept\":5.57,\"reject\":1.92}},\"preTickedBoxes\":[],\"policyLink\":false,\"cover\nage\":0.14,\"scrollLocked\":false}\nreopenLinkMissingOn: 1\n  bad\nwithdraw: {\"reopened\":false,\"refused\":false}",
+   "code": 0,
+   "ms": 31731
+  },
+  {
+   "cmd": "node a11y/tools/contrast.mjs --base $B --pages bad --out out",
+   "note": "Inspector 2 measures the contrast of every text, on the drawn pixels.",
+   "out": "contrast 1440x900 (still mode)\npage            measured  states  fail  exempt(illustration/logo)\nbad             8         0       1     0\n  bad: 1.92:1 < 4.5 · html > body > div#cb > a#no · \"refuse\" · 765",
+   "code": 0,
+   "ms": 3272
+  },
+  {
+   "cmd": "node gdpr/tools/consent.mjs --base $B --pages fair --label fair --out out | grep -E '^(stored|third|cookies|banner)' | fold -w 88",
+   "note": "The same two, after our repair.",
+   "out": "storedWithoutConsent: 0\nthirdPartyWithoutConsent: 0\nthirdPartyFingerprinting: 0\ncookiesOver13Months: 0\nbanner: {\"rejectOnFirstLayer\":true,\"rejectIsLinkWhileAcceptIsButton\":false,\"sameFormat\":\n{\"areaRatio\":1.01,\"sameFontSize\":true,\"sameWeight\":true,\"bothFilledOrBothNot\":true,\"text\nContrast\":{\"accept\":5.57,\"reject\":5.57}},\"preTickedBoxes\":[],\"policyLink\":true,\"coverage\n\":0.14,\"scrollLocked\":false}",
+   "code": 0,
+   "ms": 36177
+  },
+  {
+   "cmd": "node a11y/tools/contrast.mjs --base $B --pages fair --out out",
+   "out": "contrast 1440x900 (still mode)\npage            measured  states  fail  exempt(illustration/logo)\nfair            13        0       0     0",
+   "code": 0,
+   "ms": 4542
+  }
+ ]
+}

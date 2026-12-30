@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Refresh assets/projects.json, the snapshot the wall paints first.
+// Refresh static/assets/projects.json, the snapshot the wall paints first.
 // It lists the public repositories of the organisation on GitHub and keeps only the fields the wall uses.
 //
 //   node tools/sync-wall.mjs            GITHUB_TOKEN=... raises the rate limit, --force accepts a much shorter list
@@ -9,7 +9,7 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const ORG = 'Univers42';
-const out = fileURLToPath(new URL('../assets/projects.json', import.meta.url));
+const out = fileURLToPath(new URL('../static/assets/projects.json', import.meta.url));
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'wall-sync', 'X-GitHub-Api-Version': '2022-11-28' };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
