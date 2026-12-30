@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Written by tools/build-stories.mjs. Change the .md file in stories/, not this page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One link, two pencils · Univers42</title>
+<meta name="description" content="Hydrawn is a whiteboard you share with a link. The hard part is not drawing. It is what happens when two people move the same thing.">
+<meta name="theme-color" content="#1c0a26">
+<link rel="icon" href="../../assets/emblem.jpg">
+<link rel="canonical" href="https://univers42.github.io/stories/hydrawn-one-link/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One link, two pencils">
+<meta property="og:description" content="Hydrawn is a whiteboard you share with a link. The hard part is not drawing. It is what happens when two people move the same thing.">
+<meta property="og:url" content="https://univers42.github.io/stories/hydrawn-one-link/">
+<meta property="og:image" content="https://univers42.github.io/assets/stories/hydrawn-board.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/stories.css">
+<link rel="stylesheet" href="../../assets/story-page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the story</a>
+<header class="top"><a class="mark" href="../../"><span aria-hidden="true">U/<em>42</em></span><span class="sr">Univers42, home</span></a>
+<nav aria-label="Main"><a href="../../#launchpad">Apps</a><a href="../../stories/">Stories</a><a href="../../#wall">Projects</a><a href="../../#join">Join</a></nav></header>
+<main id="main" tabindex="-1">
+<article class="read" data-tone="lime">
+<header class="open"><span class="cover"><span class="lens" data-lens="../../assets/stories/hydrawn-board-real.webp"><img src="../../assets/stories/hydrawn-board.webp" srcset="../../assets/stories/hydrawn-board-s.webp 1100w, ../../assets/stories/hydrawn-board.webp 2880w" sizes="100vw" width="2880" height="1620" alt="A Hydrawn board with a hand-drawn diagram. You, one link and a friend are joined by arrows to the same board, next to a smiling face." fetchpriority="high" decoding="async"><canvas aria-hidden="true"></canvas></span></span>
+<div class="open-t"><h1>One link, two pencils</h1><div><p class="sum">Hydrawn is a whiteboard you share with a link. The hard part is not drawing. It is what happens when two people move the same thing.</p><p class="meta"><b>Hydrawn</b> <time datetime="2026-12-30">30 December 2026</time> · 1 min read</p></div></div></header>
+<div class="body">
+<p>Open Hydrawn and you are already on a board. Pick a tool and drag. When you want company, press Share and send the link.</p>
+<p>From then on, each of you sees the other&#39;s shapes move while they move them. What one person has selected, the other cannot touch.</p>
+<h2>Two halves that do not mix</h2>
+<p>The part that draws is written in Rust and runs inside your browser. It knows shapes, ink and geometry, and it never talks to the network.</p>
+<p>The part that saves runs on a server, and it never draws. The only thing that travels between them is the drawing itself.</p>
+<p class="pull">The part that draws never talks to the network. The part that saves never draws.</p>
+<p>Keeping them apart makes each one easier to test. The drawing half can be checked without a server, and the saving half without a screen.</p>
+<h2>When two people disagree</h2>
+<p>Suppose you move a box while your friend, with a bad connection, moves the same one. Which position wins?</p>
+<p>Hydrawn decides shape by shape and not board by board. The box with more edits wins. Your friend&#39;s other changes are kept, because they were about other shapes. The rule gives the same result whatever order the changes arrive in, so sending something twice does no harm.</p>
+<dl class="figures"><div><dt>small tests of the rules</dt><dd>66</dd></div><div><dt>tests against a real database</dt><dd>25</dd></div><div><dt>link to share</dt><dd>1</dd></div></dl>
+<h2>What is still missing</h2>
+<p>There are no accounts yet, so treat a board as something you share and not as a safe. The project&#39;s README lists the known gaps, and it is a good place to find a first contribution.</p>
+<p class="go"><a class="btn lime" href="https://hydrawn-app.pages.dev" target="_blank" rel="noopener">Open a board <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a><a class="btn out" href="../../#wall?p=hydrawn">See it on the wall</a></p>
+</div>
+</article>
+<section class="next" aria-labelledby="next-h"><h2 id="next-h">Next story</h2><article class="story lead" data-tone="violet" data-p="polish"><a href="../../stories/polish-4248-tests/"><span class="cover"><span class="art" aria-hidden="true"><b data-roll>4,248</b></span></span><span class="story-t"><h3>4,248 ways to be wrong</h3><span class="sum">Polish is a shell written from scratch. To find out whether it behaves, it answers the same 4,248 questions as bash, and the answers must match to the last byte.</span><span class="meta"><b>Polish</b> 2 min read</span></span></a></article></section>
+</main>
+<footer><a href="../../">Back to Univers42</a><a href="https://github.com/Univers42" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/hGDRBpndNu" target="_blank" rel="noopener">Discord</a><p>Univers42 is independent and is not affiliated with the 42 school.</p></footer>
+<script src="../../assets/stories.js" defer></script>
+</body>
+</html>
