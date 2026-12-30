@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Written by tools/build-stories.mjs. Change the .md file in stories/, not this page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The key stays at home · Univers42</title>
+<meta name="description" content="42ctl moves a project&#39;s secrets between people and machines. It locks them on your computer, so the server only ever stores something it cannot read.">
+<meta name="theme-color" content="#1c0a26">
+<link rel="icon" href="../../assets/emblem.jpg">
+<link rel="canonical" href="https://univers42.github.io/stories/42ctl-keys-stay-home/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The key stays at home">
+<meta property="og:description" content="42ctl moves a project&#39;s secrets between people and machines. It locks them on your computer, so the server only ever stores something it cannot read.">
+<meta property="og:url" content="https://univers42.github.io/stories/42ctl-keys-stay-home/">
+<meta property="og:image" content="https://univers42.github.io/assets/emblem.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/stories.css">
+<link rel="stylesheet" href="../../assets/story-page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the story</a>
+<header class="top"><a class="mark" href="../../"><span aria-hidden="true">U/<em>42</em></span><span class="sr">Univers42, home</span></a>
+<nav aria-label="Main"><a href="../../#launchpad">Apps</a><a href="../../stories/">Stories</a><a href="../../#wall">Projects</a><a href="../../#join">Join</a></nav></header>
+<main id="main" tabindex="-1">
+<article class="read" data-tone="lilac">
+<header class="open"><span class="cover"><span class="art key" aria-hidden="true"><img src="../../assets/icon-key.svg" alt="" width="443" height="468"></span></span>
+<div class="open-t"><h1>The key stays at home</h1><div><p class="sum">42ctl moves a project&#39;s secrets between people and machines. It locks them on your computer, so the server only ever stores something it cannot read.</p><p class="meta"><b>42ctl</b> <time datetime="2026-12-30">30 December 2026</time> · 1 min read</p></div></div></header>
+<div class="body">
+<p>Every project has a file that nobody should share: passwords, tokens, addresses. And every team shares it anyway, in a chat message, because a new person needs it to start working.</p>
+<p>42ctl is our answer. It is one command for the tools we call the 42 stack.</p>
+<h2>Locked before it leaves</h2>
+<p>When you push a project&#39;s secrets, 42ctl locks them on your own computer first. The server stores the locked version. When a teammate pulls, their computer unlocks it.</p>
+<p class="pull">The server stores something it cannot read.</p>
+<pre class="code" tabindex="0" aria-label="Terminal"><code><i aria-hidden="true">$ </i><b>42ctl keys init</b>
+<i aria-hidden="true">$ </i><b>42ctl push --project my-app</b>
+<i aria-hidden="true">$ </i><b>42ctl pull --project my-app --apply</b></code></pre>
+<p>The first command creates your key. Once you have signed in, the second locks and sends. The third brings everything back, exactly as it was, byte for byte.</p>
+<h2>Then the tool itself must be safe</h2>
+<p>A program that opens your secrets is a good thing to attack. So the installer checks every download before it puts anything in place, and so does the updater. A file that was changed on the way is refused.</p>
+<p>It is a single file, it runs on any Linux, and it does not need administrator rights.</p>
+<h2>Help you can trust</h2>
+<p>Manuals go out of date. In 42ctl, every example in the built-in help is read by a test. If a command is renamed and the help is not, the test fails.</p>
+<div class="code copy"><pre tabindex="0" aria-label="Commands"><code>curl -fsSL https://raw.githubusercontent.com/Univers42/42ctl/main/install.sh | sh
+42ctl help kickoff</code></pre><button type="button" data-copy>Copy<span class="sr"> the commands</span></button></div>
+<p>Read a script before you pipe it to a shell.</p>
+<p class="go"><a class="btn lime" href="https://github.com/Univers42/42ctl/blob/main/docs/manual/README.md" target="_blank" rel="noopener">Read the manual <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a><a class="btn out" href="../../#wall?p=42ctl">See it on the wall</a></p>
+</div>
+</article>
+<section class="next" aria-labelledby="next-h"><h2 id="next-h">Next story</h2><article class="story lead" data-tone="lime" data-p="hydrawn"><a href="../../stories/hydrawn-one-link/"><span class="cover"><span class="lens" data-lens="../../assets/stories/hydrawn-board-real.webp"><img src="../../assets/stories/hydrawn-board.webp" srcset="../../assets/stories/hydrawn-board-s.webp 1100w, ../../assets/stories/hydrawn-board.webp 2880w" sizes="100vw" width="2880" height="1620" alt="A Hydrawn board with a hand-drawn diagram. You, one link and a friend are joined by arrows to the same board, next to a smiling face." loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></span></span><span class="story-t"><h3>One link, two pencils</h3><span class="sum">Hydrawn is a whiteboard you share with a link. The hard part is not drawing. It is what happens when two people move the same thing.</span><span class="meta"><b>Hydrawn</b> 1 min read</span></span></a></article></section>
+</main>
+<footer><a href="../../">Back to Univers42</a><a href="https://github.com/Univers42" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/hGDRBpndNu" target="_blank" rel="noopener">Discord</a><p>Univers42 is independent and is not affiliated with the 42 school.</p></footer>
+<script src="../../assets/stories.js" defer></script>
+</body>
+</html>
