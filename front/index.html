@@ -1746,7 +1746,7 @@ const READY = {                                           // these four can be u
   fdf: { on: 'Linux with X11, built from source', cmd: 'git -c url.https://github.com/.insteadOf=git@github.com: clone --recursive https://github.com/Univers42/fdf && cd fdf && make && ./fdf test_maps/42.fdf' },
   '42ctl': { on: 'Linux, x86-64 and arm64, no root needed', cmd: 'curl -fsSL https://raw.githubusercontent.com/Univers42/42ctl/main/install.sh | sh', more: 'Read a script before you pipe it to a shell.' },
 };
-const GEN = new Map(GENRES.map(g => [g.id, g]));
+const GEN = new Map(GENRES.map(g => [g.id, g])), kindOf = id => GEN.has(id) ? id : Object.hasOwn(DATA.old || {}, id) ? DATA.old[id] : '';   // older names still lead somewhere
 
 const root = $('#wall'), barEl = $('#w-bar'), qEl = $('#w-q'), gEl = $('#w-g'), lEl = $('#w-l'), sEl = $('#w-s'), bEl = $('#w-b'), sumEl = $('#w-sum'), listEl = $('#w-list'), sheet = $('#sheet');
 const wall = { all: [], by: new Map(), groups: [], order: [], q: '', g: '', lang: '', who: '', sort: 'best', built: false, view: 'fame', more: 1, open: '', touched: false, synced: '', n: 0, next: null };
@@ -1760,7 +1760,7 @@ function ago(t) { const d = Math.max(0, Date.now() - t) / DAY; return d < 1 ? 't
 
 function prep(r) {
   const key = String(r.name).toLowerCase(), topics = Array.isArray(r.topics) ? r.topics.map(String) : [];
-  const tagged = topics.filter(t => t.startsWith('u42-')).map(t => t.slice(4)).map(id => GEN.has(id) ? id : (DATA.old || {})[id]).filter(Boolean);   // a repository younger than this page: its topic, then its language
+  const tagged = topics.filter(t => t.startsWith('u42-')).map(t => t.slice(4)).map(kindOf).filter(Boolean);   // a repository younger than this page: its topic, then its language
   const kinds = OF[key] ? OF[key].split(' ') : tagged.length ? [...new Set(tagged)] : [KIN[r.language] || 'dev'], g = kinds[0];
   const also = kinds.slice(1);
   const p = { name: String(r.name), key, text: SAY[key] || String(r.description || ''), language: String(r.language || ''), topics: topics.filter(t => !t.startsWith('u42-') && t !== '42-subject'), stars: +r.stars || 0, forks: +r.forks || 0,
@@ -1792,7 +1792,7 @@ function use(data) {
   qEl.placeholder = fine ? `Search ${wall.n} projects: shell, rust, ray tracing…` : `Search ${wall.n} projects`;
   $('#w-n').textContent = $('#hero-n').textContent = wall.n; $('#st-built').textContent = built;
   $('#w-sync').textContent = when ? new Date(when).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'not yet';
-  controls(); draw();
+  controls(); draw(); hub.wallUp();
 }
 const moreB = $('#w-more'), filtersEl = $('#w-filters'), viewsEl = $('#w-views'), filters = open => { filtersEl.hidden = !open; moreB.setAttribute('aria-expanded', open); };
 moreB.addEventListener('click', () => filters(filtersEl.hidden));
@@ -1851,7 +1851,7 @@ function hashOf() {
 function readHash() {
   if (!location.hash.startsWith('#wall?')) return null;
   const u = new URLSearchParams(location.hash.slice(6)), sort = u.get('sort') || 'best';
-  Object.assign(wall, { g: GEN.has(u.get('g')) ? u.get('g') : (DATA.old || {})[u.get('g')] || '', q: (u.get('q') || '').slice(0, 80), lang: u.get('lang') || '', who: hub.people.has((u.get('who') || '').toLowerCase()) ? u.get('who').toLowerCase() : '', sort: Object.hasOwn(ranks, sort) ? sort : 'best', built: u.get('built') === '1', view: ['fresh', 'all'].includes(u.get('view')) ? u.get('view') : sort !== 'best' ? 'all' : 'fame', more: 1, touched: true });
+  Object.assign(wall, { g: kindOf(u.get('g')), q: (u.get('q') || '').slice(0, 80), lang: u.get('lang') || '', who: hub.people.has((u.get('who') || '').toLowerCase()) ? u.get('who').toLowerCase() : '', sort: Object.hasOwn(ranks, sort) ? sort : 'best', built: u.get('built') === '1', view: ['fresh', 'all'].includes(u.get('view')) ? u.get('view') : sort !== 'best' ? 'all' : 'fame', more: 1, touched: true });
   return { p: (u.get('p') || '').toLowerCase() };
 }
 function settle(force) {                                  // after a change, put the first row of results back under the search bar
@@ -1961,7 +1961,7 @@ async function live() {
   await hub.ready;                                        // the people of each project come from the crew list, a small file beside the snapshot
   const link = readHash();
   if (data && Array.isArray(data.projects) && data.projects.length) {
-    use(data); hub.wallUp();
+    use(data);
     if (link) requestAnimationFrame(() => { root.scrollIntoView(); if (link.p && wall.by.has(link.p)) { layer.going = true; openSheet(wall.by.get(link.p)); layer.going = false; } });
   } else listEl.innerHTML = `<div class="wnone"><h3>The wall is asking GitHub.</h3><p>If nothing appears, every repository is listed on <a href="https://github.com/orgs/${ORG}/repositories" target="_blank" rel="noopener">GitHub</a>.</p></div>`;
   if (data && Date.now() - Date.parse(data.synced) < FRESH) return;
@@ -2105,7 +2105,7 @@ function step(t) {
 const lots = i => hub.ofKind(KINDS[i].id);
 function deal(i, talk) {
   const k = KINDS[i], all = lots(i), three = hub.showcase(k.id, 3); out.dataset.tone = k.tone; out.classList.remove('in'); void out.offsetWidth; out.classList.add('in');
-  out.innerHTML = `<p class="wh-k">The wheel stops at</p><h3 id="wh-h">${hub.esc(k.label)}</h3><p class="wh-b">${hub.esc(k.blurb)}</p><ul>${three.map((p, n) => `<li style="--n:${n}"><button type="button" data-p="${hub.esc(p.key)}">${p.logo ? `<img src="assets/logos/${encodeURIComponent(p.key)}.svg" alt="" width="54" height="54">` : `<i aria-hidden="true">${hub.esc(p.name.slice(0, 2))}</i>`}<span><b>${hub.esc(p.name)}</b><small>${hub.esc(p.text)}</small></span></button></li>`).join('')}</ul><p class="wh-go"><button type="button" class="btn ink" data-all>${all.length > 1 ? `All ${all.length} projects` : 'See it in the list'} <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 1v10M2 7l4 4 4-4"/></svg></button><button type="button" class="btn paper" data-again>Spin again</button></p>`;
+  out.innerHTML = `<p class="wh-k">The wheel stops at</p><h3 id="wh-h">${hub.esc(k.label)}</h3><p class="wh-b">${hub.esc(k.blurb)}</p><ul>${three.map((p, n) => `<li style="--n:${n}"><button type="button" data-p="${hub.esc(p.key)}">${p.logo ? `<img src="assets/logos/${encodeURIComponent(p.key)}.svg" alt="" width="54" height="54">` : `<i aria-hidden="true">${hub.esc(p.name.slice(0, 2))}</i>`}<span><b>${hub.esc(p.name)}</b><small>${hub.esc(p.text)}</small></span></button></li>`).join('')}</ul><p class="wh-go"><button type="button" class="btn ink" data-all="${k.id}">${all.length > 1 ? `All ${all.length} projects` : 'See it in the list'} <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 1v10M2 7l4 4 4-4"/></svg></button><button type="button" class="btn paper" data-again>Spin again</button></p>`;
   if (talk) say(`${k.label}, ${all.length} projects. ${three.map(p => p.name).join(', ')}`);
 }
 function choose(i, quiet) {
@@ -2129,14 +2129,14 @@ const other = () => { let i; do i = Math.floor(Math.random() * N); while (i === 
 picks.innerHTML = KINDS.map((k, i) => `<button type="button" data-k="${i}" data-tone="${k.tone}" aria-pressed="false">${hub.esc(k.label)}</button>`).join('');
 picks.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { seeStage(); choose(+b.dataset.k); } });
 stage.addEventListener('click', e => { const g = e.target.closest('.sl'); if (g) choose(+g.dataset.k); else if (e.target.closest('#wh-hub,#wh-man')) choose(other()); });
-out.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p) hub.openRepo(b.dataset.p); else if ('again' in b.dataset) { seeStage(); choose(other()); $$('button', picks)[spin.pick].focus({ preventScroll: true }); } else hub.showKind(KINDS[spin.pick].id); });
+out.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p) hub.openRepo(b.dataset.p); else if ('again' in b.dataset) { seeStage(); choose(other()); $$('button', picks)[spin.pick].focus({ preventScroll: true }); } else hub.showKind(b.dataset.all); });
 let seen = false, tick = 0; const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) % N;      // every day opens on another kind
 wheelDraw = time => { if (seen && !reduce && !spin.on) pose(idle(time)); if (seen && !reduce) stage.classList.toggle('blink', Math.floor(time * (spin.on ? 8 : 1.6)) % 2 === 0); };
 setWheel(-((day + 5) % N) * STEP); pose(REST);
 hub.wall.then(() => {
   if (reduce || !('IntersectionObserver' in window)) { choose(day, true); seen = true; return; }
   let first = true; deal((day + 5) % N); out.classList.add('wait');
-  new IntersectionObserver(es => { for (const e of es) { seen = e.isIntersecting; if (seen && first && e.intersectionRatio > .45) { first = false; choose(day, true); } } }, { threshold: [0, .5] }).observe(stage);
+  new IntersectionObserver(es => { for (const e of es) { seen = e.isIntersecting; if (seen && first && e.intersectionRatio > .45) { first = false; if (spin.pick < 0) choose(day, true); } } }, { threshold: [0, .5] }).observe(stage);
 });
 hub.stillWheel = () => { if (spin.pick < 0) choose(day, true); };
 const OLDER = { '#hydrawn': 'hydrawn', '#polish': 'polish', '#fdf': 'fdf', '#ctl': '42ctl' }[location.hash]; if (OLDER) location.replace(`/projects/${OLDER}/`);   // links to the four cards that used to be here
@@ -2310,7 +2310,7 @@ function openWho(m) {
   layer.open(whoEl, '#crew?p=' + encodeURIComponent(m.login)); whoEl.scrollTop = 0; dirty = true;
 }
 const stepWho = d => { const l = crew.shown.includes(crew.big) ? crew.shown : crew.all; openWho(l[l.indexOf(crew.big) + d]); };
-whoEl.addEventListener('close', () => { crew.big = null; if (!layer.closed(whoEl) && location.hash.startsWith('#crew?')) history.replaceState(null, '', '#crew'); });
+whoEl.addEventListener('close', () => { crew.big = null; if (crew.wait) { const d = crew.wait; crew.wait = null; build(d); } if (!layer.closed(whoEl) && location.hash.startsWith('#crew?')) history.replaceState(null, '', '#crew'); });
 whoEl.addEventListener('click', e => {
   if (e.target === whoEl) return whoEl.close();
   if (e.target.id === 'who-cv') { if (crew.big.at < 0 && !reduce) crew.big.at = now(); return; }
@@ -2324,20 +2324,20 @@ const fromHash = e => { if (layer.quiet || !location.hash.startsWith('#crew')) r
 addEventListener('hashchange', fromHash);
 /* ---- the list is read again every hour; whoever arrived since then is asked for here, so nobody waits for a build ---- */
 async function arrivals(data) {
-  const KEY = 'u42.new.v1', skip = new Set(DATA.skip || []); let got = null;
+  const KEY = 'u42.new.v2', skip = new Set(DATA.skip || []); let got = null;
   try { const c = JSON.parse(localStorage.getItem(KEY)); if (c && Date.now() - c.at < 6e5) got = c.list; } catch (e) {}
   if (!got) {
-    const ask = async (q, k) => { const r = await fetch(`https://api.github.com/search/issues?q=org:Univers42+${q}&sort=created&order=desc&per_page=50`); if (!r.ok) throw r.status; return (await r.json()).items.filter(i => i.user && i.user.type === 'User').map(i => [i.user.login, i.user.id, i.repository_url.split('/').pop(), k, i.created_at.slice(0, 10)]); };
+    const ask = async (q, k) => { const r = await fetch(`https://api.github.com/search/issues?q=org:Univers42+${q}&sort=created&order=desc&per_page=50`); if (!r.ok) throw r.status; return (await r.json()).items.filter(i => i.user && i.user.type === 'User').map(i => [i.user.login, i.user.id, i.repository_url.split('/').pop(), k, i.created_at]); };
     got = (await Promise.all([ask('is:issue', 't'), ask('is:pr+is:merged', 'b')])).flat(); try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), list: got })); } catch (e) {}
   }
   const fresh = new Map();
-  for (const [login, id, repo, kind, day] of got.reverse()) {
-    const k = String(login).toLowerCase(); if (skip.has(hash(k)) || hub.people.has(k) && !fresh.has(k)) continue;
+  for (const [login, id, repo, kind, at] of got.sort((a, b) => a[4] < b[4] ? -1 : 1)) {    // in the order they arrived
+    const day = String(at).slice(0, 10), k = String(login).toLowerCase(); if (skip.has(hash(k)) || skip.has(hash(k + '/' + String(repo).toLowerCase())) || hub.people.has(k) && !fresh.has(k)) continue;
     const p = fresh.get(k) || fresh.set(k, { login: String(login), id: +id, since: day, repos: {}, justNow: true }).get(k), v = p.repos[repo] || (p.repos[repo] = ['', day]);
     if (!v[0].includes(kind)) v[0] += kind; if (day < p.since) p.since = day; hub.people.set(k, p);
   }
   if (!fresh.size) return; for (const p of fresh.values()) for (const r of Object.keys(p.repos)) hub.join(r, p);
-  if (!whoEl.open) build(data);
+  if (whoEl.open) crew.wait = data; else build(data);
 }
 hub.ready.then(data => { if (data) { build(data); hub.wall.then(() => arrivals(data)).catch(() => {}); hub.wall.then(() => requestAnimationFrame(fromHash)); } else { $('#crew').hidden = true; $('#st-crew').closest('a').hidden = true; } });
 }

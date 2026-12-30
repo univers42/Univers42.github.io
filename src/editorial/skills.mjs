@@ -22,6 +22,6 @@ export const SPOKEN = { C: 'imperative', 'C++': 'dev', Assembly: 'kernel', Rust:
 const known = new Set(SKILLS.map(s => s.id));
 export const skillsOf = (p, chosen) => {
   const list = (chosen || '').split(' ').filter(Boolean); if (list.length) return list;
-  const topic = (p.topics || []).filter(t => t.startsWith('u42-')).map(t => t.slice(4)).map(t => known.has(t) ? t : OLD[t]).filter(Boolean);
-  return [...new Set(topic.length ? topic : [SPOKEN[p.language] || 'dev'])];
+  const topic = (p.topics || []).filter(t => t.startsWith('u42-')).map(t => t.slice(4)).map(t => known.has(t) ? t : Object.hasOwn(OLD, t) ? OLD[t] : '').filter(Boolean);
+  return [...new Set(topic.length ? topic : [Object.hasOwn(SPOKEN, p.language || '') ? SPOKEN[p.language] : 'dev'])];
 };

@@ -8,7 +8,7 @@ import { breakable, logoHtml } from './cards.mjs';
 const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export default function ProjectList({ rows }) {
   const { skills, old } = useDocusaurusContext().siteConfig.customFields, { media } = usePluginData('univers42-editorial'), [q, setQ] = useState(''), [g, setG] = useState(''), label = id => skills.find(x => x.id === id)?.label || '';
-  useEffect(() => { const u = new URLSearchParams(location.search); setQ(u.get('q') || ''); const k = u.get('g'), now = label(k) ? k : old[k]; if (now) setG(now); }, []);
+  useEffect(() => { const u = new URLSearchParams(location.search); setQ(u.get('q') || ''); const k = u.get('g'), now = label(k) ? k : Object.hasOwn(old, k || '') ? old[k] : ''; if (now) setG(now); }, []);
   const put = (nq, ng) => { setQ(nq); setG(ng); const u = new URLSearchParams(); if (nq) u.set('q', nq); if (ng) u.set('g', ng); history.replaceState(history.state, '', location.pathname + (u.size ? '?' + u : '')); };
   const words = plain(q).split(/\s+/).filter(Boolean);
   const list = rows.filter(r => (!g || r.skills.includes(g)) && words.every(w => plain(`${r.name} ${r.about} ${r.language} ${r.skills.map(label).join(' ')}`).includes(w)));

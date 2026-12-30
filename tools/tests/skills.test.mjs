@@ -15,6 +15,6 @@ test('a new project is sorted by its topic, else by its language, and always som
   assert.deepEqual(skillsOf({ topics: ['u42-web'], language: 'C' }), ['web']);
   assert.deepEqual(skillsOf({ topics: ['u42-systems'] }), ['kernel']);
   assert.deepEqual(skillsOf({ topics: [], language: 'C' }), ['imperative']);
-  assert.deepEqual(skillsOf({ topics: ['u42-nothing'] }), ['dev']);
+  assert.deepEqual(skillsOf({ topics: ['u42-nothing'] }), ['dev']); assert.deepEqual(skillsOf({ topics: ['u42-constructor'], language: 'constructor' }), ['dev']);
   assert.deepEqual(skillsOf({ topics: ['u42-web'] }, 'ai data'), ['ai', 'data']);
 });

@@ -49,7 +49,8 @@ jobs:
           node tools/sync-wall.mjs || true
           node tools/sync-people.mjs || true
           if [ "$(cat .lists-day 2>/dev/null)" != "$(date -u +%F)" ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then
-            node tools/sync-releases.mjs && node tools/sync-readmes.mjs && date -u +%F > .lists-day || true
+            all=yes; node tools/sync-releases.mjs || all=no; node tools/sync-readmes.mjs || all=no
+            if [ $all = yes ]; then date -u +%F > .lists-day; fi
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
