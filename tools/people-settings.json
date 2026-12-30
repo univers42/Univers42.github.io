@@ -1,0 +1,9 @@
+{
+  "_": "What GitHub cannot know. GitHub usernames only: never put a name or an e-mail address here, this file is public.",
+  "hide": [],
+  "same": { "dylan51100": "LESdylan", "jfm7au5b": "LESdylan" },
+  "machines": ["claude", "Copilot", "mistral-vibe"],
+  "ignore": ["web-flow", "ghost"],
+  "upstream": { "motionsites.ai": ["aayushsoam"], "invisibility-cloak": ["Anon4You"], "dcompose": ["Moabed21"] },
+  "credit": { "alcacere": { "libft": "b", "scripts": "b" }, "ayoubchahour2001": { "GestiON": "b" } }
+}
