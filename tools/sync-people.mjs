@@ -73,8 +73,9 @@ async function main() {
   const list = [...people].map(([login, r]) => ({ login, id: ids.get(login), since: Object.entries(r).filter(([, v]) => v[1]).map(([n, v]) => later(v[1], born.get(n))).sort()[0] || '', repos: Object.fromEntries(Object.entries(r).sort((a, b) => low(a[0]) < low(b[0]) ? -1 : 1)) }))
     .filter(p => p.id).sort((a, b) => (a.since || '9') < (b.since || '9') ? -1 : a.since === b.since && low(a.login) < low(b.login) ? -1 : 1);     // in order of arrival: nobody is ranked
   if (list.length < old.people.length / 2 && !process.argv.includes('--force')) throw new Error(`only ${list.length} people found, the old list has ${old.people.length} (use --force if that is right)`);
+  const tasks = await ask(`search/issues?per_page=1&q=${encodeURIComponent(`org:${ORG} is:issue is:open is:public no:assignee label:"good first issue"`)}`).then(r => r.list.incomplete_results ? old.tasks : r.list.total_count, () => old.tasks) ?? null;     // small tasks nobody has taken yet; null: GitHub never told us
   const bots = [...machines].map(([login, s]) => ({ login, repos: s.size })).sort((a, b) => low(a.login) < low(b.login) ? -1 : 1);
-  const body = `{"org":${JSON.stringify(ORG)},"synced":${JSON.stringify(new Date().toISOString())},"people":[\n${list.map(p => JSON.stringify(p)).join(',\n')}\n],"machines":${JSON.stringify(bots)}}\n`;
+  const body = `{"org":${JSON.stringify(ORG)},"synced":${JSON.stringify(new Date().toISOString())},"people":[\n${list.map(p => JSON.stringify(p)).join(',\n')}\n],"machines":${JSON.stringify(bots)},"tasks":${tasks}}\n`;
   await writeFile(out + '.tmp', body); await rename(out + '.tmp', out);
   console.log(`${list.length} people and ${bots.length} machines written to assets/people.json (it had ${old.people.length}), ${calls} calls.`);
   for (const p of list) for (const [r, v] of Object.entries(p.repos)) if (v[1] && v[1] < born.get(r) && Object.keys(p.repos).length === 1) console.log(`  check: ${p.login} appears only in ${r}, with work older than the repository. If that code was imported, add them to "upstream".`);
@@ -82,6 +83,6 @@ async function main() {
 // Whoever asked not to be listed leaves the old list too, even on a day GitHub does not answer.
 async function hideInOld() {
   const { hide } = JSON.parse(await readFile(at('people-settings.json'), 'utf8')), old = JSON.parse(await readFile(out, 'utf8')), gone = new Set(hide.map(n => n.toLowerCase())), left = old.people.filter(p => !gone.has(p.login.toLowerCase()));
-  if (left.length < old.people.length) await writeFile(out, `{"org":${JSON.stringify(old.org)},"synced":${JSON.stringify(old.synced)},"people":[\n${left.map(p => JSON.stringify(p)).join(',\n')}\n],"machines":${JSON.stringify(old.machines)}}\n`);
+  if (left.length < old.people.length) await writeFile(out, `{"org":${JSON.stringify(old.org)},"synced":${JSON.stringify(old.synced)},"people":[\n${left.map(p => JSON.stringify(p)).join(',\n')}\n],"machines":${JSON.stringify(old.machines)},"tasks":${old.tasks ?? null}}\n`);
 }
 main().catch(async e => { await hideInOld(); console.error(`${e.message}. The old list is kept.`); process.exit(1); });

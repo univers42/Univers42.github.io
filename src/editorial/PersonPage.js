@@ -26,7 +26,7 @@ export default function PersonPage({ person: p }) {
         {p.stories.length > SHOWN && <details className="rest"><summary>{p.stories.length - SHOWN} more {p.stories.length - SHOWN === 1 ? 'story' : 'stories'}</summary><ul>{p.stories.slice(SHOWN).map(s => <li key={s.url}><Link to={s.url}>{s.title}</Link> <span>{s.label}</span></li>)}</ul></details>}</section>}
       <section aria-labelledby="pw-h"><h2 className="p-h" id="pw-h">{p.work.length === 1 ? 'Project' : 'Projects, newest first'}</h2>
         <ul className="rows work">{p.work.slice(0, ROWS).map(row)}</ul>{p.work.length > ROWS && <details className="rest"><summary>{p.work.length - ROWS} more {p.work.length - ROWS === 1 ? 'project' : 'projects'}</summary><ul className="rows work">{p.work.slice(ROWS).map(row)}</ul></details>}</section>
-      <section className="p-next"><h2>{w ? <>Is this you? <em>Keep it fresh.</em></> : <>Is this you? <em>Say it in your words.</em></>}</h2><a className="btn lime" href={edit} target="_blank" rel="noopener">{w ? 'Change your page' : 'Write your page'}</a></section>
+      <section className="p-next" id="own"><h2>{w ? <>Is this you? <em>Keep it fresh.</em></> : <>Is this you? <em>Say it in your words.</em></>}</h2><a className="btn lime" href={edit} target="_blank" rel="noopener">{w ? 'Change your page' : 'Write your page'}</a></section>
       <Link className="then" to={personUrl(p.next)}><span>Next person</span><b>{p.next}</b></Link>
     </article>
   </Shell>;

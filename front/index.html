@@ -225,7 +225,7 @@ a.stat:hover b{color:var(--lime)}
   .wh-out li small{-webkit-line-clamp:2}
 }
 .join h2,.wall h2,.crew h2{font:800 clamp(44px,8vw,132px)/.9 var(--display);font-variation-settings:"wdth" 78;letter-spacing:-.022em;margin-top:22px;max-width:12ch}
-.wall .intro-p,.crew .intro-p{max-width:38ch;margin-top:26px;font-size:clamp(17px,1.4vw,21px)}
+.wall .intro-p{max-width:38ch;margin-top:26px;font-size:clamp(17px,1.4vw,21px)}
 summary{cursor:pointer}
 .how summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;list-style:none}
 .how summary::-webkit-details-marker{display:none}
@@ -348,38 +348,61 @@ html.px select,html.px .w-chk,html.px .w-chk input{cursor:var(--hand)}
 @media (max-width:799px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:519px){.wgrid{grid-template-columns:minmax(0,1fr)}.wc{min-height:0}}
 
-/* ---------- the crew: living pictures on a scaffold ---------- */
-.crew{background:var(--lime);color:var(--ink);padding:clamp(72px,8vw,128px) var(--pad) clamp(70px,8vw,130px);position:relative;z-index:2;--dot:var(--violet)}
-.crew h2{max-width:none}
-.crew-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 48px;align-items:end}
-.crew .intro-p{max-width:54ch}
-.crew-n{margin-top:26px;font:800 clamp(22px,2.2vw,34px)/1.1 var(--display);font-variation-settings:"wdth" 82;letter-spacing:-.02em}
-.crew-key{margin-top:26px;font-weight:600}
-#crew-all{display:none;margin-top:18px}
-.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.roles button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:700 15px/1 var(--display);cursor:pointer}
-.roles b{font:500 13px/1 var(--mono)}
-.roles button:hover{background:var(--paper)}
-.roles button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.scaffold{container-type:inline-size;margin-top:clamp(28px,3vw,44px)}
-#crew-list{--cols:7;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-right:4px solid var(--ink)}
-.mate{border-left:4px solid var(--ink);min-width:0}
-.mate>*{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;height:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.stand{position:relative;display:block;height:calc(100cqw/var(--cols)*1.2);border-bottom:10px solid var(--ink);
-  background:linear-gradient(to top right,transparent calc(50% - .8px),rgba(28,10,38,.2) 0 calc(50% + .8px),transparent 0)}
-.stand::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:4px;background:var(--coral)}
-.mate:nth-child(even) .stand{background:linear-gradient(to bottom right,transparent calc(50% - .8px),rgba(28,10,38,.2) 0 calc(50% + .8px),transparent 0)}
-.stand canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.plate{flex:1;display:flex;flex-direction:column;gap:5px;padding:9px 10px 16px}
-.plate b{font:800 16px/1.05 var(--display);font-variation-settings:"wdth" 82;letter-spacing:-.01em;overflow-wrap:anywhere}
-.plate small{font:400 13px/1.2 var(--mono)}
-.crew-n button{all:unset;cursor:pointer;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
-.crew-n button:hover{background:var(--ink);color:var(--lime)}
-.plate small{align-self:flex-start;padding:3px 6px;background:var(--lime);border:1.5px solid var(--ink);border-radius:5px;color:var(--ink)}.you .plate small{padding:0;background:none;border:0;color:inherit}
-.mate>*:hover .plate b,.mate>*:focus-visible .plate b{background:var(--ink);color:var(--lime);box-shadow:0 0 0 3px var(--ink);align-self:flex-start}
-.mate>*:focus-visible{outline:3px solid var(--violet);outline-offset:-3px}
-.crew .fine+.fine{margin-top:14px}
-.crew button:focus-visible{outline-color:var(--violet)}
+/* ---------- the crew: one group picture ---------- */
+.crew{background:var(--lime);color:var(--ink);padding:clamp(56px,5.4vw,92px) var(--pad) clamp(48px,5vw,80px);position:relative;z-index:2}
+.cr-in{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);grid-template-areas:"t pic" "step pic";grid-template-rows:1fr auto;gap:18px clamp(24px,3vw,56px);max-width:1680px;margin:0 auto}
+.cr-t{grid-area:t}.cr-step{grid-area:step}.cr-pic{grid-area:pic;align-self:start;border:2.5px solid var(--ink);border-radius:22px;background:var(--paper);padding:12px 12px 0;box-shadow:-7px 7px 0 var(--ink)}
+.crew h2{margin-top:0;font-size:clamp(44px,5.4vw,92px)}
+.crew .intro-p{max-width:34ch;margin-top:16px;font-size:clamp(17px,1.3vw,20px)}
+.pic{position:relative;overflow:hidden;border:2.5px solid var(--ink);border-radius:12px;background:var(--lilac);min-height:240px}
+.pic canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#pic-folk{position:absolute;inset:0}
+#pic-folk button{all:unset;position:absolute;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+#pic-folk button:focus-visible{outline:3px solid var(--ink)!important;outline-offset:1px!important;box-shadow:0 0 0 7px var(--lime)!important}
+.pic-tag{position:absolute;left:0;top:0;z-index:30;pointer-events:none;padding:5px 9px 6px;border:2px solid var(--ink);border-radius:8px;background:var(--lime);color:var(--ink);font:800 15px/1 var(--display);white-space:nowrap}
+#pic-me{z-index:29;background:var(--ink);color:var(--lime)}
+.pic-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 20px;padding:6px 6px 8px;font-size:17px}
+.pic-cap>span{font-weight:700}
+.pic-cap a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+.pic-cap a:hover{color:var(--violet)}
+#crew-n button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#crew-n button:hover{background:var(--ink);color:var(--lime)}
+/* the photographer, and what it says */
+.cr-step{display:grid;grid-template-columns:clamp(104px,10vw,150px) minmax(0,1fr);gap:0 20px;align-items:end}
+#cam{display:block;width:100%;height:auto;overflow:visible;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#cam .fl{opacity:0}
+#cam.flash .fl{opacity:1}
+#cam .shut{display:none}#cam.flash .shut{display:inline}#cam.flash .open{display:none}
+.step{position:relative;border:2.5px solid var(--ink);border-radius:20px;background:var(--paper);padding:15px 18px 14px}
+.step::before{content:"";position:absolute;left:-13px;bottom:58px;width:22px;height:22px;background:var(--paper);border:solid var(--ink);border-width:0 0 2.5px 2.5px;transform:skewY(28deg) rotate(45deg)}
+.step label{display:block;font:800 clamp(20px,1.6vw,25px)/1.1 var(--display);font-variation-settings:"wdth" 84;letter-spacing:-.01em}
+.step label small{display:block;margin-top:9px;font:600 15px/1.2 var(--display);letter-spacing:0}
+.step-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+.step input{flex:1 1 118px;min-width:0;height:50px;padding:0 13px;border:2px solid var(--ink);border-radius:8px;background:#fff8ec;color:var(--ink);font:600 17px/1 var(--display)}
+.step input::placeholder{color:var(--ink);opacity:.68}
+.step input[aria-invalid="true"]{border-color:#b3261e;box-shadow:0 0 0 2px #b3261e}
+.step .btn{flex:none}
+.step p{font-size:15px;line-height:1.4}.step p{margin-top:9px}
+#step-say:empty{display:none}#step-say:not(:empty)+.step-n{display:none}
+#step-say b{font-weight:800}
+#step-say a{font-weight:700;text-underline-offset:3px}
+#step-say button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:3px 0}
+#step-say button:hover,#step-say a:hover{color:var(--violet)}
+/* three ways to stay in the picture */
+.ways-h{max-width:1680px;margin:clamp(30px,3.2vw,48px) auto 0;font:800 clamp(24px,2vw,32px)/1.1 var(--display);font-variation-settings:"wdth" 82;letter-spacing:-.015em}
+.ways{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);max-width:1680px;margin:14px auto 0;padding:0}
+.ways li{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 16px;align-content:start;padding:16px 18px 18px;border:2.5px solid var(--ink);border-radius:18px;background:var(--paper);transition:transform .14s steps(3),box-shadow .14s steps(3)}
+.ways li:hover{transform:translate(4px,-4px);box-shadow:-3px 3px 0 var(--coral),-6px 6px 0 var(--violet)}
+.ways svg.w-i{grid-row:1/span 2;width:62px;height:62px;stroke:var(--ink);stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ways a.go{display:flex;align-items:center;justify-content:space-between;gap:12px;font:800 clamp(20px,1.55vw,24px)/1.1 var(--display);font-variation-settings:"wdth" 84;letter-spacing:-.01em;text-decoration:none}
+.ways a.go::before{content:"";position:absolute;inset:0;border-radius:16px}
+.ways a.go svg{flex:none;width:15px;height:15px}
+.ways p{font-size:16px;line-height:1.4}
+.ways p a{position:relative;z-index:1;font-weight:700;text-underline-offset:3px}
+.ways p a:hover{color:var(--violet)}
+.ways.call li{animation:hop .5s steps(6) backwards;animation-delay:calc(1.3s + var(--n)*.14s)}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-16px)}75%{transform:translateY(3px)}}
+.crew .how{max-width:1680px;margin-left:auto;margin-right:auto}
 .who-top{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:end;margin-top:14px}
 .who-top canvas{width:200px;height:236px;background:var(--lime);border:2px solid var(--ink);border-radius:12px;cursor:pointer}
 .who h3{font-size:clamp(30px,5vw,50px);margin:0 0 6px}
@@ -392,15 +415,22 @@ html.px select,html.px .w-chk,html.px .w-chk input{cursor:var(--hand)}
 .sh-by button{all:unset;display:inline-flex;align-items:center;gap:8px;min-height:32px;font:700 15px/1 var(--display);cursor:pointer}
 .sh-by img{width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;background:var(--lilac)}
 .sh-by button:hover{color:var(--violet)}
-@media (max-width:1099px){#crew-list{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:981px) and (max-height:820px){
+  .crew{padding-top:28px;padding-bottom:30px}.crew h2{font-size:60px}.crew .intro-p{margin-top:10px;font-size:16px}
+  .ways-h{margin-top:22px;font-size:22px}.ways{margin-top:10px}.ways li{padding:12px 15px 13px;grid-template-columns:48px minmax(0,1fr)}.ways svg.w-i{width:48px;height:48px}.ways p{font-size:15px}
+}
+@media (max-width:980px){
+  .cr-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "pic" "step";grid-template-rows:none}
+  .crew .intro-p{max-width:52ch}
+  .cr-step{max-width:620px;margin-top:8px}
+  .ways{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:760px){
-  #crew-list{grid-template-columns:repeat(3,minmax(0,1fr));border-right-width:3px}
-  .mate{border-left-width:3px}
-  .plate{padding:7px 6px 12px}
-  .plate b{font-size:13.5px;font-variation-settings:"wdth" 76}
-  .plate small{font-size:13px}
-  .long .plate b{font-size:11.5px;letter-spacing:-.035em;line-height:1.35}
-  .crew-head{grid-template-columns:minmax(0,1fr)}
+  .cr-pic{padding:8px 8px 0;border-radius:18px}
+  .cr-step{grid-template-columns:86px minmax(0,1fr);gap:0 16px}
+  .step{padding:13px 14px 12px}
+  .step .btn{flex:1 1 auto;justify-content:center}
+  .pic-cap{font-size:16px}
   .who-top{grid-template-columns:112px minmax(0,1fr);gap:14px}
   .who-top canvas{width:112px;height:132px}
   .who h3{font-size:27px}
@@ -504,8 +534,6 @@ html.px #board{cursor:var(--cur)}
   .stories-t{grid-template-columns:minmax(0,1fr)}
   .shot.wide .lens{aspect-ratio:4/3}
   .shot-t{min-height:62px}
-  #crew-list.short .mate.later{display:none}
-  #crew-all:not([hidden]){display:inline-flex}
   .w-genre{flex:1 1 100%;order:-1}
   .wbar:has(.w-more[aria-expanded="true"]){position:static}
   .w-filters{order:4}
@@ -732,20 +760,53 @@ html.px #board{cursor:var(--cur)}
 </section>
 
 <section class="crew" id="crew" aria-labelledby="crew-h">
-  <h2 class="rise" id="crew-h">Many hands, one <em>wall.</em></h2>
-  <div class="crew-head"><p class="intro-p rise">Everyone who built, reviewed or reported something, in the order they arrived. Click a picture to see their work.</p>
-  <div><p class="crew-n rise" id="crew-n"></p>
-  <div class="roles" id="crew-roles" role="group" aria-label="Show people by what they did"></div></div></div>
-  <p class="crew-key rise">A trowel means they built, a lens means they reviewed, a megaphone means they reported.</p>
-  <div class="scaffold"><ul id="crew-list" class="short">
-    <li class="mate you" id="crew-you"><a href="#join"><span class="stand"><canvas aria-hidden="true"></canvas></span><span class="plate"><b>You?</b><small>the next one</small></span></a></li>
-  </ul></div>
-  <button type="button" class="btn ink" id="crew-all" hidden></button>
-  <details class="how"><summary>Who is on this wall</summary>
+  <div class="cr-in">
+    <div class="cr-t">
+      <h2 class="rise" id="crew-h">Everyone in one <em>picture.</em></h2>
+      <p class="intro-p rise">Whoever builds, reviews or reports something stands in it. The newest work stands in front, and one place is free.</p>
+    </div>
+    <div class="cr-pic">
+      <div class="pic" id="pic"><canvas id="pic-cv" aria-hidden="true"></canvas><div id="pic-folk" role="toolbar" aria-label="The people in the picture"></div><span class="pic-tag" id="pic-tag" aria-hidden="true" hidden></span><span class="pic-tag" id="pic-me" aria-hidden="true" hidden>you</span></div>
+      <p class="pic-cap"><span id="crew-n"></span><a href="/people/" id="pic-all">See who does what</a></p>
+    </div>
+    <div class="cr-step">
+      <svg id="cam" viewBox="0 0 200 214" aria-hidden="true" focusable="false">
+        <g class="fl"><path d="M46 4l9 17 18-7-7 18 17 9-17 8 7 19-18-8-9 18-9-18-18 8 7-19-17-8 17-9-7-18 18 7z" fill="#fff8ec" stroke-width="4"/></g>
+        <path d="M84 128Q70 168 54 198M104 130v66M124 128q12 40 30 70" stroke-width="9"/>
+        <path d="M34 205q0-13 16-13 12 0 14 13zM88 205q0-13 16-13 13 0 15 13zM142 205q0-13 14-13 15 0 17 13z" fill="#fbf3e4"/>
+        <path d="M58 98Q30 92 44 62" stroke-width="9"/><path d="M22 44h48l-5 13H27z" fill="#ff6a4d"/><path d="M46 57v14"/><circle cx="45" cy="70" r="10" fill="#fbf3e4"/>
+        <path d="M140 76l30-9v52l-30-9z" fill="#1c0a26"/><path d="M150 74v38M160 71v44" stroke="#fbf3e4" stroke-width="2.6"/><rect x="168" y="62" width="18" height="62" rx="6" fill="#ff6a4d"/><path d="M186 76q10 17 0 34" fill="#d2f24b"/>
+        <rect x="58" y="52" width="84" height="80" rx="13" fill="#713fce"/><path d="M58 72q-2-34 42-30 34 3 42 18-34-8-52 0-14 8-10 34-12 6-22 0z" fill="#1c0a26"/>
+        <g class="open"><ellipse cx="103" cy="88" rx="10" ry="14" fill="#fbf3e4" stroke-width="4"/><ellipse cx="126" cy="88" rx="9" ry="14" fill="#fbf3e4" stroke-width="4"/><ellipse cx="107" cy="91" rx="4.6" ry="8" fill="#1c0a26" stroke="none"/><ellipse cx="129.500" cy="91" rx="4.200" ry="8" fill="#1c0a26" stroke="none"/></g>
+        <g class="shut"><path d="M94 90q9-9 18 0M118 90q8-9 16 0" stroke="#fbf3e4" stroke-width="5"/></g>
+        <path d="M98 110q15 14 32 0-2 17-16 17t-16-17z" fill="#1c0a26" stroke-width="4"/>
+      </svg>
+      <form class="step" id="step" novalidate>
+        <label for="step-name">That place is yours.<small>Your GitHub username</small></label>
+        <div class="step-f"><input id="step-name" name="username" type="text" placeholder="octocat" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="80" enterkeyhint="go" aria-describedby="step-say step-n"><button class="btn ink" type="submit">Show me</button></div>
+        <p id="step-say" role="status"></p>
+        <p class="step-n" id="step-n">Only a preview. Your photo comes from GitHub, and we keep nothing.</p>
+      </form>
+    </div>
+  </div>
+  <h3 class="ways-h">Three ways to stay in the picture</h3>
+  <ul class="ways" id="ways">
+    <li style="--n:0"><svg class="w-i" viewBox="0 0 60 60" aria-hidden="true"><path d="M44 8 16 21H8q-4 0-4 4v9q0 4 4 4h8l28 13z" fill="#ff6a4d"/><path d="M16 21v17M18 39l4 14h8l-4-11"/><path d="M52 22q5 8 0 16"/></svg>
+      <a class="go" href="https://github.com/Univers42/hydrawn/issues/new/choose" target="_blank" rel="noopener">Tell us what you think <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+      <p>Draw something in <a href="https://hydrawn-app.pages.dev" target="_blank" rel="noopener">Hydrawn</a>, then report a problem or an idea. No code needed. <span id="way-told"></span></p></li>
+    <li style="--n:1"><svg class="w-i" viewBox="0 0 60 60" aria-hidden="true"><path d="M5 31 30 5l13 25z" fill="#fbf3e4"/><path d="M5 31 43 30 30 5z" fill="#d2f24b"/><path d="m34 30 7 9"/><path d="m37 42 8-6 11 14q2 4-2 6t-7-1z" fill="#713fce"/></svg>
+      <a class="go" href="https://github.com/search?q=org%3AUnivers42+is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22&amp;type=issues" target="_blank" rel="noopener">Take a small task <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+      <p><span id="way-tasks">Some tasks are marked as good for a first time.</span> Write under the one you want before you start.</p></li>
+    <li style="--n:2"><svg class="w-i" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 52l4-15L42 7q3-3 7 1l3 3q4 4 1 7L23 48z" fill="#c9b6f2"/><path d="M12 37l11 11M36 13l11 11"/><path d="M8 52l2-8 6 6z" fill="#1c0a26"/><path d="M34 54h20"/></svg>
+      <a class="go" href="/write/">Write about your project <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></a>
+      <p>Open the editor of this site and see your page while you type. Once we accept it, it is in the magazine, and so are you.</p></li>
+  </ul>
+  <details class="how"><summary>Who is in the picture</summary>
+    <p>Read from public GitHub activity: commits, merged pull requests, review comments and issues. Whoever started on a project most recently stands in front, and nobody is ranked. In the front row, a trowel means they built, a lens means they reviewed, a megaphone means they reported.</p>
     <p id="crew-bots" hidden></p>
-    <p>Read from public GitHub activity: commits, merged pull requests, review comments and issues. Usernames and pictures are the ones people chose there, and nobody is ranked. Someone is missing, or you would rather not be listed? <a href="https://github.com/orgs/Univers42/discussions/3" target="_blank" rel="noopener">Tell us</a> and we will change it.</p>
+    <p>Usernames and pictures are the ones people chose on GitHub. Someone is missing, or you would rather not be listed? <a href="https://github.com/orgs/Univers42/discussions/3" target="_blank" rel="noopener">Tell us</a> and we will change it.</p>
   </details>
-  <noscript><p class="fine">The crew is drawn by a script. Contributors are also listed on each repository's page on <a href="https://github.com/orgs/Univers42/repositories">GitHub</a>.</p></noscript>
+  <noscript><p class="fine">The picture is drawn by a script. Everybody is also on <a href="/people/">the page about people</a>.</p></noscript>
 </section>
 
 <section class="join" id="join">
@@ -757,13 +818,13 @@ html.px #board{cursor:var(--cur)}
         <a class="btn lime" href="https://github.com/orgs/Univers42/discussions/3" target="_blank" rel="noopener">Say hello on GitHub <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
         <a class="btn out" href="https://discord.gg/hGDRBpndNu" target="_blank" rel="noopener">Discord <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
       </div>
-      <h3 class="steps-h">Four steps to your first contribution</h3>
+      <details class="how"><summary>Four steps to your first contribution</summary>
       <ol class="steps">
         <li><span><a href="https://discord.gg/hGDRBpndNu" target="_blank" rel="noopener">Meet the community</a> and tell us what you are interested in.</span></li>
         <li><span><a href="https://github.com/orgs/Univers42/repositories" target="_blank" rel="noopener">Explore the repositories</a> and find a problem you care about.</span></li>
         <li><span><a href="https://github.com/orgs/Univers42/discussions/3" target="_blank" rel="noopener">Introduce yourself</a> or <a href="https://github.com/search?q=org%3AUnivers42+is%3Aopen+is%3Aissue&type=issues" target="_blank" rel="noopener">find an open issue</a>.</span></li>
         <li><span>Agree on the scope with the maintainers, and make your first contribution.</span></li>
-      </ol>
+      </ol></details>
     </div>
     <div class="seal rise">
       <img src="assets/emblem.jpg" alt="The Univers42 emblem: six cartoon faces sharing one fruit-shaped planet with a ring and a 42 badge" width="800" height="800" loading="lazy">
@@ -869,7 +930,7 @@ const layer = { quiet: false, going: false,               // quiet: this change 
   open(d, url) { if (d.open) history.replaceState({ layer: 1 }, '', url || location.href); else { this.from = document.activeElement; if (this.going) history.replaceState(null, '', url || location.href); else { history.pushState({ layer: 1 }, '', url || location.href); d.pushed = true; } d.showModal(); } },
   swap(d, fn) { d.pushed = false; d.kept = true; d.addEventListener('close', fn, { once: true }); d.close(); },      // the window makes way for what it led to
   closed(d) { const kept = d.kept || d.gone; d.kept = d.gone = false; if (!d.pushed) return kept; d.pushed = false; this.quiet = true; history.back(); return true; } };
-addEventListener('popstate', () => { const d = document.querySelector('dialog[open]'), back = d || layer.quiet ? layer.from : null; if (d) { d.pushed = false; d.gone = true; layer.quiet = !/[?&]p=/.test(location.hash); d.close(); } else if (layer.quiet && /[?&]p=/.test(location.hash)) history.replaceState(null, '', location.hash.replace(/([?&])p=[^&]*&?/, '$1').replace(/[?&]$/, '')); setTimeout(() => { layer.quiet = false; if (back && back.isConnected && !document.querySelector('dialog[open]')) back.focus({ preventScroll: true }); }, 0); });   // the browser may move the focus to the section named in the address: give it back
+addEventListener('popstate', () => { const d = document.querySelector('dialog[open]'); let back = d || layer.quiet ? layer.from : null; if (d) { d.pushed = false; d.gone = true; layer.quiet = !/[?&]p=/.test(location.hash); d.close(); } else if (layer.quiet && /[?&]p=/.test(location.hash)) history.replaceState(null, '', location.hash.replace(/([?&])p=[^&]*&?/, '$1').replace(/[?&]$/, '')); setTimeout(() => { layer.quiet = false; if (back && !back.isConnected && back.dataset.who != null) back = $$('#pic-folk button').find(x => x.dataset.who === back.dataset.who); if (back && back.isConnected && !document.querySelector('dialog[open]')) back.focus({ preventScroll: true }); }, 0); });   // the browser may move the focus to the section named in the address: give it back
 
 /* ================= art ================= */
 // Each drawing is an SVG in assets/ with an "ink" path and a "cream" path, traced from the original illustrations.
@@ -2142,16 +2203,15 @@ hub.stillWheel = () => { if (spin.pick < 0) choose(day, true); };
 const OLDER = { '#hydrawn': 'hydrawn', '#polish': 'polish', '#fdf': 'fdf', '#ctl': '42ctl' }[location.hash]; if (OLDER) location.replace(`/projects/${OLDER}/`);   // links to the four cards that used to be here
 if (/^#(wheel|launchpad)$/.test(location.hash)) requestAnimationFrame(() => root.scrollIntoView());
 }
-/* ================= the crew: everyone who laid a brick, held a lamp to one, or told us one was loose =================
+/* ================= the crew: everyone who built, reviewed or reported something =================
    assets/people.json (written by tools/sync-people.mjs) lists GitHub usernames, what they did and since when. Each person is
    a living picture: their own GitHub photo, untouched, in a frame with legs, gloves and a hat. The username decides the hat,
    the colours and the signature move, so they stay the same on every visit and a newcomer gets theirs without any work. */
 {
-const box = $('#crew-list'), whoEl = $('#who'), rolesEl = $('#crew-roles'), GH = 'https://github.com/';
-const crew = { all: [], shown: [], role: '', open: '', seen: [], next: 0, big: null };
+const whoEl = $('#who'), GH = 'https://github.com/';
+const crew = { all: [], open: '', big: null, me: null, place: null, more: 0, again: 0, turn: 0 };
 const e42 = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ROLES = { b: ['Built', 'builds'], r: ['Reviewed', 'reviews'], t: ['Reported', 'reports'] };
-const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 const hash = v => { let h = 2166136261; for (const c of v) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const month = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '';
 const TONES = [[VIOLET, CORAL], [CORAL, VIOLET], [LILAC, INK], [PAPER, CORAL], [INK, VIOLET], [VIOLET, LILAC], [CORAL, PAPER]];
@@ -2196,9 +2256,9 @@ function prop(kind, x, y) {                               // what the left hand 
   else { ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-3, -13); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-14, -14); ctx.lineTo(8, -17); ctx.lineTo(-8, -42); ctx.closePath(); inked(PAPER); }
   ctx.restore();
 }
-function figure(m, pose, time) {
+function figure(m, pose, time, behind) {                    // behind: true from the second row of the picture on, where hands carry nothing; undefined when somebody is alone in their window, with a pile of bricks
   const q = { ...REST, ...pose }, [col, hatCol] = m.tone;
-  if (m.bricks) { const n = Math.min(m.bricks, 11); for (let i = 0; i < n; i++) slab(-62 + (i % 2 ? 3 : -2), -i * 11, i % 4 === 3 ? VIOLET : i % 4 === 1 ? CORAL : PAPER, 28); }   // one brick for each project, up to eleven
+  if (m.bricks && behind === undefined) { const n = Math.min(m.bricks, 11); for (let i = 0; i < n; i++) slab(-62 + (i % 2 ? 3 : -2), -i * 11, i % 4 === 3 ? VIOLET : i % 4 === 1 ? CORAL : PAPER, 28); }   // one brick for each project, up to eleven
   ctx.save(); ctx.translate(q.x + 9, q.y); ctx.scale(1, q.sy); ctx.translate(0, -80); ctx.rotate(q.r * Math.PI / 180); ctx.translate(0, 80);
   for (const [f, hip] of [[q.a, -14], [q.b, 14]]) { limb(hip, -60, f[0], f[1] - 8, hip * 1.9, -32); ctx.beginPath(); ctx.ellipse(f[0] + (hip > 0 ? 6 : -6), f[1] - 6, 14, 7.5, 0, 0, TAU); inked(m.shoe, 3); }
   ctx.save(); ctx.scale(Math.abs(q.turn) < .06 ? .06 : Math.abs(q.turn), 1);
@@ -2211,105 +2271,187 @@ function figure(m, pose, time) {
   ctx.restore();
   ctx.save(); ctx.translate(q.hat[0], -146 + q.hat[1]); ctx.rotate(q.hat[2] * Math.PI / 180); m.hat(hatCol, reduce ? 0 : time); ctx.restore();
   limb(-42, -98, q.l[0], q.l[1], -70, -98 + (q.l[1] + 98) * .2 + 14); limb(42, -98, q.rh[0], q.rh[1], 70, -98 + (q.rh[1] + 98) * .2 + 14);
-  if (q.juggle == null) prop(m.prop, q.l[0], q.l[1]);
+  if (q.juggle == null && m.prop && !behind) prop(m.prop, q.l[0], q.l[1]);
   mitt(q.l[0], q.l[1], -1); mitt(q.rh[0], q.rh[1], 1);
   if (q.juggle != null) for (let i = 0; i < 3; i++) { const f = (q.juggle * 3 + i / 3) % 1, out = (Math.floor(q.juggle * 3 + i / 3) % 2) * 2 - 1; slab(out * lerp(-58, 58, f), -92 - 78 * Math.sin(Math.PI * f), [CORAL, PAPER, VIOLET][i], 22); }
   ctx.restore();
 }
-function drawPerson(m, cv, g, time) {
+function drawPerson(m, cv, g, time) {                     // one person alone, in their window
   const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-  const sc = h / 206, old = ctx; ctx = g;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); ctx.translate(w / 2, h); ctx.scale(sc, sc);
-  let pose = reduce ? {} : idle((time / 1.7 + m.off) % 1, m.off > .5);
-  if (m.at >= 0) { const p = (time - m.at) / 1.6; if (p >= 1) m.at = -1; else if (p >= 0) pose = m.move[1](p); }
-  const up = reduce ? 1 : m.pop < 0 ? 0 : back(seg(time, m.pop, m.pop + .5));      // they come up from behind the plank
-  if (up > 0) { ctx.translate(0, (1 - up) * 215); figure(m, pose, time); }
-  ctx = old;
+  const sc = h / 206, old = ctx; ctx = g; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); ctx.translate(w / 2, h); ctx.scale(sc, sc); figure(m, poseNow(m, time), time); ctx = old;
 }
-function drawYou(m, cv, g, time) {                        // the empty place: a hand pencils in the next frame, over and over
-  const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
-  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-  const sc = h / 206, old = ctx, oW = W, oH = H; ctx = g; W = w / sc; H = 206;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); ctx.scale(sc, sc);
-  const x = Math.min(W / 2, 87) - 43, y = 58, k = reduce ? 1 : clamp((time % 5) / 3.2), len = 86 * 4;
-  const pt = d => d < 86 ? [x + d, y] : d < 172 ? [x + 86, y + d - 86] : d < 258 ? [x + 258 - d, y + 86] : [x, y + 344 - d];
-  ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 2.5; ctx.setLineDash([2, 8]); ctx.strokeRect(x, y, 86, 86); ctx.setLineDash([]);
-  ctx.lineWidth = 5; ctx.beginPath(); for (let d = 0; d <= len * k; d += 4) { const p = pt(Math.min(d, len - .01)); ctx[d ? 'lineTo' : 'moveTo'](p[0], p[1]); } ctx.stroke();
-  ctx.fillStyle = INK; ctx.font = '800 50px "Bricolage Grotesque", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', x + 43, y + 46);
-  limb(x + 29, y + 87, x + 26, 198, x + 16, y + 115); limb(x + 57, y + 87, x + 60, 198, x + 70, y + 115);
-  for (const [fx, d] of [[x + 26, -6], [x + 60, 6]]) { ctx.beginPath(); ctx.ellipse(fx + d, 200, 14, 7.5, 0, 0, TAU); inked(PAPER, 3); }
-  const e = pt(Math.min(len * k, len - .01)); pencilHand(e[0], e[1], .2);
-  ctx = old; W = oW; H = oH;
+function poseNow(m, time) {
+  if (reduce) return {};
+  if (m.at >= 0) { const p = (time - m.at) / 1.6; if (p >= 1) m.at = -1; else if (p >= 0) return m.move[1](p); }
+  return idle((time / 1.7 + m.off) % 1, m.off > .5);
+}
+function emptyPlace(time) {                               // the place in the middle of the front row: a pencil draws the frame, over and over
+  const k = reduce ? 1 : clamp((time % 6) / 3.4), x = -43, y = -145, n = 86, at = d => d < n ? [x + d, y] : d < 2 * n ? [x + n, y + d - n] : d < 3 * n ? [x + 3 * n - d, y + n] : [x, y + 4 * n - d];
+  ctx.fillStyle = LIME; ctx.fillRect(x, y, n, n); ctx.strokeStyle = INK; ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.setLineDash([2, 9]); ctx.strokeRect(x, y, n, n);
+  for (const f of [-1, 1]) { ctx.beginPath(); ctx.moveTo(f * 14, -59); ctx.quadraticCurveTo(f * 25, -32, f * 17, -8); ctx.moveTo(f * 42, -98); ctx.quadraticCurveTo(f * 70, -88, f * 60, -68); ctx.stroke(); ctx.beginPath(); ctx.ellipse(f * 22, -6, 14, 7.5, 0, 0, TAU); ctx.stroke(); } ctx.setLineDash([]);
+  ctx.lineWidth = 5; ctx.beginPath(); for (let d = 0; d <= 4 * n * k; d += 4) { const p = at(Math.min(d, 4 * n - .01)); ctx[d ? 'lineTo' : 'moveTo'](p[0], p[1]); } ctx.stroke();
+  ctx.fillStyle = INK; ctx.font = '800 34px "Bricolage Grotesque", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('You?', 0, -100);
+  if (k < 1) { const [px, py] = at(Math.min(4 * n * k, 4 * n - .01)); ctx.save(); ctx.translate(px, py); ctx.rotate(Math.atan2(py + 118, px)); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(13, -6); ctx.lineTo(13, 6); ctx.closePath(); inked(PAPER, 2.6); rr(13, -6, 40, 12, 2); inked(CORAL, 2.6); rr(53, -6, 9, 12, 3); inked(VIOLET, 2.6); ctx.restore(); }
+}
+
+/* ================= the group picture =================
+   Everybody stands on benches, like in a class photo. Whoever started on a project most recently stands in front, and the
+   middle of the front row is kept free for the visitor. The picture chooses its own rows: with more people the rows get
+   longer and higher, never beyond one screen, and what does not fit any more is said under the picture. */
+const pic = $('#pic'), picCv = $('#pic-cv'), picG = picCv.getContext('2d'), folk = $('#pic-folk'), tag = $('#pic-tag'), FLOOR = 15;
+const shot = { rows: [], w: 0, h: 0, on: false, born: -1, flash: -1, over: null, star: null, next: 0 };
+const now = () => performance.now() / 1000, lately = m => Object.values(m.repos).reduce((a, v) => v[1] > a ? v[1] : a, m.since || '');
+const inPicture = () => crew.all.filter(m => m.spot);
+function photo(m, px = 160) { if (m.asked || !m.id) return; m.asked = true; const i = new Image(); i.decoding = 'async'; i.onload = () => { m.img = i; dirty = true; }; i.src = hub.face(m, px); }
+
+function rowsFor(n, w) {                                  // n people beside the visitor: try every length of the front row and keep the best picture
+  const small = w < 560, aim = small ? 262 : clamp(w * .48, 300, 420), least = small ? 25 : 31; let best = null;
+  for (let c0 = 3; c0 <= 15; c0 += 2) {
+    const s0 = Math.min(w / ((c0 + .4) * 118), 1.15), rows = [{ c: c0, s: s0, y: 0, n: Math.min(n, c0 - 1) + 1 }]; let left = n + 1 - rows[0].n;
+    while (left > 0) {
+      const a = rows[rows.length - 1], s = s0 * Math.pow(.93, rows.length); let c = Math.floor(w / (100 * s)); if (c % 2 === a.c % 2) c--;     // odd and even in turn, so that everybody looks between two heads
+      if (s * 86 < least) break; rows.push({ c, s, y: a.y + 145 * a.s - 70 * s, n: Math.min(left, c) }); left -= Math.min(left, c);
+    }
+    const top = rows[rows.length - 1], under = rows[rows.length - 2]; if (under && top.n < 3) { const more = Math.min(3 - top.n, under.n - 3); if (more > 0) { under.n -= more; top.n += more; } }      // nobody stands up there alone
+    const h = top.y + 192 * top.s, cost = Math.abs(h - aim) / aim + (h > aim * 1.12 ? .5 : 0) + (left ? .5 + left / n : 0);
+    if (!best || cost < best.cost) best = { cost, rows, h, left };
+  }
+  return best;
+}
+function arrange() {
+  const w = pic.clientWidth; if (!w || !crew.all.length) return;
+  const me = crew.me, others = crew.all.filter(m => m !== me).sort((a, b) => lately(a) < lately(b) ? 1 : lately(a) > lately(b) ? -1 : a.since < b.since ? 1 : -1), { rows, h, left } = rowsFor(others.length, w);
+  for (const m of crew.all) m.spot = null; let i = 0;
+  shot.w = w; shot.h = Math.round(h + FLOOR + 14); pic.style.height = shot.h + 'px';
+  shot.rows = rows.map((r, k) => {                        // from the middle outwards
+    const cell = Math.min(w / (r.c + .4), (k ? 112 : 118) * r.s), list = [];
+    for (let j = 0; j < r.n; j++) {
+      const off = r.c % 2 ? (j % 2 ? 1 : -1) * Math.ceil(j / 2) : (j % 2 ? -1 : 1) * (Math.floor(j / 2) + .5), m = k || j ? others[i++] : me || crew.place;
+      m.spot = { k, x: w / 2 + off * cell + (k || j ? (m.off - .5) * 7 * r.s : 0), y: r.y, s: r.s * (k || j ? .96 + m.off * .07 : 1) }; list.push(m);
+    }
+    return { ...r, k, list: list.sort((a, b) => a.spot.x - b.spot.x) };
+  });
+  crew.more = left; const keep = document.activeElement && document.activeElement.closest('#pic-folk') ? document.activeElement.dataset.who : null;
+  folk.innerHTML = shot.rows.flatMap(r => r.list).map(m => { const { k, x, y, s } = m.spot, t = shot.h - FLOOR - y - 178 * s; return `<button type="button" tabindex="-1" data-who="${m.place ? '' : e42(m.login)}" aria-label="${m.place ? 'The empty place. Step into the picture' : e42(m.login) + (m === me ? ', you' : '')}" style="left:${(x - 45 * s).toFixed(1)}px;top:${t.toFixed(1)}px;width:${(90 * s).toFixed(1)}px;height:${((k ? 122 : 176) * s).toFixed(1)}px;z-index:${20 - k}"></button>`; }).join('');
+  const b = $$('button', folk), first = b.find(x => keep != null && x.dataset.who === keep) || b.find(x => x.dataset.who === (me ? me.login : '')); if (first) { first.tabIndex = 0; if (keep != null) first.focus({ preventScroll: true }); }
+  folk.setAttribute('aria-label', `${crew.all.length - left} people in the picture. The arrow keys go from one to the next`);
+  for (const r of shot.rows) for (const m of r.list) { if (shot.on) photo(m); if (shot.born >= 0 && m.pop < 0) m.pop = 0; } dirty = true;
+}
+const personAt = b => b.dataset.who ? hub.people.get(b.dataset.who.toLowerCase()) || crew.me : crew.place;
+
+function drawPicture(time) {
+  const { w, h, rows } = shot; if (!w) return; const cw = Math.round(w * dpr), ch = Math.round(h * dpr); if (picCv.width !== cw || picCv.height !== ch) { picCv.width = cw; picCv.height = ch; }
+  const old = ctx, ground = h - FLOOR; ctx = picG; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = LILAC; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#d8caf6'; ctx.beginPath(); ctx.arc(w / 2, ground - h * .36, h * .56, 0, TAU); ctx.fill();                     // a painted moon with a ring, the backdrop of the studio
+  ctx.strokeStyle = '#d8caf6'; ctx.lineWidth = Math.max(5, h * .025); ctx.beginPath(); ctx.ellipse(w / 2, ground - h * .36, h * .98, h * .2, -.16, 0, TAU); ctx.stroke();
+  for (let k = rows.length - 1; k >= 0; k--) {
+    const r = rows[k], base = ground - r.y;
+    for (const m of r.list) {
+      const { x, s } = m.spot, up = reduce || shot.born < 0 && !shot.on ? 1 : m.pop < 0 ? 0 : back(seg(time, m.pop, m.pop + .5)); if (up <= 0) continue;
+      ctx.save(); ctx.translate(x, base + (1 - up) * 200 * s); ctx.scale(s, s); if (m.place) emptyPlace(time); else figure(m, poseNow(m, time), time, k > 0); ctx.restore();
+    }
+    if (k) {                                              // the bench they stand on hides whoever is still climbing up
+      const a = r.list[0].spot.x - 58 * r.s, b = r.list[r.list.length - 1].spot.x + 58 * r.s; ctx.fillStyle = '#b39de8'; ctx.fillRect(a, base, b - a, h); ctx.fillStyle = INK; ctx.fillRect(a, base, b - a, 7); ctx.fillStyle = CORAL; ctx.fillRect(a + 3, base + 2.4, b - a - 6, 2.4); ctx.fillStyle = INK; ctx.fillRect(a, base, 3, h); ctx.fillRect(b - 3, base, 3, h);
+      ctx.fillStyle = 'rgba(201,182,242,.1)'; ctx.fillRect(0, 0, w, h);      // the further back, the paler
+    } else { ctx.fillStyle = INK; ctx.fillRect(0, ground, w, 4); ctx.fillStyle = PAPER; ctx.fillRect(0, ground + 4, w, h); }
+  }
+  const f = shot.flash >= 0 && !reduce ? (time - shot.flash) / .55 : 1; if (f >= 0 && f < 1) { ctx.globalAlpha = .9 * (1 - f) * (1 - f); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1; }
+  $('#cam').classList.toggle('flash', f >= 0 && f < .7); ctx = old;
+}
+const mine = $('#pic-me');
+function nameTag(tag, m, text) {                           // one name at a time: whoever you point at, or whoever is showing off
+  if (!m || !m.spot) { tag.hidden = true; return; } if (tag.textContent !== text) tag.textContent = text; tag.hidden = false;
+  const half = tag.offsetWidth / 2 + 4, y = shot.h - FLOOR - m.spot.y - 190 * m.spot.s; tag.style.transform = `translate(${clamp(m.spot.x, half, shot.w - half).toFixed(1)}px,${Math.max(30, y).toFixed(1)}px) translate(-50%,-100%)`;
 }
 
 /* ---- the page's loop calls this twelve times a second ---- */
 crewDraw = time => {
-  if (!reduce && crew.seen.length && time > crew.next && !whoEl.open) { const m = crew.seen[Math.floor(Math.random() * crew.seen.length)]; crew.next = time + .8 + Math.random() * .7; if (m.login && m.at < 0 && m.pop >= 0 && time > m.pop + 1) m.at = time; }   // somebody is always showing off
-  for (const m of crew.seen) if (!m.li.hidden) (m.login ? drawPerson : drawYou)(m, m.cv, m.g, time);
+  if (shot.on) {
+    const wait = whoEl.open || shot.over; if (!reduce && !wait && time > shot.next) { const l = inPicture().filter(m => m.spot.k < 3 && m.at < 0); shot.star = l[Math.floor(Math.random() * l.length)] || null; if (shot.star) shot.star.at = time; shot.next = time + 2.8 + Math.random(); }
+    if (reduce || shot.star && shot.star.at < 0) shot.star = null; const who = shot.over || shot.star; nameTag(tag, who && !who.place && who !== crew.me ? who : null, who ? who.login : ''); nameTag(mine, crew.me, 'you'); drawPicture(time);
+  }
   if (whoEl.open && crew.big) { const m = crew.big; if (!reduce && m.at < 0 && time > crew.again) { m.at = time; crew.again = time + 4.2; } drawPerson(m, $('#who-cv'), $('#who-cv').getContext('2d'), time); }
 };
-const now = () => performance.now() / 1000;
-function photo(m) { if (m.asked) return; m.asked = true; const i = new Image(); i.decoding = 'async'; i.onload = () => { m.img = i; dirty = true; }; i.src = hub.face(m, 160); }
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
-  let n = 0; for (const e of es) {
-    const m = e.target.m; m.on = e.isIntersecting; if (!m.on) continue;
-    if (m.login) photo(m); if (m.pop < 0) m.pop = now() + .1 + (n++) * .055;
-  }
-  crew.seen = [...crew.all, you].filter(m => m.on); dirty = true;
-}, { rootMargin: '-20px 0px' }) : null;
-const you = { li: $('#crew-you'), pop: 0, at: -1 }; you.cv = $('canvas', you.li); you.g = you.cv.getContext('2d'); you.li.m = you;
+function takePicture() {                                  // they climb up, row after row, and then: click
+  const t = now(); shot.born = t; let i = 0; for (const r of [...shot.rows].reverse()) for (const m of r.list) m.pop = reduce ? 0 : t + .1 + (shot.rows.length - 1 - r.k) * .16 + (i++ % 7) * .035; shot.flash = reduce ? -1 : t + 1.5; shot.next = t + 3;
+}
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { for (const e of es) { shot.on = e.isIntersecting; if (!shot.on) continue; for (const m of inPicture()) photo(m); if (shot.born < 0) takePicture(); dirty = true; } }, { rootMargin: '-60px 0px' }) : null;
+addEventListener('resize', () => { if (pic.clientWidth !== shot.w) arrange(); });
 
-function fit() {                                          // the empty place takes whatever is left of the last row
-  const cols = getComputedStyle(box).gridTemplateColumns.split(' ').length, n = box.classList.contains('short') && cols === 3 ? Math.min(12, crew.shown.length) : crew.shown.length, left = cols - n % cols;
-  box.style.setProperty('--cols', cols); you.li.style.gridColumn = 'span ' + left; dirty = true;
+folk.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (!b || !fine) return; const m = personAt(b); shot.over = m; if (m && m.login && m.at < 0 && !reduce) m.at = now(); dirty = true; });
+folk.addEventListener('pointerleave', () => { shot.over = null; dirty = true; });
+folk.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; shot.over = personAt(e.target); dirty = true; });
+folk.addEventListener('focusout', () => { shot.over = null; dirty = true; });
+folk.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (!b.dataset.who || personAt(b).guest) { stepIn.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); nameEl.focus({ preventScroll: true }); } else openWho(personAt(b)); });
+folk.addEventListener('keydown', e => {                    // the nearest person in the direction of the arrow
+  const v = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key], b = e.target.closest('button'); if (!v || !b) return; e.preventDefault();
+  const all = $$('button', folk), a = personAt(b).spot; let best = null, near = 1e9;
+  for (const x of all) { const s = personAt(x).spot, dx = s.x - a.x, dk = s.k - a.k; if (v[0] ? dk || dx * v[0] <= 0 : dk !== v[1]) continue; const d = Math.abs(dx); if (d < near) { near = d; best = x; } }
+  if (best) { b.tabIndex = -1; best.tabIndex = 0; best.focus({ preventScroll: true }); }
+});
+
+function dress(p) {                                       // the username decides the hat, the colours and the move
+  const h = hash(p.login), kinds = [...new Set(Object.values(p.repos).map(v => v[0]).join(''))].join('');
+  return Object.assign(p, { kinds, bricks: Object.values(p.repos).filter(v => v[0].includes('b')).length, move: MOVES[h % MOVES.length], hat: HATS[(h >>> 5) % HATS.length], tone: TONES[(h >>> 9) % TONES.length], round: [8, 18, 43][(h >>> 13) % 3], shoe: [INK, CORAL, VIOLET, PAPER][(h >>> 16) % 4], off: (h >>> 20) % 100 / 100, prop: kinds.includes('r') ? 'r' : kinds.includes('b') ? 'b' : kinds ? 't' : '', pop: shot.born < 0 ? -1 : 0, at: -1 });
 }
-const newest = list => { const m = list[list.length - 1]; return m && Date.now() - Date.parse(m.since) < 30 * 864e5 ? m : null; };   // whoever arrived last, for a month
-const allB = $('#crew-all'); allB.addEventListener('click', () => { const next = crew.shown[11]; box.classList.replace('short', 'full'); allB.hidden = true; fit(); if (next) next.li.firstChild.focus(); });   // a phone starts with twelve people, and the newest is always one of them
-function show(role) {
-  crew.role = role; crew.shown = crew.all.filter(m => !role || m.kinds.includes(role));
-  const fresh = newest(crew.shown), twelve = crew.shown.length <= 12 ? crew.shown : [...crew.shown.slice(0, fresh ? 11 : 12), ...(fresh ? [fresh] : [])];
-  for (const m of crew.all) { m.li.classList.toggle('later', !twelve.includes(m)); m.li.hidden = !crew.shown.includes(m); if (!reduce) m.pop = -1; if (io) { io.unobserve(m.li); if (!m.li.hidden) io.observe(m.li); } }
-  $$('button', rolesEl).forEach(b => b.setAttribute('aria-pressed', b.dataset.r === role)); allB.hidden = !box.classList.contains('short') || crew.shown.length <= 12; allB.textContent = `Show all ${crew.shown.length}`; fit();
-}
+crew.place = { place: true, repos: {}, off: .5, pop: -1, at: -1 };
 function build(data) {
-  for (const m of crew.all) { if (io) io.unobserve(m.li); m.li.remove(); }
-  crew.all = [...hub.people.values()].map(p => {
-    const h = hash(p.login), kinds = [...new Set(Object.values(p.repos).map(v => v[0]).join(''))].join(''), bricks = Object.values(p.repos).filter(v => v[0].includes('b')).length;
-    return Object.assign(p, { kinds, bricks, move: MOVES[h % MOVES.length], hat: HATS[(h >>> 5) % HATS.length], tone: TONES[(h >>> 9) % TONES.length], round: [8, 18, 43][(h >>> 13) % 3], shoe: [INK, CORAL, VIOLET, PAPER][(h >>> 16) % 4], off: (h >>> 20) % 100 / 100, prop: kinds.includes('r') ? 'r' : kinds.includes('b') ? 'b' : 't', pop: -1, at: -1 });
-  });
-  crew.all.forEach(m => {
-    const li = document.createElement('li'); li.className = 'mate' + (m.login.length > 13 ? ' long' : ''); li.m = m; m.li = li;
-    li.innerHTML = `<button type="button"><span class="stand"><canvas aria-hidden="true"></canvas></span><span class="plate"><b>${e42(m.login)}</b>${Date.now() - Date.parse(m.since) < 14 * 864e5 ? '<small>new here</small>' : ''}</span></button>`;
-    m.cv = $('canvas', li); m.g = m.cv.getContext('2d'); box.insertBefore(li, you.li);
-    li.firstChild.addEventListener('click', () => openWho(m)); if (fine) li.addEventListener('pointerenter', () => { if (m.at < 0 && !reduce) m.at = now(); });
-    if (!io) { m.on = true; m.pop = 0; photo(m); }
-  });
-  const n = crew.all.length, count = k => crew.all.filter(m => m.kinds.includes(k)).length;
-  rolesEl.innerHTML = [['', 'Everyone', n], ...Object.entries(ROLES).map(([k, v]) => [k, v[0], count(k)])].filter(x => x[2]).map(([k, t, c]) => `<button type="button" data-r="${k}" aria-pressed="${!k}">${t} <b>${c}</b></button>`).join('');
-  const last = newest(crew.all); $('#crew-n').innerHTML = `${n} people so far. ` + (last ? `Welcome, <button type="button">${e42(last.login)}</button>.` : 'The next one is you.'); if (last) $('#crew-n button').addEventListener('click', () => openWho(last));
-  $('#crew-you small').textContent = 'the ' + nth(n + 1); $('#st-crew').dataset.n = $('#st-crew').textContent = n; $('#bar-crew').hidden = false;
-  if (data.machines && data.machines.length) { $('#crew-bots').hidden = false; $('#crew-bots').innerHTML = `Also on site, without a picture: ${data.machines.length} machines (${data.machines.map(b => e42(b.login)).join(', ')}).`; }
-  if (io) io.observe(you.li); else crew.seen = [...crew.all, you], you.on = true;
-  show('');
+  const fresh = crew.all.length ? [...hub.people.values()].filter(p => !crew.all.includes(p)) : []; crew.all = [...hub.people.values()].map(p => crew.all.includes(p) ? p : dress(p));
+  const n = crew.all.length, told = crew.all.filter(m => m.kinds.includes('t')).length, last = crew.all[n - 1], isNew = Date.now() - Date.parse(last.since) < 30 * 864e5;
+  $('#crew-n').innerHTML = `${n} people so far. ` + (isNew ? `Welcome, <button type="button">${e42(last.login)}</button>.` : 'The next one is you.'); if (isNew) $('#crew-n button').addEventListener('click', () => openWho(last));
+  $('#st-crew').dataset.n = $('#st-crew').textContent = n; $('#bar-crew').hidden = false; $('#way-told').textContent = `${told} of the ${n} people here reported something.`;
+  if (data.tasks != null) $('#way-tasks').textContent = !data.tasks ? 'Every small task is taken right now, so look again soon.' : data.tasks === 1 ? '1 task is marked as good for a first time.' : `${data.tasks} tasks are marked as good for a first time.`;
+  if (data.machines && data.machines.length) { $('#crew-bots').hidden = false; $('#crew-bots').innerHTML = `Not in the picture: ${data.machines.length} machines that also work here (${data.machines.map(b => e42(b.login)).join(', ')}).`; }
+  const guest = crew.me ? { name: crew.me.login, guest: crew.me.guest } : remembered(); if (guest && guest.guest && hub.people.has(guest.name.toLowerCase())) { become(hub.people.get(guest.name.toLowerCase()), true); greet(true); shot.flash = reduce ? -1 : now() + .6; nameEl.value = guest.name; } else arrange();     // a guest who contributed since they stepped in is one of us now
+  for (const m of fresh) if (m.spot && shot.born >= 0 && !reduce) m.pop = now() + .2;
+  $('#pic-all').textContent = crew.more ? `See all ${n} people` : 'See who does what'; if (io) io.observe(pic); else { shot.on = true; takePicture(); }
 }
-rolesEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(b.dataset.r); say(`${crew.shown.length} people shown`); } });
-addEventListener('resize', fit);
+
+/* ---- the visitor steps in: their own picture, their own hat, and three ways to stay ---- */
+const stepIn = $('#step'), nameEl = $('#step-name'), stepSay = $('#step-say'), waysEl = $('#ways'), MINE = 'u42.me';
+const keepMe = m => { try { if (m) localStorage.setItem(MINE, (m.guest ? '?' : '') + m.login); else localStorage.removeItem(MINE); } catch (e) {} };     // a question mark: not in the picture yet
+const remembered = () => { let v = ''; try { v = localStorage.getItem(MINE) || ''; } catch (e) {} return /^\??[a-z\d-]{1,39}$/i.test(v) ? { name: v.replace('?', ''), guest: v[0] === '?' } : null; };
+function greet(arrived) {
+  const m = crew.me; stepIn.classList.toggle('in', !!m); waysEl.classList.toggle('call', !!(m && m.guest)); if (!m) { stepSay.innerHTML = ''; return; }
+  const page = `/people/${encodeURIComponent(m.login.toLowerCase())}/`, own = m.justNow || (DATA.wrote || []).includes(m.login.toLowerCase());
+  stepSay.innerHTML = m.guest ? `<b>There you are.</b> You would be number ${crew.all.length + 1}. Now pick one of the three ways below, and you stay. ` : `<b>${arrived ? 'You made it!' : 'You are in the picture.'}</b> Number ${crew.all.indexOf(m) + 1}${m.since ? `, since ${month(m.since)}` : ''}. ${own ? '' : `<a href="${page}#own">Write your own page</a> `}`;
+  stepSay.insertAdjacentHTML('beforeend', '<button type="button" data-out>Not you?</button>');
+}
+function become(m, quiet) {
+  crew.turn++; crew.me = m; keepMe(m); nameEl.removeAttribute('aria-invalid'); arrange(); greet(); shot.star = null; shot.next = now() + 4;
+  if (m && !quiet && !reduce) { m.pop = now() + .1; m.at = now() + .75; shot.flash = now() + .7; }
+}
+function whoIs(name, quiet) {                             // someone of the picture, or a guest whose photo GitHub knows
+  const old = hub.people.get(name.toLowerCase()); if (old) return become(old, quiet);
+  const turn = ++crew.turn, i = new Image(); i.onload = () => { if (turn === crew.turn) become(hub.people.get(name.toLowerCase()) || dress({ login: name, repos: {}, since: '', guest: true, asked: true, img: i }), quiet); };     // a slow answer never replaces a newer one
+  i.onerror = async () => { if (quiet || turn !== crew.turn) return; if (navigator.onLine === false) { stepSay.textContent = 'You seem to be offline. Try again in a moment.'; return; }
+    const gone = await fetch('https://api.github.com/users/' + encodeURIComponent(name)).then(r => r.status === 404, () => false); if (turn !== crew.turn) return;     // no photo does not have to mean no account
+    if (!gone) { stepSay.innerHTML = '<b>GitHub did not send a photo.</b> Check the spelling, or try again in a moment.'; return; }
+    crew.me = null; keepMe(null); arrange(); greet(); nameEl.setAttribute('aria-invalid', 'true'); stepSay.innerHTML = '<b>GitHub shows nobody by that name.</b> No account yet? <a href="https://github.com/signup" target="_blank" rel="noopener">Create one</a>, it is free.'; nameEl.focus({ preventScroll: true }); };
+  i.src = `https://github.com/${encodeURIComponent(name)}.png?size=160`;
+}
+stepIn.addEventListener('submit', e => {
+  e.preventDefault(); crew.turn++; const name = nameEl.value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+  if (!/^[a-z\d][a-z\d-]{0,38}$/i.test(name)) { nameEl.setAttribute('aria-invalid', 'true'); stepSay.innerHTML = name ? 'A GitHub username has only letters, digits and dashes.' : 'Type your GitHub username first.'; nameEl.focus(); return; }
+  nameEl.value = name; stepSay.textContent = 'One moment…'; const r = pic.getBoundingClientRect(); if (r.bottom < 120 || r.top > innerHeight - 160 || r.top < 0 && innerWidth < 900) pic.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); whoIs(name);
+});
+stepSay.addEventListener('click', e => { if (e.target.closest('[data-out]')) { nameEl.value = ''; become(null, true); nameEl.focus({ preventScroll: true }); } });
+const recall = () => { const v = remembered(); if (v && !crew.me) { nameEl.value = v.name; whoIs(v.name, true); } };   // they have been here before
 
 /* ---- one person ---- */
 function openWho(m) {
-  if (!m) return; crew.open = m.login; crew.big = m; m.at = -1; if (m.pop < 0) m.pop = 0; photo(m); crew.again = now() + .5;
+  if (!m) return; crew.open = m.login; crew.big = m; m.at = -1; photo(m); crew.again = now() + .5;
   $('#who-n').textContent = m.login; $('#who-r').textContent = [...m.kinds].sort().map(k => ROLES[k][1]).join(' · ');
   const facts = [['Joined', month(m.since) || 'unknown'], ['Projects', Object.keys(m.repos).length], ['Signature', m.move[0]]];
   $('#who-f').innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${e42(v)}</dd></div>`).join('');
   const names = Object.keys(m.repos).filter(hub.has).sort((a, b) => hub.best(a, b));
   $('#who-w').innerHTML = Object.entries({ b: 'Built', r: 'Reviewed', t: 'Reported' }).map(([k, t]) => { const l = names.filter(n => m.repos[n][0].includes(k)); return l.length ? `<p class="eyebrow">${t}</p><div>${l.slice(0, 12).map(n => `<button type="button" data-p="${e42(n)}">${e42(n)}</button>`).join('')}${l.length > 12 ? `<span>and ${l.length - 12} more</span>` : ''}</div>` : ''; }).join('');
-  $('#who-go').innerHTML = (names.length ? `<button type="button" class="btn lime" data-wall>${names.length > 1 ? `See the ${names.length} projects on the wall ↑` : 'See the project on the wall ↑'}</button>` : '') + `${m.justNow ? '' : `<a class="btn paper" href="/people/${encodeURIComponent(m.login.toLowerCase())}/">Their page</a>`}<a class="btn paper" href="${GH + encodeURIComponent(m.login)}" target="_blank" rel="noopener">GitHub profile${EXT}</a>`;
-  const list = crew.shown.includes(m) ? crew.shown : crew.all, i = list.indexOf(m);
-  $('#who-pos').textContent = `${i + 1} / ${list.length}`; $('#who-prev').disabled = !i; $('#who-next').disabled = i === list.length - 1;
+  $('#who-go').innerHTML = (names.length ? `<button type="button" class="btn lime" data-wall>${names.length > 1 ? `See the ${names.length} projects ↑` : 'See the project ↑'}</button>` : '') + (m.justNow ? '' : `<a class="btn paper" href="/people/${encodeURIComponent(m.login.toLowerCase())}/">Their page</a>`) + `<a class="btn paper" href="${GH + encodeURIComponent(m.login)}" target="_blank" rel="noopener">GitHub profile${EXT}</a>`;
+  const i = crew.all.indexOf(m); $('#who-pos').textContent = `${i + 1} / ${crew.all.length}`; $('#who-prev').disabled = !i; $('#who-next').disabled = i === crew.all.length - 1;
   layer.open(whoEl, '#crew?p=' + encodeURIComponent(m.login)); whoEl.scrollTop = 0; dirty = true;
 }
-const stepWho = d => { const l = crew.shown.includes(crew.big) ? crew.shown : crew.all; openWho(l[l.indexOf(crew.big) + d]); };
+const stepWho = d => openWho(crew.all[crew.all.indexOf(crew.big) + d]);
 whoEl.addEventListener('close', () => { crew.big = null; if (crew.wait) { const d = crew.wait; crew.wait = null; build(d); } if (!layer.closed(whoEl) && location.hash.startsWith('#crew?')) history.replaceState(null, '', '#crew'); });
 whoEl.addEventListener('click', e => {
   if (e.target === whoEl) return whoEl.close();
@@ -2325,7 +2467,7 @@ addEventListener('hashchange', fromHash);
 /* ---- the list is read again every hour; whoever arrived since then is asked for here, so nobody waits for a build ---- */
 async function arrivals(data) {
   const KEY = 'u42.new.v2', skip = new Set(DATA.skip || []); let got = null;
-  try { const c = JSON.parse(localStorage.getItem(KEY)); if (c && Date.now() - c.at < 6e5) got = c.list; } catch (e) {}
+  try { const c = JSON.parse(localStorage.getItem(KEY)); if (c && Date.now() - c.at < ((remembered() || {}).guest ? 4e4 : 6e5)) got = c.list; } catch (e) {}
   if (!got) {
     const ask = async (q, k) => { const r = await fetch(`https://api.github.com/search/issues?q=org:Univers42+${q}&sort=created&order=desc&per_page=50`); if (!r.ok) throw r.status; return (await r.json()).items.filter(i => i.user && i.user.type === 'User').map(i => [i.user.login, i.user.id, i.repository_url.split('/').pop(), k, i.created_at]); };
     got = (await Promise.all([ask('is:issue', 't'), ask('is:pr+is:merged', 'b')])).flat(); try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), list: got })); } catch (e) {}
@@ -2339,7 +2481,7 @@ async function arrivals(data) {
   if (!fresh.size) return; for (const p of fresh.values()) for (const r of Object.keys(p.repos)) hub.join(r, p);
   if (whoEl.open) crew.wait = data; else build(data);
 }
-hub.ready.then(data => { if (data) { build(data); hub.wall.then(() => arrivals(data)).catch(() => {}); hub.wall.then(() => requestAnimationFrame(fromHash)); } else { $('#crew').hidden = true; $('#st-crew').closest('a').hidden = true; } });
+hub.ready.then(data => { if (data) { build(data); recall(); hub.wall.then(() => arrivals(data)).catch(() => {}); hub.wall.then(() => requestAnimationFrame(fromHash)); } else { $('#crew').hidden = true; $('#st-crew').closest('a').hidden = true; } });
 }
 
 /* ================= live: the collective in a room =================
